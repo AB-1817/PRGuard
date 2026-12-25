@@ -1,0 +1,14 @@
+{
+  "note": "Transcribed by hand from the job summary of one run; not produced by a script.",
+  "run": "https://github.com/AB-1817/prguard-playground/actions/runs/51803783053",
+  "date": "2026-12-25",
+  "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "changed_functions": 1,
+  "action_step_seconds": 21,
+  "total_seconds": 17.65,
+  "model_load_seconds": 10.81,
+  "llm_seconds": 6.83,
+  "llm_calls": 1,
+  "output_tokens_per_second": 17.0,
+  "peak_memory_mb": 2107.9
+}

@@ -34,3 +34,19 @@ but may be unlike real ones, so results are reported separately.
    predicts the label well, the data leaks through surface features.
 5. **Why a realistic-prevalence subset?** Most functions in a PR are fine. A threshold chosen on
    balanced data would raise far too many false alarms.
+
+## Phase 1: thin end-to-end version
+**Summary.** A PR in a test repository was reviewed on a free runner by a placeholder detector and
+the stock model. The speed is acceptable; the review quality is not yet.
+
+**Trade-offs.** A 4-bit 1.5B model loads and answers in seconds on CPU, but is weak without
+fine-tuning. Building the whole path first showed this before any training time was spent.
+
+1. **Why build end to end before training?** To find limits of the runner and integration bugs
+   while they are cheap to fix.
+2. **Why constrain the output to a JSON schema?** Later steps parse it. It guarantees the shape,
+   not that the content is right.
+3. **Why does the model return the whole function?** Small models often number diff lines wrongly.
+4. **Why `continue-on-error`?** A broken reviewer must not block a merge. The cost is that a green
+   check does not prove a review happened.
+5. **Why pin the model revision?** So a result can be traced to exact weights.

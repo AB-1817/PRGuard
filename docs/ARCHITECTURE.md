@@ -49,7 +49,7 @@ comments) and verification status. `Finding.line` is relative to the function.
 | Work | Where | Cost so far |
 |---|---|---|
 | Review of 2 small functions, stock Q4_K_M, i5-12500H laptop, 4 threads | Laptop | one run: 59 s total (20 s model load, 38 s LLM), 1.9 GB peak |
-| The same on an Actions runner | GitHub | TBD |
+| Review of 1 small function, same model | Actions runner | one run: 17.65 s total (10.81 s load, 6.83 s LLM), 2.1 GB peak (`results/phase1_runner.json`) |
 | Data mining and dedup | Kaggle CPU | TBD |
 | Detector training | Kaggle GPU | TBD |
 | QLoRA training | Kaggle GPU | TBD |
