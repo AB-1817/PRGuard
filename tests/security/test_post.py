@@ -76,6 +76,7 @@ PULL = {
 class FakeApi:
     def __init__(self, inline: list | None = None, issue: list | None = None, **pull: Any):
         self.inline, self.issue, self.sent = inline or [], issue or [], []
+        self.files = [{"filename": "a.py", "patch": PATCH}]
         self.pull = PULL | pull
 
     def get(self, path: str) -> Any:
@@ -83,7 +84,7 @@ class FakeApi:
         if path.endswith("/pulls/7"):
             return self.pull
         if path.endswith("/files"):
-            return [{"filename": "a.py", "patch": PATCH}]
+            return self.files
         return self.inline if path.endswith("/pulls/7/comments") else self.issue
 
     def send(self, method: str, path: str, body: dict) -> None:
@@ -176,3 +177,18 @@ def test_another_users_comment_with_the_marker_is_left_alone() -> None:
     api = FakeApi(issue=[{"id": 3, "user": {"login": "attacker"}, "body": SUMMARY_MARKER}])
     post(api, "me/repo", result(finding()), 5)
     assert all(method == "POST" for method, _, _ in api.sent)
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"filename": ".github/workflows/prguard.yml"},
+        {"filename": "old.yml", "previous_filename": ".github/workflows/prguard.yml"},
+    ],
+)
+def test_nothing_is_posted_when_the_workflows_were_changed(extra: dict) -> None:
+    api = FakeApi()
+    api.files = [*api.files, extra]
+    with pytest.raises(Rejected):
+        post(api, "me/repo", result(finding()), 5)
+    assert api.sent == []

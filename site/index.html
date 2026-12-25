@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+<title>PRGuard: recorded results</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --soft: #8881; --good: #1a7f37;
+          --bad: #cf222e; --warn: #9a6700; }
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 56rem; margin: 0 auto;
+         padding: 1.5rem 1rem 4rem; }
+  h1 { margin-bottom: .25rem; }
+  .note { border-left: 4px solid var(--warn); background: var(--soft); padding: .75rem 1rem; }
+  article { border: 1px solid var(--line); border-radius: 8px; padding: 0 1rem 1rem;
+            margin-top: 2rem; }
+  pre { background: var(--soft); border-radius: 6px; padding: .75rem; overflow-x: auto;
+        font: 13px/1.45 ui-monospace, monospace; }
+  .add { color: var(--good); }
+  .remove { color: var(--bad); }
+  .badge { display: inline-block; border: 1px solid currentColor; border-radius: 99px;
+           padding: 0 .6rem; font-weight: 600; font-size: .85rem; }
+  .verified { color: var(--good); }
+  .failed { color: var(--bad); }
+  .tests_pass, .untested { color: var(--warn); }
+  dt { font-weight: 600; }
+  dd { margin: 0 0 .5rem; }
+</style>
+</head>
+<body>
+<h1>PRGuard</h1>
+<p>Reviews the Python functions changed by a pull request with a small code model on a CPU, then
+tests each suggested fix in a locked-down container.</p>
+<p class="note" id="note">These are <strong>recorded results</strong>, not a live service.</p>
+<main id="reviews"><p>Loading…</p></main>
+<script src="app.js"></script>
+</body>
+</html>

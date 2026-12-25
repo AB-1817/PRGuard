@@ -138,10 +138,13 @@ def _mine(comments: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
 def post(api: Api, repository: str, result: ReviewResult, max_comments: int) -> None:
     number = result.pr_number
     base = f"/repos/{repository}"
-    changed = {
-        f["filename"]: diff_lines(f.get("patch") or "")
-        for f in paged(api, f"{base}/pulls/{number}/files")
-    }
+    files = paged(api, f"{base}/pulls/{number}/files")
+    # A pull request run uses the workflow files of the pull request, so one that edits them
+    # can upload any result it likes. Nothing from such a run is posted.
+    names = [n for f in files for n in (f["filename"], f.get("previous_filename") or "")]
+    if any(name.startswith(".github/") for name in names):
+        raise Rejected("the pull request changes files under .github/")
+    changed = {f["filename"]: diff_lines(f.get("patch") or "") for f in files}
     # A finding about a file the pull request does not touch can only be forged or broken.
     findings = [f for f in result.findings if f.file_path in changed]
     findings.sort(key=lambda f: -f.detector_score)
