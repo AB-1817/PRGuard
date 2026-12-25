@@ -63,10 +63,10 @@ module = ["llama_cpp.*", "huggingface_hub.*", "tree_sitter_python.*", "datasketc
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-# tests/learn holds the exercises for code that is not written yet; run it explicitly.
+# tests/exercises holds the tests for code the owner has still to write; run it explicitly.
 testpaths = ["tests/unit", "tests/integration", "tests/security", "tests/learn"]
 
 # torch is not installed in CI, so its base classes are `Any` there.
 [[tool.mypy.overrides]]
-module = ["prguard.detector.model", "prguard.detector.train"]
+module = ["prguard.detector.model", "prguard.detector.train", "prguard.lora_scratch.lora"]
 disallow_subclassing_any = false
