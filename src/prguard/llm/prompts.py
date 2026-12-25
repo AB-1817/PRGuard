@@ -1,5 +1,7 @@
 """Prompt construction and parsing of the model's reply."""
 
+import hashlib
+import json
 import secrets
 
 from prguard.schemas import BugType, Finding, Severity
@@ -27,6 +29,11 @@ RESPONSE_SCHEMA: dict[str, object] = {
     "required": ["has_bug", "bug_type", "line", "severity", "explanation", "fixed_function"],
     "additionalProperties": False,
 }
+
+
+def fixed_marker(key: str) -> str:
+    """A reproducible marker, for evaluations. Reviews of real pull requests use a random one."""
+    return f"CODE-{hashlib.sha256(key.encode()).hexdigest()[:16]}"
 
 
 def number_lines(code: str) -> str:
@@ -63,8 +70,17 @@ def build_repair_messages(
 
 
 def parse_finding(reply: str, code: str) -> Finding:
-    """Validate the reply. Raises `pydantic.ValidationError` on malformed output."""
-    finding = Finding.model_validate_json(reply)
+    """Validate the reply. Raises `pydantic.ValidationError` on malformed output.
+
+    The decoding grammar lets the model put raw line breaks inside a string, which strict JSON
+    forbids. Such a reply is otherwise complete, so it is accepted.
+    """
+    try:
+        data = json.loads(reply, strict=False)
+    except (ValueError, RecursionError):
+        finding = Finding.model_validate_json(reply)  # raises the usual ValidationError
+    else:
+        finding = Finding.model_validate(data)
     if finding.line is not None and not 1 <= finding.line <= len(code.split("\n")):
         finding.line = None
     return finding

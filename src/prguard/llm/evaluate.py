@@ -1,6 +1,7 @@
 """Score the model's replies on labelled functions."""
 
 import ast
+import json
 import textwrap
 from collections.abc import Sequence
 from typing import Any
@@ -19,6 +20,14 @@ def read_reply(reply: str, code: str) -> Finding | None:
         return parse_finding(reply, code)
     except ValidationError:
         return None
+
+
+def _strict_json(reply: str) -> bool:
+    try:
+        json.loads(reply)
+    except (ValueError, RecursionError):
+        return False
+    return True
 
 
 def _parses(code: str) -> bool:
@@ -62,7 +71,8 @@ def score(rows: Sequence[Row], replies: Sequence[str]) -> dict[str, Any]:
     return {
         "n": len(rows),
         "buggy": positives,
-        "valid_json_rate": _share([f is not None for f in findings]),
+        "valid_json_rate": _share([f is not None for f in findings]),  # usable replies
+        "strict_json_rate": _share([_strict_json(reply) for reply in replies]),
         "precision": precision,
         "recall": recall,
         "f1": 2 * true_positives / (sum(reported) + positives) if reported and positives else None,

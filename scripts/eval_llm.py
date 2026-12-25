@@ -22,7 +22,7 @@ import pyarrow.parquet as pq
 from prguard.config import RuntimeConfig
 from prguard.llm.evaluate import by_source
 from prguard.llm.inference import LlamaCppLLM, PromptTooLong
-from prguard.llm.prompts import build_messages
+from prguard.llm.prompts import build_messages, fixed_marker
 from prguard.llm.training_data import example
 
 ROOT = Path(__file__).parents[1]
@@ -96,7 +96,7 @@ def main() -> None:
         for number, row in enumerate(rows, 1):
             if row["id"] in done:
                 continue
-            messages = build_messages(row["code"])
+            messages = build_messages(row["code"], marker=fixed_marker(f"{SEED}:{row['id']}"))
             started = time.perf_counter()
             try:
                 completion = llm.complete([messages[0], *examples, messages[1]])

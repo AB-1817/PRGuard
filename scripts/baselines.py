@@ -45,7 +45,7 @@ def llm_scores(samples: list[dict], cache: Path) -> list[float]:
 
     from prguard.config import RuntimeConfig
     from prguard.llm.inference import LlamaCppLLM, PromptTooLong
-    from prguard.llm.prompts import build_messages, parse_finding
+    from prguard.llm.prompts import build_messages, fixed_marker, parse_finding
 
     done: dict[str, float] = {}
     if cache.exists():
@@ -58,7 +58,8 @@ def llm_scores(samples: list[dict], cache: Path) -> list[float]:
             if sample["id"] in done:
                 continue
             try:
-                reply = llm.complete(build_messages(sample["code"])).text
+                marker = fixed_marker(f"13:{sample['id']}")
+                reply = llm.complete(build_messages(sample["code"], marker=marker)).text
                 score = float(parse_finding(reply, sample["code"]).has_bug)
             except (PromptTooLong, ValidationError):
                 score = 0.0  # no usable answer counts as "no bug"

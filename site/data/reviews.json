@@ -1,0 +1,226 @@
+{
+  "recorded": "2026-12-25",
+  "machine": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "reviews": [
+    {
+      "name": "sum-skips-first",
+      "title": "A refactor that skips the first item",
+      "diff": "--- a/stats.py\n+++ b/stats.py\n@@ -1,5 +1,5 @@\n def total(values):\n     result = 0\n-    for value in values:\n-        result += value\n+    for i in range(1, len(values)):\n+        result += values[i]\n     return result",
+      "test": "from stats import total\n\n\ndef test_total():\n    assert total([1, 2, 3]) == 6\n",
+      "review": {
+        "pr_number": null,
+        "head_sha": "18c456c4230b2443420c548299a5fb1546984987",
+        "findings": [
+          {
+            "file_path": "stats.py",
+            "function_name": "total",
+            "start_line": 1,
+            "end_line": 5,
+            "detector_score": 0.44999999999999996,
+            "finding": {
+              "has_bug": true,
+              "bug_type": "other",
+              "line": 4,
+              "severity": "low",
+              "explanation": "The function `total` does not handle the case where the input list is empty. It will raise a `IndexError` if the list is empty, which is not a good practice. The function should return 0 if the list is empty to avoid this error.",
+              "fixed_function": "def total(values):\n    if not values:\n        return 0\n    result = 0\n    for i in range(1, len(values)):\n        result += values[i]\n    return result"
+            },
+            "verification_status": "untested",
+            "verification_reason": "tests that already failed still fail",
+            "original_function": "def total(values):\n    result = 0\n    for i in range(1, len(values)):\n        result += values[i]\n    return result",
+            "repaired": false
+          }
+        ],
+        "detector_scores": [
+          {
+            "file_path": "stats.py",
+            "function_name": "total",
+            "score": 0.45,
+            "selected": true
+          }
+        ],
+        "verification_status": "untested",
+        "runtime_seconds": 42.46,
+        "model_versions": {
+          "detector": "heuristic-v0",
+          "llm": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361:qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+        },
+        "truncated": false,
+        "errors": [],
+        "metrics": {
+          "peak_memory_mb": 1882.8,
+          "model_load_seconds": 1.6,
+          "llm_seconds": 36.07,
+          "llm_calls": 2,
+          "prompt_tokens": 816,
+          "completion_tokens": 272
+        }
+      }
+    },
+    {
+      "name": "age-boundary",
+      "title": "A boundary comparison that excludes 18",
+      "diff": "--- a/rules.py\n+++ b/rules.py\n@@ -1,4 +1,4 @@\n def can_register(age):\n     if age < 0:\n         raise ValueError(age)\n-    return age >= 18\n+    return age > 18",
+      "test": "from rules import can_register\n\n\ndef test_adult():\n    assert can_register(18)\n    assert not can_register(17)\n",
+      "review": {
+        "pr_number": null,
+        "head_sha": "33338e7316eedf2b01613f485291b8f041c1ef62",
+        "findings": [
+          {
+            "file_path": "rules.py",
+            "function_name": "can_register",
+            "start_line": 1,
+            "end_line": 4,
+            "detector_score": 0.44999999999999996,
+            "finding": {
+              "has_bug": true,
+              "bug_type": "missing_none_check",
+              "line": 3,
+              "severity": "high",
+              "explanation": "The function `can_register` does not check if the input `age` is `None`. If `age` is `None`, the function will raise a `ValueError` with the input value, which is not what is expected. The function should return `None` if `age` is `None` to indicate that the registration is not allowed.",
+              "fixed_function": "def can_register(age):\n    if age is None:\n        return None\n    if age < 0:\n        raise ValueError(age)\n    return age > 18"
+            },
+            "verification_status": "untested",
+            "verification_reason": "tests that already failed still fail",
+            "original_function": "def can_register(age):\n    if age < 0:\n        raise ValueError(age)\n    return age > 18",
+            "repaired": false
+          }
+        ],
+        "detector_scores": [
+          {
+            "file_path": "rules.py",
+            "function_name": "can_register",
+            "score": 0.45,
+            "selected": true
+          }
+        ],
+        "verification_status": "untested",
+        "runtime_seconds": 48.85,
+        "model_versions": {
+          "detector": "heuristic-v0",
+          "llm": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361:qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+        },
+        "truncated": false,
+        "errors": [],
+        "metrics": {
+          "peak_memory_mb": 1884.7,
+          "model_load_seconds": 1.65,
+          "llm_seconds": 42.24,
+          "llm_calls": 2,
+          "prompt_tokens": 823,
+          "completion_tokens": 299
+        }
+      }
+    },
+    {
+      "name": "missing-none-check",
+      "title": "A removed None check",
+      "diff": "--- a/users.py\n+++ b/users.py\n@@ -1,4 +1,2 @@\n def display_name(user):\n-    if user is None:\n-        return 'guest'\n     return user['name'].title()",
+      "test": "from users import display_name\n\n\ndef test_guest():\n    assert display_name(None) == 'guest'\n\n\ndef test_name():\n    assert display_name({'name': 'ada'}) == 'Ada'\n",
+      "review": {
+        "pr_number": null,
+        "head_sha": "13c40e2b575e51dc569d6cc30b0e8fb9ded9e970",
+        "findings": [
+          {
+            "file_path": "users.py",
+            "function_name": "display_name",
+            "start_line": 1,
+            "end_line": 2,
+            "detector_score": 0.35,
+            "finding": {
+              "has_bug": true,
+              "bug_type": "missing_none_check",
+              "line": 2,
+              "severity": "low",
+              "explanation": "The function `display_name` does not check if the input `user` is `None` before attempting to access its `name` attribute. This can lead to a `KeyError` if `user` is `None`. The corrected function should include a check for `None` before accessing `user['name']`. Here's the corrected function:\n\n```python\ndef display_name(user):\n    if user is None:\n        return 'guest'\n    return user['name'].t\n",
+              "fixed_function": "def display_name(user):\n    if user is None:\n        return 'guest'\n    return user['name'].title()\n"
+            },
+            "verification_status": "verified",
+            "verification_reason": "1 failing test(s) now pass",
+            "original_function": "def display_name(user):\n    return user['name'].title()",
+            "repaired": false
+          }
+        ],
+        "detector_scores": [
+          {
+            "file_path": "users.py",
+            "function_name": "display_name",
+            "score": 0.35,
+            "selected": true
+          }
+        ],
+        "verification_status": "verified",
+        "runtime_seconds": 29.35,
+        "model_versions": {
+          "detector": "heuristic-v0",
+          "llm": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361:qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+        },
+        "truncated": false,
+        "errors": [],
+        "metrics": {
+          "peak_memory_mb": 1867.5,
+          "model_load_seconds": 1.74,
+          "llm_seconds": 22.21,
+          "llm_calls": 1,
+          "prompt_tokens": 247,
+          "completion_tokens": 170
+        }
+      }
+    },
+    {
+      "name": "harmless-rename",
+      "title": "A harmless change (nothing should be reported)",
+      "diff": "--- a/text.py\n+++ b/text.py\n@@ -1,3 +1,3 @@\n def initials(name):\n-    parts = name.split()\n-    return ''.join(p[0].upper() for p in parts)\n+    words = name.split()\n+    return ''.join(word[0].upper() for word in words)",
+      "test": "from text import initials\n\n\ndef test_initials():\n    assert initials('ada lovelace') == 'AL'\n",
+      "review": {
+        "pr_number": null,
+        "head_sha": "c836a6eea5e507066a77ca353696d9665ee93461",
+        "findings": [
+          {
+            "file_path": "text.py",
+            "function_name": "initials",
+            "start_line": 1,
+            "end_line": 3,
+            "detector_score": 0.35,
+            "finding": {
+              "has_bug": true,
+              "bug_type": "missing_none_check",
+              "line": 3,
+              "severity": "low",
+              "explanation": "The function `initials` does not check if the input `name` is not empty before attempting to split it into words. If `name` is empty, `split()` will raise a `ValueError`. The function should add a check to ensure `name` is not empty before proceeding with the split operation.",
+              "fixed_function": "def initials(name):\n    if not name:\n        raise ValueError('Input name cannot be empty')\n    words = name.split()\n    return ''.join(word[0].upper() for word in words)"
+            },
+            "verification_status": "tests_pass",
+            "verification_reason": "all tests pass, as they did before the fix",
+            "original_function": "def initials(name):\n    words = name.split()\n    return ''.join(word[0].upper() for word in words)",
+            "repaired": false
+          }
+        ],
+        "detector_scores": [
+          {
+            "file_path": "text.py",
+            "function_name": "initials",
+            "score": 0.35,
+            "selected": true
+          }
+        ],
+        "verification_status": "tests_pass",
+        "runtime_seconds": 25.81,
+        "model_versions": {
+          "detector": "heuristic-v0",
+          "llm": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF@f86cb2c1fa58255f8052cc32aeede1b7482d4361:qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+        },
+        "truncated": false,
+        "errors": [],
+        "metrics": {
+          "peak_memory_mb": 1863.3,
+          "model_load_seconds": 1.68,
+          "llm_seconds": 20.17,
+          "llm_calls": 1,
+          "prompt_tokens": 238,
+          "completion_tokens": 151
+        }
+      }
+    }
+  ]
+}

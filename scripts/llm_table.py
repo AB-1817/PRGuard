@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 COLUMNS = {
-    "Valid JSON": "valid_json_rate",
+    "Usable reply": "valid_json_rate",
+    "Strict JSON": "strict_json_rate",
     "Precision": "precision",
     "Recall": "recall",
     "F1": "f1",

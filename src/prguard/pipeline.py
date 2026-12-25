@@ -74,6 +74,7 @@ def review(
     load_llm: Callable[[], LLM],
     pr_number: int | None = None,
     checker: Checker | None = None,
+    marker_for: Callable[[str], str] = lambda code: "",  # "" means a new random one
 ) -> ReviewResult:
     """Review the changes. The model is loaded only if some function needs it."""
     started = time.perf_counter()
@@ -127,14 +128,15 @@ def review(
             context = build_context(
                 index, function.file_path, function.function_name, config.context_budget_tokens
             ).text
-        messages = build_messages(function.code, context)
+        messages = build_messages(function.code, context, marker_for(function.code))
         try:
             try:
                 completion = ask(messages)
             except PromptTooLong:
                 if not context:
                     raise
-                messages = build_messages(function.code)  # try again without the context
+                # Try again without the context.
+                messages = build_messages(function.code, marker=marker_for(function.code))
                 completion = ask(messages)
         except PromptTooLong:
             errors.append(f"{where}: skipped, too long for the model context")
@@ -154,7 +156,7 @@ def review(
         repaired = False
         if checker is not None and finding.fixed_function:
             outcome = checker.verify(function, finding.fixed_function)
-            if outcome.status is VerificationStatus.FAILED:
+            if outcome.log:  # it broke something, did not apply, or left tests failing
                 second = _repair(ask, messages, completion.text, outcome, function.code)
                 if second is not None and second.fixed_function:
                     again = checker.verify(function, second.fixed_function)

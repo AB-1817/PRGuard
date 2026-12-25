@@ -26,6 +26,7 @@ from prguard.config import RuntimeConfig
 from prguard.detector.load import make_detector
 from prguard.diff.extract import ChangedFunction
 from prguard.llm.inference import LlamaCppLLM
+from prguard.llm.prompts import fixed_marker
 from prguard.pipeline import review
 
 ROOT = Path(__file__).parents[1]
@@ -101,8 +102,15 @@ def main() -> None:
                 continue
             with tempfile.TemporaryDirectory() as directory:
                 base, head = make_case_repo(case, Path(directory))
+                key = case["id"]
                 result = review(
-                    Path(directory), base, head, config, detector, lambda: llm
+                    Path(directory),
+                    base,
+                    head,
+                    config,
+                    detector,
+                    lambda: llm,
+                    marker_for=lambda code, key=key: fixed_marker(f"{key}:{code}"),
                 ).model_dump(mode="json")
             row = outcome(case, result, settings["line_tolerance"])
             row["model_versions"] = result["model_versions"]

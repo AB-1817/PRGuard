@@ -24,7 +24,7 @@ STATUS_TEXT = {
     VerificationStatus.TESTS_PASS: "**tests_pass**: the tests pass, but they passed before too, "
     "so the fix is not proven",
     VerificationStatus.FAILED: "**failed**: the fix breaks a test or does not apply",
-    VerificationStatus.UNTESTED: "**untested**: the fix was not checked by any test",
+    VerificationStatus.UNTESTED: "**untested**: no test shows that this fix works",
 }
 
 
@@ -69,6 +69,8 @@ def finding_body(item: ReviewedFinding) -> str:
         if diff:
             out += ["", "Suggested fix:", "", code_block(clean(diff, MAX_CODE), "diff")]
     status = STATUS_TEXT[item.verification_status]
+    if item.verification_reason:
+        status += f" ({code_span(clean(item.verification_reason, 200))})"
     if item.repaired:
         status += " (second attempt, after the first fix failed)"
     out += [

@@ -46,3 +46,10 @@ def test_false_alarms_and_broken_fixes() -> None:
 def test_sources_are_reported_separately() -> None:
     rows = [ROWS[0], ROWS[0] | {"source": "synthetic"}]
     assert set(by_source(rows, [reply(False), reply(False)])) == {"mined", "synthetic"}
+
+
+def test_a_raw_line_break_inside_a_string_is_accepted_but_counted() -> None:
+    raw = reply(True, 2, FIXED).replace('"explanation": ""', '"explanation": "a\nb"')
+    result = score(ROWS[:1], [raw])
+    assert result["valid_json_rate"] == 1.0 and result["strict_json_rate"] == 0.0
+    assert result["recall"] == 1.0
