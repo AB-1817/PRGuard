@@ -9,8 +9,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from prguard.data.mine import is_test_path
-from prguard.diff.extract import list_python_files, read_file
+from prguard.diff.extract import is_test_path, list_python_files, read_file
 from prguard.retrieval.index import Index
 
 MAX_FILES = 2000

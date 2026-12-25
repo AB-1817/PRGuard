@@ -64,10 +64,6 @@ def looks_like_fix(record: Record, config: DataConfig) -> bool:
     )
 
 
-def is_test_path(path: str) -> bool:
-    return any(part.startswith("test") or part.endswith("_test.py") for part in path.split("/"))
-
-
 def _size_ok(code: str, config: DataConfig) -> bool:
     return config.min_function_lines <= code.count("\n") + 1 <= config.max_function_lines
 

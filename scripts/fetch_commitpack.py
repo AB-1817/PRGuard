@@ -16,7 +16,8 @@ from pathlib import Path
 
 import yaml
 
-from prguard.data.mine import DataConfig, Record, candidates, is_test_path, looks_like_fix
+from prguard.data.mine import DataConfig, Record, candidates, looks_like_fix
+from prguard.diff.extract import is_test_path
 
 ROOT = Path(__file__).parents[1]
 URL = (

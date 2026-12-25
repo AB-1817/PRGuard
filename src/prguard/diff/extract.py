@@ -138,6 +138,10 @@ def _show(repo: Path, sha: str, path: str) -> str:
     return _git(repo, "show", f"{sha}:{path}").replace("\r\n", "\n")
 
 
+def is_test_path(path: str) -> bool:
+    return any(part.startswith("test") or part.endswith("_test.py") for part in path.split("/"))
+
+
 def list_python_files(repo: Path, sha: str) -> list[tuple[str, int]]:
     """Every regular `.py` file of a commit with its size. Symlinks are left out."""
     found = []

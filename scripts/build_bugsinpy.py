@@ -20,8 +20,7 @@ import pyarrow.parquet as pq
 import yaml
 
 from prguard.data.code import behaviour, changed_line_numbers, dedent, parses
-from prguard.data.mine import is_test_path
-from prguard.diff.extract import changed_in_source, extract_functions
+from prguard.diff.extract import changed_in_source, extract_functions, is_test_path
 from prguard.schemas import FunctionSample
 
 ROOT = Path(__file__).parents[1]

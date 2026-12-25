@@ -1,0 +1,5 @@
+{
+  "detector": "heuristic-v0",
+  "pair_accuracy": 0.45,
+  "tolerance": 0.1
+}
