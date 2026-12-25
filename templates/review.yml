@@ -1,8 +1,10 @@
 # Copy to .github/workflows/prguard.yml in the repository to be reviewed.
+# It has no secrets and cannot write anything. Comments are posted by prguard-comments.yml.
 name: PRGuard
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["**.py"]
 permissions:
   contents: read
 concurrency:
@@ -12,7 +14,7 @@ jobs:
   review:
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     continue-on-error: true # a failed review must never block a merge
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

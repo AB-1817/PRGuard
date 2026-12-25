@@ -1,0 +1,32 @@
+name: PRGuard comments
+description: Post a PRGuard review on the pull request. Use only in a `workflow_run` job.
+inputs:
+  github-token:
+    description: Token that may read the triggering run and write pull request comments
+    default: ${{ github.token }}
+  max-comments:
+    description: Most comments on changed lines (at most 5)
+    default: "5"
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: false
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: prguard-review
+        path: ${{ runner.temp }}/prguard-artifact
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ inputs.github-token }}
+    - name: Post
+      shell: bash
+      env:
+        UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/prguard-post-venv
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        PRGUARD_RESULT: ${{ runner.temp }}/prguard-artifact/review.json
+        PRGUARD_MAX_COMMENTS: ${{ inputs.max-comments }}
+      run: |
+        cd "$RUNNER_TEMP"
+        uv sync --frozen --no-dev --python 3.11 --project "$GITHUB_ACTION_PATH/.."
+        "$UV_PROJECT_ENVIRONMENT/bin/python" -I -m prguard.github.post

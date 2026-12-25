@@ -1,5 +1,5 @@
 name: PRGuard
-description: Review the Python functions changed by a pull request (early prototype)
+description: Review the Python functions changed by a pull request
 inputs:
   base-sha:
     description: Base commit of the pull request
@@ -10,6 +10,9 @@ inputs:
   pr-number:
     description: Pull request number
     required: true
+  sandbox:
+    description: Test suggested fixes in Docker ("true" or "false")
+    default: "true"
 runs:
   using: composite
   steps:
@@ -25,15 +28,23 @@ runs:
       env:
         UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/prguard-venv
       run: >-
-        uv sync --frozen --no-dev --extra llm --python 3.11 --project "$GITHUB_ACTION_PATH"
+        uv sync --frozen --no-dev --extra llm --extra detector --python 3.11 --project "$GITHUB_ACTION_PATH"
     - name: Review
       shell: bash
       env:
         BASE_SHA: ${{ inputs.base-sha }}
         HEAD_SHA: ${{ inputs.head-sha }}
         PR_NUMBER: ${{ inputs.pr-number }}
-      run: >-
-        "$RUNNER_TEMP/prguard-venv/bin/prguard" review
-        --repo "$GITHUB_WORKSPACE" --base "$BASE_SHA" --head "$HEAD_SHA" --pr "$PR_NUMBER"
-        --config "$GITHUB_ACTION_PATH/configs/runtime.yaml"
-        --output "$RUNNER_TEMP/review.json" --summary "$GITHUB_STEP_SUMMARY"
+        SANDBOX: ${{ inputs.sandbox }}
+      run: |
+        extra=()
+        if [ "$SANDBOX" = "true" ]; then extra+=(--sandbox); fi
+        "$RUNNER_TEMP/prguard-venv/bin/prguard" review \
+          --repo "$GITHUB_WORKSPACE" --base "$BASE_SHA" --head "$HEAD_SHA" --pr "$PR_NUMBER" \
+          --config "$GITHUB_ACTION_PATH/configs/runtime.yaml" \
+          --output "$RUNNER_TEMP/review.json" --summary "$GITHUB_STEP_SUMMARY" "${extra[@]}"
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: prguard-review
+        path: ${{ runner.temp }}/review.json
+        retention-days: 5
