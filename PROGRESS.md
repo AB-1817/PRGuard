@@ -15,7 +15,7 @@ has been trained. Commits since the training loop are local; nothing new is push
 | 5 Retrieval, sandbox | done; attack tests pass | retrieval ablation (needs the fine-tuned model) |
 | 6 Action | done and tested with a fake GitHub | Gate 6 on a real repository and a fork |
 | 7 Evaluation | 120 frozen cases, runner, report, CI gate | the four-system run; BugsInPy reproductions |
-| 8 Release | site, README, case study, interview notes | results, demo GIF, 30 interview questions, resume bullets, Gate 8 |
+| 8 Release | site, README, case study, interview notes with over 30 questions | results, demo GIF, resume bullets, Gate 8 |
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
