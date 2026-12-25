@@ -1,5 +1,7 @@
 # Exercise: write the training loop
 
+The loop is already written (see `TRAIN_EXPLAINED.md`). To practise, rewrite it yourself.
+
 File to edit: `src/prguard/detector/train.py`. Tests: `tests/learn/test_train.py`.
 
 ```

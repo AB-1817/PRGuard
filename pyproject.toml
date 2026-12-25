@@ -61,7 +61,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 # tests/learn holds the exercises for code that is not written yet; run it explicitly.
-testpaths = ["tests/unit", "tests/integration", "tests/security"]
+testpaths = ["tests/unit", "tests/integration", "tests/security", "tests/learn"]
 
 # torch is not installed in CI, so its base classes are `Any` there.
 [[tool.mypy.overrides]]

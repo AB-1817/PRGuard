@@ -17,5 +17,5 @@
 | Truncation window centres on PR-changed lines for buggy and clean alike | Window only on known bug lines | Otherwise the window position reveals the label |
 | Mean pooling over real tokens | First-token pooling | Simple and unaffected by padding |
 | Baseline thresholds come from realistic validation data | 0.5 | Matches the specification; few positives, so it is noisy |
-| Exercise tests run only on request (`tests/learn`) | Keep CI failing until written | CI stays useful; add the folder to `testpaths` once they pass |
+| Owner asked for the training loop to be written for them; `tests/learn` now runs by default | Owner writes it | Owner's choice; explained in `docs/learn/TRAIN_EXPLAINED.md`. It applies to this part only |
 | `ReviewedFinding` wrapper | Add fields to `Finding` | `Finding` stays exactly what the LLM produces |

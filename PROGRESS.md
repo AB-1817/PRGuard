@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 3. Waiting on a data decision, then Gate 3a (owner writes the training loop).
+Phase 3. Training loop written and tested on CPU. Waiting on a data decision.
 
 ## Done
 - Phase 0: scaffold, schemas, tests, CI workflow, limits, licences, architecture.
@@ -18,7 +18,7 @@ Phase 3. Waiting on a data decision, then Gate 3a (owner writes the training loo
 ## Next
 1. Decide the data source (see the first open problem). Rebuild and rerun baselines if changed.
 2. Audit 100 labels (Gate 2) on the final data.
-3. Gate 3a: owner writes `src/prguard/detector/train.py`.
+3. Gate 3a: closed; the loop was written at the owner's request.
 4. Then: training script, experiments, MLflow, Kaggle launcher with a 200-sample smoke test,
    evaluation, ONNX export. `requirements-train.txt` is written with the smoke test.
 5. Stock LLM zero-shot baseline: script ready (`--llm`), not run.
