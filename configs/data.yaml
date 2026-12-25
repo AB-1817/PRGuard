@@ -1,5 +1,6 @@
 seed: 13
-commitpack_revision: fc56fe33c030c6daa414c2b112c932b8eed085e6
+commitpack_revision: 5eee2c845bf88dbffcafedb6e80d2a72a43fe575
+commitpack_shards: [1, 2, 3, 4]
 bugsinpy_revision: 11c5f1eea954a42132cfd06bf257766a7963e0fd
 include_message: '\b(fix(es|ed|ing)?|bug(s|fix)?|incorrect(ly)?|wrong|crash(es|ed)?|off.by.one)\b'
 exclude_message: '\b(typos?|docs?|documentation|docstrings?|readme|comments?|format(ting)?|flake8|pylint|lint(ing)?|pep ?8|style|version|bump|release|rename[ds]?|refactor(ing)?|clean ?up|tests?|imports?|whitespace|indent(ation)?|spelling|warnings?)\b'

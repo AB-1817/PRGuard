@@ -1,79 +1,79 @@
 {
   "split": "val",
-  "train_prior": 0.3380342495323068,
+  "train_prior": 0.3441507458780424,
   "systems": {
     "random_at_prior": {
-      "threshold": 0.33803425053230685,
+      "threshold": 0.3441507458780424,
       "metrics": {
         "mined": {
-          "n": 420,
-          "positives": 210,
+          "n": 1240,
+          "positives": 620,
           "prevalence": 0.5,
-          "pr_auc": 0.48869648869648874,
-          "roc_auc": 0.47619047619047616,
-          "f1": 0.46078431372549017,
+          "pr_auc": 0.49410107881171283,
+          "roc_auc": 0.4879032258064517,
+          "f1": 0.6666666666666666,
           "recall_at_precision_0.5": 1.0,
-          "calibration_error": 0.16196574999626462,
-          "pair_accuracy": 0.47619047619047616
+          "calibration_error": 0.15584925363244145,
+          "pair_accuracy": 0.4879032258064516
         },
         "synthetic": {
-          "n": 624,
-          "positives": 312,
+          "n": 1672,
+          "positives": 836,
           "prevalence": 0.5,
-          "pr_auc": 0.5049025809716599,
-          "roc_auc": 0.5096153846153846,
-          "f1": 0.5032467532467533,
+          "pr_auc": 0.5067545988758304,
+          "roc_auc": 0.513157894736842,
+          "f1": 0.6666666666666666,
           "recall_at_precision_0.5": 1.0,
-          "calibration_error": 0.16196574998051372,
-          "pair_accuracy": 0.5096153846153846
+          "calibration_error": 0.15584925362913465,
+          "pair_accuracy": 0.5131578947368421
         },
         "realistic": {
-          "n": 540,
-          "positives": 27,
-          "prevalence": 0.05,
-          "pr_auc": 0.0468936678614098,
-          "roc_auc": 0.4619883040935672,
-          "f1": 0.0784313725490196,
+          "n": 1171,
+          "positives": 59,
+          "prevalence": 0.05038428693424424,
+          "pr_auc": 0.059770272779579615,
+          "roc_auc": 0.5760806608950129,
+          "f1": 0.0959349593495935,
           "recall_at_precision_0.5": 0.0,
-          "calibration_error": 0.28803425004897354,
+          "calibration_error": 0.29376645944337115,
           "pair_accuracy": null
         }
       }
     },
     "tfidf_logreg": {
-      "threshold": 0.6530394816978616,
+      "threshold": 0.5422723170316845,
       "metrics": {
         "mined": {
-          "n": 420,
-          "positives": 210,
+          "n": 1240,
+          "positives": 620,
           "prevalence": 0.5,
-          "pr_auc": 0.5113219606825976,
-          "roc_auc": 0.5044444444444445,
-          "f1": 0.018691588785046728,
+          "pr_auc": 0.5068549445661328,
+          "roc_auc": 0.5016220083246619,
+          "f1": 0.311804008908686,
           "recall_at_precision_0.5": 1.0,
-          "calibration_error": 0.11982704413062813,
-          "pair_accuracy": 0.5190476190476191
+          "calibration_error": 0.07897133238946744,
+          "pair_accuracy": 0.48629032258064514
         },
         "synthetic": {
-          "n": 624,
-          "positives": 312,
+          "n": 1672,
+          "positives": 836,
           "prevalence": 0.5,
-          "pr_auc": 0.7386788509842268,
-          "roc_auc": 0.7111326840894149,
-          "f1": 0.31466666666666665,
+          "pr_auc": 0.7116901607245699,
+          "roc_auc": 0.6828011606877131,
+          "f1": 0.4876099120703437,
           "recall_at_precision_0.5": 1.0,
-          "calibration_error": 0.0635604439076908,
-          "pair_accuracy": 0.7740384615384616
+          "calibration_error": 0.030030074881841503,
+          "pair_accuracy": 0.8002392344497608
         },
         "realistic": {
-          "n": 540,
-          "positives": 27,
-          "prevalence": 0.05,
-          "pr_auc": 0.22483787321749912,
-          "roc_auc": 0.6944624936827666,
-          "f1": 0.32432432432432434,
-          "recall_at_precision_0.5": 0.2222222222222222,
-          "calibration_error": 0.315977627885549,
+          "n": 1171,
+          "positives": 59,
+          "prevalence": 0.05038428693424424,
+          "pr_auc": 0.19566587545422426,
+          "roc_auc": 0.7428209974393366,
+          "f1": 0.22748815165876776,
+          "recall_at_precision_0.5": 0.1016949152542373,
+          "calibration_error": 0.35686681427074185,
           "pair_accuracy": null
         }
       }

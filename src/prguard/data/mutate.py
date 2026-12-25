@@ -248,7 +248,7 @@ BUG_TYPES = [*_MUTATORS, BugType.WRONG_VARIABLE]
 def _parse(code: str) -> cst.Module | None:
     try:
         return cst.parse_module(code)
-    except (cst.ParserSyntaxError, RecursionError):
+    except (cst.ParserSyntaxError, cst.CSTValidationError, RecursionError):
         return None
 
 

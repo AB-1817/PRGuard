@@ -11,7 +11,14 @@ Checked 2026-12-25.
 | microsoft/unixcoder-base | 5604afdc964f | Apache-2.0 | Weights are `pytorch_model.bin` (pickle); load with `weights_only=True` |
 | bigcode/commitpackft | fc56fe33c030 | MIT (dataset card); each row has its repo licence | Python: `data/python/data.jsonl`, card lists 56,025 rows. Fields seen: commit, old_file, new_file, old_contents, new_contents, subject, message, lang, license, repos. Old loading script, so read the JSONL directly |
 | soarsmu/BugsInPy | 11c5f1eea954 | **No licence file** | Evaluate locally only; do not commit or republish its contents |
-| bigcode/commitpack (fallback) | not verified | not verified | The metadata request failed |
+| bigcode/commitpack | 5eee2c845bf8 | MIT (dataset card); each row has its repo licence | Current data source: Python shards 1-4. Extra fields over CommitPackFT: returncode, stderr |
+
+## Repository licences inside the dataset
+
+Across train, val and test: MIT 15702, Apache-2.0 8598, BSD-3 6756, AGPL-3.0 3412, BSD-2 1833,
+LGPL-2.1 966, MPL-2.0 434, ISC 312, Unlicense 255, CC0 104, EPL 68, Artistic-2.0 39, unknown 36.
+**To decide before training:** whether to drop AGPL, LGPL and unknown samples, since a model
+trained on them will be published.
 
 ## Software
 

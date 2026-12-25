@@ -19,3 +19,4 @@
 | Baseline thresholds come from realistic validation data | 0.5 | Matches the specification; few positives, so it is noisy |
 | Owner asked for the training loop to be written for them; `tests/learn` now runs by default | Owner writes it | Owner's choice; explained in `docs/learn/TRAIN_EXPLAINED.md`. It applies to this part only |
 | `ReviewedFinding` wrapper | Add fields to `Finding` | `Finding` stays exactly what the LLM produces |
+| Mine CommitPack shards 1-4, filtering while streaming | Keep CommitPackFT | Its files are at most 97 lines, so functions were far shorter than real ones |

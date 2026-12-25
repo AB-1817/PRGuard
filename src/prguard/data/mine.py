@@ -20,6 +20,7 @@ class DataConfig(BaseModel):
 
     seed: int
     commitpack_revision: str
+    commitpack_shards: list[int]
     bugsinpy_revision: str
     include_message: str
     exclude_message: str
@@ -113,8 +114,13 @@ def mined_pairs(record: Record, config: DataConfig, rejected: Counter[str]) -> l
     return samples
 
 
-def _candidates(record: Record, config: DataConfig) -> list[tuple[str, str]]:
-    """Functions of a file that the commit did not touch."""
+def candidates(record: Record, config: DataConfig) -> list[tuple[str, str]]:
+    """Functions of a file that the commit did not touch.
+
+    A record reduced by `scripts/fetch_commitpack.py` already carries them.
+    """
+    if "candidates" in record:
+        return [(name, code) for name, code in record["candidates"] if _size_ok(code, config)]
     touched = {
         f.function_name
         for f in changed_in_source(
@@ -138,10 +144,10 @@ def synthetic_and_clean(
     for record in records:
         if counts["synthetic"] >= config.max_synthetic and counts["clean"] >= config.max_clean:
             break
-        candidates = _candidates(record, config)
-        if not candidates:
+        found = candidates(record, config)
+        if not found:
             continue
-        name, code = rng.choice(candidates)
+        name, code = rng.choice(found)
         if counts["synthetic"] < config.max_synthetic:
             mutant, bug_type = None, None
             # Try the rarest bug type first, to keep the types as balanced as the code allows.

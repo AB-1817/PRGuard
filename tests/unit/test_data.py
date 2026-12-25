@@ -128,3 +128,10 @@ def test_split_shares_are_roughly_80_10_10() -> None:
 def test_rewrite_that_cannot_be_built_is_discarded() -> None:
     # Mirroring `(x) > 0` would give `if0 < (x)`, which libcst refuses to build.
     assert rewrite_without_bug("def f(x):\n    if(x) > 0:\n        pass", random.Random(0)) is None
+
+
+def test_code_libcst_cannot_read_is_skipped() -> None:
+    code = "def f(a):\n    return.5\n"  # valid Python that libcst rejects
+    rng = random.Random(0)
+    assert mutate(code, BugType.WRONG_RETURN_VALUE, rng) is None
+    assert rewrite_without_bug(code, rng) is None
