@@ -1,10 +1,10 @@
 {
   "train": {
-    "samples": 30568,
+    "samples": 29448,
     "median_lines": 12.0,
     "max_lines": 150,
-    "median_tokens": 136.0,
-    "share_over_limit": 0.1183
+    "median_tokens": 134.0,
+    "share_over_limit": 0.113
   },
   "bugsinpy": {
     "samples": 1450,

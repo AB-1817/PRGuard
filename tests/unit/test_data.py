@@ -9,7 +9,13 @@ pytest.importorskip("libcst")
 
 from prguard.data.code import behaviour, changed_line_numbers  # noqa: E402
 from prguard.data.dedup import deduplicate  # noqa: E402
-from prguard.data.mine import DataConfig, is_excluded_repo, looks_like_fix, mined_pairs  # noqa: E402
+from prguard.data.mine import (  # noqa: E402
+    DataConfig,
+    is_excluded_licence,
+    is_excluded_repo,
+    looks_like_fix,
+    mined_pairs,
+)
 from prguard.data.mutate import BUG_TYPES, mutate, rewrite_without_bug  # noqa: E402
 from prguard.data.split import Groups, split_of  # noqa: E402
 from prguard.schemas import BugType, FunctionSample  # noqa: E402
@@ -135,3 +141,11 @@ def test_code_libcst_cannot_read_is_skipped() -> None:
     rng = random.Random(0)
     assert mutate(code, BugType.WRONG_RETURN_VALUE, rng) is None
     assert rewrite_without_bug(code, rng) is None
+
+
+def test_copyleft_and_unknown_licences_are_excluded() -> None:
+    config = DataConfig.model_validate(yaml.safe_load(Path("configs/data.yaml").read_text()))
+    for licence in ("agpl-3.0", "lgpl-2.1", "gpl-3.0", "unknown", ""):
+        assert is_excluded_licence({"license": licence}, config), licence
+    for licence in ("mit", "apache-2.0", "bsd-3-clause", "mpl-2.0"):
+        assert not is_excluded_licence({"license": licence}, config), licence

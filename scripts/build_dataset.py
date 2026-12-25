@@ -22,6 +22,7 @@ from prguard.data.dedup import deduplicate, unit_of
 from prguard.data.mine import (
     DataConfig,
     Record,
+    is_excluded_licence,
     is_excluded_repo,
     looks_like_fix,
     mined_pairs,
@@ -101,6 +102,8 @@ def main() -> None:
         groups.join(repo_names(record))  # before filtering, so every link counts
         if "skipped" in record:
             rejected[record["skipped"]] += 1
+        elif is_excluded_licence(record, config):
+            rejected["excluded licence"] += 1
         elif is_excluded_repo(record, excluded):
             rejected["BugsInPy project or fork"] += 1
         elif "candidates" in record:
@@ -226,6 +229,8 @@ def write_card(report: dict, path: Path) -> None:
         f"- BugsInPy commit `{report['bugsinpy_commit']}` supplies only the list of projects to "
         "exclude. None of its bugs are in these splits.",
         "",
+        f"- Licences left out: {', '.join(config['excluded_licences'])}.",
+        "",
         "## Construction",
         "- `mined`: a function before (label 1) and after (label 0) a commit whose subject "
         "looks like a fix. The labels are heuristic.",
@@ -237,6 +242,8 @@ def write_card(report: dict, path: Path) -> None:
         "prevalence, which is an assumption.",
         "",
         "## Label audit",
+        "",
+        "Done before the licence filter was added, on pairs mined the same way.",
         "",
         *audit_lines(),
         "",

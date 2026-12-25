@@ -21,6 +21,7 @@ class DataConfig(BaseModel):
     seed: int
     commitpack_revision: str
     commitpack_shards: list[int]
+    excluded_licences: list[str]
     bugsinpy_revision: str
     include_message: str
     exclude_message: str
@@ -46,6 +47,12 @@ def repo_names(record: Record) -> list[str]:
 def is_excluded_repo(record: Record, excluded: set[str]) -> bool:
     """`excluded` holds project names; matching the name alone also catches forks."""
     return any(name.split("/")[-1] in excluded for name in repo_names(record))
+
+
+def is_excluded_licence(record: Record, config: DataConfig) -> bool:
+    """Each entry is a prefix, so "agpl" covers every AGPL version."""
+    licence = (record.get("license") or "unknown").lower()
+    return licence.startswith(tuple(config.excluded_licences))
 
 
 def looks_like_fix(record: Record, config: DataConfig) -> bool:

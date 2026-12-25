@@ -21,3 +21,8 @@
 | `ReviewedFinding` wrapper | Add fields to `Finding` | `Finding` stays exactly what the LLM produces |
 | Mine CommitPack shards 1-4, filtering while streaming | Keep CommitPackFT | Its files are at most 97 lines, so functions were far shorter than real ones |
 | Gate 2 passes on the owner's audit (9 of 100 wrong) | Tighten the filters and rebuild | Under the 25% limit; the AI screen's less certain result is reported beside it |
+
+## Copyleft and unknown-licence code left out of the dataset
+Repositories under AGPL, GPL, LGPL or an unknown licence are excluded. The alternative was to
+keep them and document the risk. A model trained on the data will be published, so the simpler
+position was chosen. Cost: 5,123 records dropped; the dataset went from 38,515 to 36,881 samples.

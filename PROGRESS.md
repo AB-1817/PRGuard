@@ -17,24 +17,26 @@ Phase 3. Dataset rebuilt from CommitPack and training loop written. Label audit 
 
 ## Next
 1. Data source decided; dataset rebuilt, leakage tests pass, baselines rerun.
-2. Gate 2 done. Decide on AGPL/LGPL samples (`docs/LICENSES.md`).
+2. Gate 2 done. AGPL, GPL, LGPL and unknown-licence repositories removed; dataset rebuilt.
 3. Gate 3a: closed; the loop was written at the owner's request.
 4. Then: training script, experiments, MLflow, Kaggle launcher with a 200-sample smoke test,
    evaluation, ONNX export. `requirements-train.txt` is written with the smoke test.
 5. Stock LLM zero-shot baseline: script ready (`--llm`), not run.
 
 ## Open problems
-- Training functions are still shorter than real ones: median 12 lines and 136 tokens, against 26
-  and 266.5 in BugsInPy; 12% against 30% exceed 512 tokens (`results/length_gap.json`). The
+- Training functions are still shorter than real ones: median 12 lines and 134 tokens, against 26
+  and 266.5 in BugsInPy; 11% against 30% exceed 512 tokens (`results/length_gap.json`). The
   head-versus-window truncation comparison can now be run.
-- TF-IDF on real mined bugs (validation) is at chance: PR-AUC 0.507 at prevalence 0.5.
+- TF-IDF on real mined bugs (validation) is at chance: PR-AUC 0.504 at prevalence 0.5.
+- TF-IDF on the realistic validation subset has PR-AUC 0.097 (prevalence 0.05). It was 0.196
+  before the licence filter changed the data; with about 60 bugs this figure moves a lot.
 - Label noise: the owner's audit found 9 of 100 pairs wrong; a separate AI screen found 13
   wrong and 19 unclear, so the true share may be above the 25% limit.
 - BugsInPy: 440 of 501 bugs gave samples.
 - Stock model on two planted off-by-one bugs (one local run, not an evaluation): for one, the fix
   was right but the explanation and line were wrong; for the other, the fix was wrong. Both were
   labelled with an unhelpful type.
-- Realistic val and test subsets have few buggy functions (59 and 62), so intervals will be wide.
+- Realistic val and test subsets have few buggy functions (60 and 63), so intervals will be wide.
 - Very few synthetic `mutable_default_argument` samples (13 across splits).
 - The inference pipeline must dedent functions before the trained detector sees them.
 - Runner review of one planted bug: correct fix, but wrong explanation, wrong line (3, not 4),

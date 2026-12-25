@@ -2,16 +2,16 @@
   "max_length": 512,
   "splits": {
     "train": {
-      "samples": 30568,
-      "truncated": 3617,
-      "truncated_share": 0.1183,
-      "truncated_buggy": 1464
+      "samples": 29448,
+      "truncated": 3329,
+      "truncated_share": 0.113,
+      "truncated_buggy": 1315
     },
     "val": {
-      "samples": 4024,
-      "truncated": 528,
-      "truncated_share": 0.1312,
-      "truncated_buggy": 220
+      "samples": 3659,
+      "truncated": 441,
+      "truncated_share": 0.1205,
+      "truncated_buggy": 177
     }
   }
 }

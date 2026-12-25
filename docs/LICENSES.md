@@ -15,10 +15,13 @@ Checked 2026-12-25.
 
 ## Repository licences inside the dataset
 
-Across train, val and test: MIT 15702, Apache-2.0 8598, BSD-3 6756, AGPL-3.0 3412, BSD-2 1833,
-LGPL-2.1 966, MPL-2.0 434, ISC 312, Unlicense 255, CC0 104, EPL 68, Artistic-2.0 39, unknown 36.
-**To decide before training:** whether to drop AGPL, LGPL and unknown samples, since a model
-trained on them will be published.
+Repositories under AGPL, GPL, LGPL or an unknown licence are left out
+(`excluded_licences` in `configs/data.yaml`), because a model trained on the data will be
+published. 5,123 records were dropped for this.
+
+Samples per licence across train, val and test: mit 17074, apache-2.0 9300, bsd-3-clause 7243, bsd-2-clause 1991, mpl-2.0 481, isc 322, unlicense 271, cc0-1.0 105, epl-1.0 57, artistic-2.0 37.
+
+The label audit was done before this filter, on pairs mined the same way.
 
 ## Software
 
