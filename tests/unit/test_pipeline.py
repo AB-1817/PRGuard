@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 from prguard.config import RuntimeConfig
 from prguard.detector.heuristic import HeuristicDetector
-from prguard.github.summary import render
+from prguard.github.summary import render, wrap
 from prguard.llm.inference import Completion, PromptTooLong
 from prguard.pipeline import review
 
@@ -72,3 +72,10 @@ def test_oversized_function_is_skipped(make_repo: Callable) -> None:
 def test_model_text_stays_inside_code_fences(make_repo: Callable) -> None:
     text = render(run(make_repo, FakeLLM(BUG), max_functions=1))
     assert "````\n@someone <img src=x> ``` [link](http://x)\n````" in text
+
+
+def test_wrap_keeps_every_word_and_limits_line_length() -> None:
+    text = "word " * 100 + "\nsecond paragraph"
+    wrapped = wrap(text)
+    assert max(len(line) for line in wrapped.splitlines()) <= 90
+    assert wrapped.split() == text.split()

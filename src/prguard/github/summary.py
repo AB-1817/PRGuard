@@ -5,6 +5,7 @@ fenced blocks, where Markdown, HTML, links and @mentions are not interpreted.
 """
 
 import re
+import textwrap
 
 from prguard.schemas import ReviewResult
 
@@ -22,6 +23,11 @@ def code_span(text: str) -> str:
     text = " ".join(text.split())
     ticks = "`" * (_longest_backtick_run(text) + 1)
     return f"{ticks} {text} {ticks}"
+
+
+def wrap(text: str, width: int = 90) -> str:
+    """Break long lines, because GitHub does not wrap text inside a code block."""
+    return "\n".join(textwrap.fill(line, width) for line in text.splitlines())
 
 
 def render(result: ReviewResult) -> str:
@@ -47,7 +53,7 @@ def render(result: ReviewResult) -> str:
             f"Type: `{finding.bug_type}`, severity: `{finding.severity}`, "
             f"status: `{item.verification_status}`",
             "",
-            code_block(finding.explanation),
+            code_block(wrap(finding.explanation)),
         ]
         if finding.fixed_function:
             out += ["", "Suggested fix:", "", code_block(finding.fixed_function, "python")]
