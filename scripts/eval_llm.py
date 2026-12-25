@@ -27,7 +27,7 @@ from prguard.llm.training_data import example
 
 ROOT = Path(__file__).parents[1]
 SEED = 13
-PER_GROUP = 100  # buggy and clean functions drawn from each source
+PER_GROUP = 50  # buggy and clean functions drawn from each source
 
 
 def sample(rows: list[dict[str, Any]], per_group: int, seed: int) -> list[dict[str, Any]]:

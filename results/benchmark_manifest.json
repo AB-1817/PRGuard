@@ -1,0 +1,23 @@
+{
+  "config": {
+    "seed": 13,
+    "cases_per_kind": 40,
+    "extra_functions": [
+      0,
+      4
+    ],
+    "line_tolerance": 2,
+    "bootstrap_samples": 2000
+  },
+  "cases": 120,
+  "by_kind": {
+    "real": 40,
+    "synthetic": 40,
+    "clean": 40
+  },
+  "changed_functions": 355,
+  "repositories": 113,
+  "sha256": "0e058abd69c3b3766b7c10df3499d531dfa415bada9aae5844194a40f299ed70",
+  "bugsinpy_cases": 0,
+  "note": "No BugsInPy reproductions yet, and no case has tests to run."
+}

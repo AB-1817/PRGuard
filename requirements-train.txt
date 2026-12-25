@@ -1,0 +1,15 @@
+# Packages for the Kaggle notebooks. Kaggle's own torch, numpy, pyarrow and scikit-learn are used.
+# NOT YET TESTED ON KAGGLE: the versions are the ones the scripts were tried with locally
+# (CPU, tiny models). Confirm or correct them with the smoke runs.
+transformers==5.27.1
+peft==0.22.0
+trl==1.20.0
+datasets==5.2.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
+pydantic>=2.12
+pyyaml>=6
+libcst>=1.8
+datasketch
+onnx==1.24.0
+onnxruntime>=1.22

@@ -190,8 +190,16 @@ def parse_junit(text: str) -> dict[str, str]:
     return outcomes
 
 
+def make_readable(directory: Path) -> None:
+    """The container's unprivileged user must be able to read the mounted files on Linux."""
+    for path in [directory, *directory.rglob("*")]:
+        if not path.is_symlink():
+            path.chmod(path.stat().st_mode | (0o755 if path.is_dir() else 0o644))
+
+
 def run_tests(image: str, workspace: Path, limits: Limits) -> SuiteRun:
     """Run pytest on a copy of `workspace`."""
+    make_readable(workspace)
     marker = f"REPORT-{secrets.token_hex(8)}"
     script = (
         "mkdir /tmp/work && cp -r /workspace/. /tmp/work && cd /tmp/work && "

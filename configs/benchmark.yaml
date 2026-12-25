@@ -1,0 +1,6 @@
+# Phase 7. Fixed before any system was run on these cases; do not change it afterwards.
+seed: 13
+cases_per_kind: 40          # kinds: real (a mined fix reverted), synthetic, clean
+extra_functions: [0, 4]     # unrelated harmless changes added to each case
+line_tolerance: 2           # "caught": the right function and a line this close to the bug
+bootstrap_samples: 2000
