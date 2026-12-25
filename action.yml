@@ -1,0 +1,39 @@
+name: PRGuard
+description: Review the Python functions changed by a pull request (early prototype)
+inputs:
+  base-sha:
+    description: Base commit of the pull request
+    required: true
+  head-sha:
+    description: Head commit of the pull request
+    required: true
+  pr-number:
+    description: Pull request number
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        enable-cache: false
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/huggingface/hub
+        key: prguard-models-${{ hashFiles(format('{0}/configs/runtime.yaml', github.action_path)) }}
+    - name: Install PRGuard
+      shell: bash
+      env:
+        UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/prguard-venv
+      run: >-
+        uv sync --frozen --no-dev --extra llm --python 3.11 --project "$GITHUB_ACTION_PATH"
+    - name: Review
+      shell: bash
+      env:
+        BASE_SHA: ${{ inputs.base-sha }}
+        HEAD_SHA: ${{ inputs.head-sha }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+      run: >-
+        "$RUNNER_TEMP/prguard-venv/bin/prguard" review
+        --repo "$GITHUB_WORKSPACE" --base "$BASE_SHA" --head "$HEAD_SHA" --pr "$PR_NUMBER"
+        --config "$GITHUB_ACTION_PATH/configs/runtime.yaml"
+        --output "$RUNNER_TEMP/review.json" --summary "$GITHUB_STEP_SUMMARY"
