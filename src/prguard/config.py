@@ -7,14 +7,23 @@ picked up by accident: a config is only read when its path is passed explicitly.
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class RuntimeConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    threshold: float = 0.3
+    threshold: float | None = None  # None: the detector's own threshold
     max_functions: int = 3
+    max_scored_functions: int = 200
+    ignored_paths: list[str] = []  # glob patterns such as "docs/*"
+    detector_repo: str | None = None  # Hugging Face repo of the trained detector
+    detector_revision: str | None = None
+    retrieval: bool = True
+    context_budget_tokens: int = 1200
+    max_comments: int = 5
+    sandbox: bool = False
+    test_timeout_seconds: int = 120
     llm_repo: str = "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
     llm_file: str = "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
     llm_revision: str = "f86cb2c1fa58255f8052cc32aeede1b7482d4361"
@@ -22,6 +31,32 @@ class RuntimeConfig(BaseModel):
     max_output_tokens: int = 1024
     threads: int = 4
     seed: int = 0
+
+
+class RepoSettings(BaseModel):
+    """What a reviewed repository may set in its `.prguard.yml`, read from the base commit."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    threshold: float | None = Field(None, ge=0, le=1)
+    max_comments: int | None = Field(None, ge=0, le=5)
+    ignored_paths: list[str] | None = None
+    sandbox: bool | None = None
+
+
+def with_repo_settings(config: RuntimeConfig, text: str | None) -> RuntimeConfig:
+    """Raises `ValueError` if the file is not valid."""
+    if text is None:
+        return config
+    try:
+        settings = RepoSettings.model_validate(yaml.safe_load(text) or {})
+    except yaml.YAMLError as error:
+        raise ValueError(str(error)) from error
+    update = {k: v for k, v in settings.model_dump().items() if v is not None}
+    # A repository can switch the sandbox off, never on where the caller left it off.
+    if "sandbox" in update:
+        update["sandbox"] = update["sandbox"] and config.sandbox
+    return config.model_copy(update=update)
 
 
 def load_config(path: Path | None = None) -> RuntimeConfig:

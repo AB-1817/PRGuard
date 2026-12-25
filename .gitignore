@@ -14,5 +14,6 @@ data/*
 *.parquet
 *.db
 mlruns/
+runs/
 .env
 review.json

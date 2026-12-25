@@ -1,10 +1,14 @@
 from collections.abc import Callable
 
-from prguard.config import RuntimeConfig
+import pytest
+
+from prguard.config import RuntimeConfig, with_repo_settings
 from prguard.detector.heuristic import HeuristicDetector
 from prguard.github.summary import render, wrap
 from prguard.llm.inference import Completion, PromptTooLong
 from prguard.pipeline import review
+from prguard.sandbox.verify import Verification
+from prguard.schemas import VerificationStatus
 
 
 class FakeLLM:
@@ -79,3 +83,52 @@ def test_wrap_keeps_every_word_and_limits_line_length() -> None:
     wrapped = wrap(text)
     assert max(len(line) for line in wrapped.splitlines()) <= 90
     assert wrapped.split() == text.split()
+
+
+class Checker:
+    def __init__(self, *statuses: str) -> None:
+        self.statuses, self.seen = list(statuses), []
+
+    def verify(self, function: object, fixed_function: str) -> Verification:
+        self.seen.append(fixed_function)
+        return Verification(VerificationStatus(self.statuses.pop(0)), "because", "log")
+
+
+def review_one(make_repo: Callable, llm: FakeLLM, checker: Checker, **config: object):
+    repo = make_repo()
+    base = repo.commit({"m.py": "def f0():\n    return 1\n"})
+    head = repo.commit({"m.py": "def f0():\n    return 2\n"})
+    settings = RuntimeConfig(**config)
+    return review(
+        repo.path, base, head, settings, HeuristicDetector(), lambda: llm, checker=checker
+    )
+
+
+def test_a_failed_fix_gets_exactly_one_repair(make_repo: Callable) -> None:
+    llm, checker = FakeLLM(BUG), Checker("failed", "verified")
+    result = review_one(make_repo, llm, checker)
+    assert llm.calls == 2 and len(checker.seen) == 2
+    assert result.findings[0].repaired
+    assert result.verification_status == VerificationStatus.VERIFIED
+
+
+def test_a_repair_that_also_fails_is_reported_as_failed(make_repo: Callable) -> None:
+    llm, checker = FakeLLM(BUG), Checker("failed", "failed")
+    result = review_one(make_repo, llm, checker)
+    assert llm.calls == 2 and not result.findings[0].repaired
+    assert result.verification_status == VerificationStatus.FAILED
+
+
+def test_ignored_paths_are_not_reviewed(make_repo: Callable) -> None:
+    llm = FakeLLM(BUG)
+    result = review_one(make_repo, llm, Checker(), ignored_paths=["*.py"])
+    assert llm.calls == 0 and result.detector_scores == []
+
+
+def test_a_repository_cannot_change_the_model_or_switch_the_sandbox_on() -> None:
+    config = RuntimeConfig()
+    assert with_repo_settings(config, "sandbox: true").sandbox is False
+    assert with_repo_settings(config, "max_comments: 2").max_comments == 2
+    for bad in ("llm_repo: evil/model", "max_comments: 500", ": :"):
+        with pytest.raises(ValueError):
+            with_repo_settings(config, bad)

@@ -1,6 +1,15 @@
 # Runtime settings. Must match the defaults in src/prguard/config.py (tested).
-threshold: 0.3
+threshold: null
 max_functions: 3
+max_scored_functions: 200
+ignored_paths: []
+detector_repo: null
+detector_revision: null
+retrieval: true
+context_budget_tokens: 1200
+max_comments: 5
+sandbox: false
+test_timeout_seconds: 120
 llm_repo: "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
 llm_file: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
 llm_revision: "f86cb2c1fa58255f8052cc32aeede1b7482d4361"

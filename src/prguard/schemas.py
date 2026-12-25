@@ -84,6 +84,9 @@ class ReviewedFinding(Model):
     detector_score: float
     finding: Finding
     verification_status: VerificationStatus = VerificationStatus.UNTESTED
+    verification_reason: str = ""
+    original_function: str = ""  # to show the fix as a diff
+    repaired: bool = False  # the fix is the model's second attempt
 
 
 class DetectorScore(Model):

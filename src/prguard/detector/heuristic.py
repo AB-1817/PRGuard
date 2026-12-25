@@ -21,6 +21,7 @@ _RISKY = [
 
 class HeuristicDetector:
     version = "heuristic-v0"
+    threshold = 0.3
 
     def score(self, functions: Sequence[ChangedFunction]) -> list[float]:
         scores = []
