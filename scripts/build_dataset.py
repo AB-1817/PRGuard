@@ -198,6 +198,21 @@ def main() -> None:
         sys.exit(f"Shortcut check failed: {bad}")
 
 
+def audit_lines() -> list[str]:
+    path = ROOT / "results" / "label_audit.json"
+    if not path.exists():
+        return ["Not yet audited."]
+    audit = json.loads(path.read_text(encoding="utf-8"))
+    owner, screen = audit["owner_audit"], audit["ai_screen"]
+    return [
+        f"{audit['size']} random mined training pairs (`results/label_audit.json`):",
+        "",
+        f"- Owner's audit: {owner['not_a_fix']} were not real bug fixes.",
+        f"- Separate AI screen of the same pairs: {screen['not_a_fix']} were not, and "
+        f"{screen['unsure']} were unclear.",
+    ]
+
+
 def write_card(report: dict, path: Path) -> None:
     config = report["config"]
     lines = [
@@ -213,13 +228,17 @@ def write_card(report: dict, path: Path) -> None:
         "",
         "## Construction",
         "- `mined`: a function before (label 1) and after (label 0) a commit whose subject "
-        "looks like a fix. The labels are heuristic and unaudited until the audit is done.",
+        "looks like a fix. The labels are heuristic.",
         "- `synthetic`: an injected bug (1) and its original (0). The original is assumed correct.",
         "- `clean`: a function the commit did not touch. Assumed, not proven, bug-free.",
         f"- Near duplicates removed at MinHash similarity {config['near_duplicate_threshold']}.",
         "- Split 80/10/10 by connected repository group.",
         f"- `realistic` subsets of val and test use {config['realistic_prevalence']:.0%} bug "
         "prevalence, which is an assumption.",
+        "",
+        "## Label audit",
+        "",
+        *audit_lines(),
         "",
         "## Known limitation",
         "",

@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phase 3. Dataset rebuilt from CommitPack and training loop written. Waiting on the label audit (Gate 2).
+Phase 3. Dataset rebuilt from CommitPack and training loop written. Label audit done (Gate 2).
 
 ## Done
 - Phase 0: scaffold, schemas, tests, CI workflow, limits, licences, architecture.
@@ -17,7 +17,7 @@ Phase 3. Dataset rebuilt from CommitPack and training loop written. Waiting on t
 
 ## Next
 1. Data source decided; dataset rebuilt, leakage tests pass, baselines rerun.
-2. Owner audits 100 labels (Gate 2). Decide on AGPL/LGPL samples (`docs/LICENSES.md`).
+2. Gate 2 done. Decide on AGPL/LGPL samples (`docs/LICENSES.md`).
 3. Gate 3a: closed; the loop was written at the owner's request.
 4. Then: training script, experiments, MLflow, Kaggle launcher with a 200-sample smoke test,
    evaluation, ONNX export. `requirements-train.txt` is written with the smoke test.
@@ -28,6 +28,8 @@ Phase 3. Dataset rebuilt from CommitPack and training loop written. Waiting on t
   and 266.5 in BugsInPy; 12% against 30% exceed 512 tokens (`results/length_gap.json`). The
   head-versus-window truncation comparison can now be run.
 - TF-IDF on real mined bugs (validation) is at chance: PR-AUC 0.507 at prevalence 0.5.
+- Label noise: the owner's audit found 9 of 100 pairs wrong; a separate AI screen found 13
+  wrong and 19 unclear, so the true share may be above the 25% limit.
 - BugsInPy: 440 of 501 bugs gave samples.
 - Stock model on two planted off-by-one bugs (one local run, not an evaluation): for one, the fix
   was right but the explanation and line were wrong; for the other, the fix was wrong. Both were

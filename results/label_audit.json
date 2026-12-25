@@ -1,0 +1,21 @@
+{
+  "sample": "mined training pairs, random",
+  "size": 100,
+  "owner_audit": {
+    "real_fix": 91,
+    "not_a_fix": 9
+  },
+  "ai_screen": {
+    "real_fix": 68,
+    "not_a_fix": 13,
+    "unsure": 19
+  },
+  "ai_then_owner": {
+    "n/n": 5,
+    "n/y": 8,
+    "unsure/n": 3,
+    "unsure/y": 16,
+    "y/n": 1,
+    "y/y": 67
+  }
+}
