@@ -1,45 +1,38 @@
 # Progress
 
-## Current phase
-Phase 3. Dataset rebuilt from CommitPack and training loop written. Label audit done (Gate 2).
+## Current state
+Everything that does not need a GPU, a second account or the owner's decision is built. Nothing
+has been trained. Commits since the training loop are local; nothing new is pushed.
 
-## Done
-- Phase 0: scaffold, schemas, tests, CI workflow, limits, licences, architecture.
-- Phase 1 steps 1-4: diff parser, placeholder detector, stock LLM with JSON schema, CLI.
-- Phase 1 steps 5-6: the Action reviewed a real PR in `AB-1817/prguard-playground`. Timing is in
-  `results/phase1_runner.json`, far inside the 10-minute limit, so no fallback was needed.
-- Phase 2: dataset built (`docs/DATASET_CARD.md`), leakage tests pass, rebuild gave the same
-  report. The test split has only been read by the build and leakage checks, not to evaluate.
-
-- Phase 3 so far: model, losses, truncation, metrics, BugsInPy test set
-  (`results/bugsinpy_report.json`), baselines on validation (`results/baselines_val.json`), and
-  the training-loop exercise (`docs/learn/TRAINING_LOOP.md`).
+## Phases
+| Phase | Built | Still open |
+|---|---|---|
+| 0 Scaffold | done | CI result on GitHub not confirmed since the earlier push |
+| 1 End to end | done (Gate 1) | |
+| 2 Dataset | done (Gate 2) | |
+| 3 Detector | loop, training and experiment scripts, export, runtime, notebook | Gate 3b; results; stock LLM baseline running |
+| 4 Fine-tuning | data, QLoRA script, evaluation, notebooks, `LoRALinear` exercise | Gates 4a, 4b, 4c |
+| 5 Retrieval, sandbox | done; attack tests pass | retrieval ablation (needs the fine-tuned model) |
+| 6 Action | done and tested with a fake GitHub | Gate 6 on a real repository and a fork |
+| 7 Evaluation | 120 frozen cases, runner, report, CI gate | the four-system run; BugsInPy reproductions |
+| 8 Release | site, README, case study, interview notes | results, demo GIF, 30 interview questions, resume bullets, Gate 8 |
 
 ## Next
-1. Data source decided; dataset rebuilt, leakage tests pass, baselines rerun.
-2. Gate 2 done. AGPL, GPL, LGPL and unknown-licence repositories removed; dataset rebuilt.
-3. Gate 3a: closed; the loop was written at the owner's request.
-4. Then: training script, experiments, MLflow, Kaggle launcher with a 200-sample smoke test,
-   evaluation, ONNX export. `requirements-train.txt` is written with the smoke test.
-5. Stock LLM zero-shot baseline: script ready (`--llm`), not run.
+1. Owner: `HUMAN_TODO.md`.
+2. When the stock baselines finish: add them to the README with `scripts/llm_table.py`.
+3. After Kaggle: test and BugsInPy evaluation, error analysis, export, benchmark.
 
 ## Open problems
-- Training functions are still shorter than real ones: median 12 lines and 134 tokens, against 26
-  and 266.5 in BugsInPy; 11% against 30% exceed 512 tokens (`results/length_gap.json`). The
-  head-versus-window truncation comparison can now be run.
-- TF-IDF on real mined bugs (validation) is at chance: PR-AUC 0.504 at prevalence 0.5.
-- TF-IDF on the realistic validation subset has PR-AUC 0.097 (prevalence 0.05). It was 0.196
-  before the licence filter changed the data; with about 60 bugs this figure moves a lot.
-- Label noise: the owner's audit found 9 of 100 pairs wrong; a separate AI screen found 13
-  wrong and 19 unclear, so the true share may be above the 25% limit.
-- BugsInPy: 440 of 501 bugs gave samples.
-- Stock model on two planted off-by-one bugs (one local run, not an evaluation): for one, the fix
-  was right but the explanation and line were wrong; for the other, the fix was wrong. Both were
-  labelled with an unhelpful type.
-- Realistic val and test subsets have few buggy functions (60 and 63), so intervals will be wide.
-- Very few synthetic `mutable_default_argument` samples (13 across splits).
-- The inference pipeline must dedent functions before the trained detector sees them.
-- Runner review of one planted bug: correct fix, but wrong explanation, wrong line (3, not 4),
-  type `other` and severity low.
-- The job summary puts the explanation in a code block that does not wrap, so it is hard to read.
+- The stock model is fooled by a comment (10 of 10, `results/injection_eval.json`). Training data
+  now has steering comments in 10% of buggy examples; the effect is not measured yet.
+- The stock model often guesses "missing None check"; see the demo reviews.
+- int8 export moved a score by up to 0.30 on an untrained model. Measure on the trained one.
+- Training functions are shorter than real ones (median 12 lines against 26 in BugsInPy).
+- TF-IDF is at chance on real mined bugs.
+- Label noise: 9 of 100 pairs wrong in the owner's audit; a separate AI screen suggests more.
+- Fine-tuning data has no retrieved context, but the reviewer adds it.
+- Benchmark cases have no tests, so they cannot show verification statuses.
+- One model reply was unusable for an unknown reason in an early run; the known cause (raw line
+  breaks in strings) is fixed.
+- Kaggle scripts and `requirements-train.txt` have not run on Kaggle.
 - Project licence not chosen. Hugging Face username not given.

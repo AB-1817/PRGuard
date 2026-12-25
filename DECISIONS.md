@@ -26,3 +26,21 @@
 Repositories under AGPL, GPL, LGPL or an unknown licence are excluded. The alternative was to
 keep them and document the risk. A model trained on the data will be published, so the simpler
 position was chosen. Cost: 5,123 records dropped; the dataset went from 38,515 to 36,881 samples.
+
+## Phases 3 to 8 (built while the owner was away)
+| Decision | Alternative | Reason |
+|---|---|---|
+| Choose loss, sources and truncation by PR-AUC on real validation pairs | PR-AUC over all validation | Real bugs are what matters; injected ones would dominate |
+| Detector runs from ONNX with `onnxruntime` and `tokenizers` | Load with transformers | Much smaller install on the runner |
+| A repository may only set threshold, comment count, ignored paths and sandbox off | Any setting | It must not be able to choose the model |
+| A fix that leaves a failing test failing is `untested`, with the reason shown | `failed` | `failed` means it breaks something or does not apply |
+| One repair attempt whenever there is test output, adopted only if it then passes | Only for `failed` | A fix that did not fix the failing test deserves the retry |
+| No "suggestion" blocks in comments, only diffs | One-click suggestions | Model code should not be applied with one click |
+| Nothing is posted for pull requests that edit `.github/` | Post with a warning | Their results can be forged |
+| Replies with raw line breaks in strings are accepted; strict validity is reported separately | Reject | Correct fixes were being discarded |
+| Fixed prompt delimiter in evaluations, random in real reviews | Random everywhere | Results must be reproducible |
+| Steering comments in some buggy training examples, worded unlike the probe | None | The stock model obeys such comments |
+| Severity set by rule in training targets and not evaluated | Ask the owner to label | No ground truth exists |
+| LLM evaluation samples 50 buggy and 50 clean per source | 100 | About 21 s per function on a laptop CPU |
+| Benchmark built from test-split functions, frozen before any system ran | Reproduce BugsInPy first | Reproduction needs old Python versions per project; not yet done |
+| `LoRALinear` left unwritten | Write it | It is the owner's learning exercise |
