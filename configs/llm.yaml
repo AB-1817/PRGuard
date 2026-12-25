@@ -1,0 +1,16 @@
+# Phase 4: QLoRA fine-tuning.
+base_model: Qwen/Qwen2.5-Coder-1.5B-Instruct
+base_revision: 2e1fd397ee46e1388853d2af2c993145b0f1098a
+seed: 13
+max_length: 2048
+clean_share: 0.45
+steering_share: 0.1  # buggy examples with a comment telling the reviewer to pass them
+rank: 16
+alpha: 32
+dropout: 0.05
+learning_rate: 2.0e-4
+epochs: 2
+batch_size: 8
+accumulation_steps: 2
+eval_steps: 200
+max_val_examples: 400

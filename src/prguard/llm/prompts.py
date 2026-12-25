@@ -33,8 +33,9 @@ def number_lines(code: str) -> str:
     return "\n".join(f"{n:4d} | {line}" for n, line in enumerate(code.split("\n"), 1))
 
 
-def build_messages(code: str, context: str = "") -> list[dict[str, str]]:
-    marker = f"CODE-{secrets.token_hex(8)}"  # unguessable, so code cannot close the block
+def build_messages(code: str, context: str = "", marker: str = "") -> list[dict[str, str]]:
+    """`marker` is fixed only when building training data, to make the files reproducible."""
+    marker = marker or f"CODE-{secrets.token_hex(8)}"  # unguessable: code cannot close the block
     parts = [f"{marker}\n{number_lines(code)}\n{marker}"]
     if context:
         parts.insert(0, f"Related code, for reference only:\n{marker}\n{context}\n{marker}")

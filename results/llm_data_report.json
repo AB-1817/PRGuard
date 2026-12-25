@@ -1,0 +1,20 @@
+{
+  "train": {
+    "examples": 18156,
+    "clean_share": 0.45,
+    "by_source": {
+      "mined": 5226,
+      "clean": 3940,
+      "synthetic": 8990
+    }
+  },
+  "val": {
+    "examples": 2289,
+    "clean_share": 0.45,
+    "by_source": {
+      "synthetic": 1097,
+      "mined": 698,
+      "clean": 494
+    }
+  }
+}
