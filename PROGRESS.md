@@ -1,7 +1,7 @@
 # Progress
 
 ## Current phase
-Phases 0 and 1 done (Gates 0 and 1 passed, CI green). Phase 2 built, waiting on the audit (Gate 2).
+Phase 3. Waiting on a data decision, then Gate 3a (owner writes the training loop).
 
 ## Done
 - Phase 0: scaffold, schemas, tests, CI workflow, limits, licences, architecture.
@@ -11,12 +11,26 @@ Phases 0 and 1 done (Gates 0 and 1 passed, CI green). Phase 2 built, waiting on 
 - Phase 2: dataset built (`docs/DATASET_CARD.md`), leakage tests pass, rebuild gave the same
   report. The test split has only been read by the build and leakage checks, not to evaluate.
 
+- Phase 3 so far: model, losses, truncation, metrics, BugsInPy test set
+  (`results/bugsinpy_report.json`), baselines on validation (`results/baselines_val.json`), and
+  the training-loop exercise (`docs/learn/TRAINING_LOOP.md`).
+
 ## Next
-1. After Gate 2: tighten filters if more than about 25% of mined labels are wrong.
-2. Phase 3: baselines, dataset and collate code, then the training loop interface and tests
-   for the owner to implement (Gate 3a).
+1. Decide the data source (see the first open problem). Rebuild and rerun baselines if changed.
+2. Audit 100 labels (Gate 2) on the final data.
+3. Gate 3a: owner writes `src/prguard/detector/train.py`.
+4. Then: training script, experiments, MLflow, Kaggle launcher with a 200-sample smoke test,
+   evaluation, ONNX export. `requirements-train.txt` is written with the smoke test.
+5. Stock LLM zero-shot baseline: script ready (`--llm`), not run.
 
 ## Open problems
+- **Training functions are far shorter than real ones.** CommitPackFT files are at most 97 lines.
+  Median function length is 7 lines in train and 26 in BugsInPy, and 30% of BugsInPy functions
+  exceed the 512-token limit (`results/length_gap.json`). No training function does, so the
+  head-versus-window truncation comparison cannot be run on this data. Proposed: mine full
+  CommitPack Python shards instead.
+- TF-IDF on real mined bugs (validation) is at chance: PR-AUC 0.511 at prevalence 0.5.
+- BugsInPy: 440 of 501 bugs gave samples.
 - Stock model on two planted off-by-one bugs (one local run, not an evaluation): for one, the fix
   was right but the explanation and line were wrong; for the other, the fix was wrong. Both were
   labelled with an unhelpful type.

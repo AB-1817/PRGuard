@@ -8,7 +8,7 @@ from pathlib import Path
 import tree_sitter_python
 from tree_sitter import Language, Node, Parser
 
-_PARSER = Parser(Language(tree_sitter_python.language()))
+_PYTHON = Language(tree_sitter_python.language())
 
 
 @dataclass(frozen=True)
@@ -39,7 +39,8 @@ def extract_functions(source: str) -> list[Function]:
     lines = source.split("\n")
     found: list[tuple[str, Node, Node]] = []  # qualname, outer node, definition node
 
-    stack: list[tuple[Node, tuple[str, ...]]] = [(_PARSER.parse(data).root_node, ())]
+    tree = Parser(_PYTHON).parse(data)  # a new one each time: a Parser is not thread-safe
+    stack: list[tuple[Node, tuple[str, ...]]] = [(tree.root_node, ())]
     while stack:  # iterative, so deeply nested input cannot exhaust the recursion limit
         node, scope = stack.pop()
         if node.type in ("function_definition", "class_definition"):

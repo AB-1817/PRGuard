@@ -1,0 +1,18 @@
+model: microsoft/unixcoder-base
+revision: 5604afdc964f6c53782a6813140ade5216b99006
+max_length: 512
+truncation: head        # head | window
+dropout: 0.1
+loss: bce               # bce | focal
+focal_gamma: 2.0
+sources: [mined, synthetic, clean]
+epochs: 4
+batch_size: 16
+accumulation_steps: 2
+learning_rate: 2.0e-5
+weight_decay: 0.01
+warmup_fraction: 0.1
+max_grad_norm: 1.0
+patience: 2
+seeds: [13, 14, 15]
+amp: true

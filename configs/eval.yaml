@@ -1,0 +1,4 @@
+# Recall is reported at this precision.
+fixed_precision: 0.5
+calibration_bins: 10
+seed: 13

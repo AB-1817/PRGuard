@@ -30,5 +30,7 @@ Checked 2026-12-25.
 | scikit-learn | 1.9.1 | BSD-3-Clause |
 | pyarrow | 27.0.0 | Apache-2.0 |
 | numpy | 2.4.6 | BSD-3-Clause and others |
+| torch | 2.16.0 (CPU) | BSD-3-Clause and others |
+| transformers | 5.27.1 | Apache-2.0 |
 
 Training libraries are recorded when `requirements-train.txt` is created.

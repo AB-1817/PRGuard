@@ -1,0 +1,14 @@
+{
+  "bugsinpy_commit": "11c5f1eea954a42132cfd06bf257766a7963e0fd",
+  "bugs_listed": 501,
+  "bugs_with_samples": 440,
+  "samples": 1450,
+  "buggy_functions": 725,
+  "projects": 17,
+  "skipped": {
+    "new or ambiguous function": 90,
+    "only comments or layout changed": 17,
+    "does not parse as Python 3": 4,
+    "file could not be downloaded": 35
+  }
+}

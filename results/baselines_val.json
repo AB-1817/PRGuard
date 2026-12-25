@@ -1,0 +1,82 @@
+{
+  "split": "val",
+  "train_prior": 0.3380342495323068,
+  "systems": {
+    "random_at_prior": {
+      "threshold": 0.33803425053230685,
+      "metrics": {
+        "mined": {
+          "n": 420,
+          "positives": 210,
+          "prevalence": 0.5,
+          "pr_auc": 0.48869648869648874,
+          "roc_auc": 0.47619047619047616,
+          "f1": 0.46078431372549017,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.16196574999626462,
+          "pair_accuracy": 0.47619047619047616
+        },
+        "synthetic": {
+          "n": 624,
+          "positives": 312,
+          "prevalence": 0.5,
+          "pr_auc": 0.5049025809716599,
+          "roc_auc": 0.5096153846153846,
+          "f1": 0.5032467532467533,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.16196574998051372,
+          "pair_accuracy": 0.5096153846153846
+        },
+        "realistic": {
+          "n": 540,
+          "positives": 27,
+          "prevalence": 0.05,
+          "pr_auc": 0.0468936678614098,
+          "roc_auc": 0.4619883040935672,
+          "f1": 0.0784313725490196,
+          "recall_at_precision_0.5": 0.0,
+          "calibration_error": 0.28803425004897354,
+          "pair_accuracy": null
+        }
+      }
+    },
+    "tfidf_logreg": {
+      "threshold": 0.6530394816978616,
+      "metrics": {
+        "mined": {
+          "n": 420,
+          "positives": 210,
+          "prevalence": 0.5,
+          "pr_auc": 0.5113219606825976,
+          "roc_auc": 0.5044444444444445,
+          "f1": 0.018691588785046728,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.11982704413062813,
+          "pair_accuracy": 0.5190476190476191
+        },
+        "synthetic": {
+          "n": 624,
+          "positives": 312,
+          "prevalence": 0.5,
+          "pr_auc": 0.7386788509842268,
+          "roc_auc": 0.7111326840894149,
+          "f1": 0.31466666666666665,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.0635604439076908,
+          "pair_accuracy": 0.7740384615384616
+        },
+        "realistic": {
+          "n": 540,
+          "positives": 27,
+          "prevalence": 0.05,
+          "pr_auc": 0.22483787321749912,
+          "roc_auc": 0.6944624936827666,
+          "f1": 0.32432432432432434,
+          "recall_at_precision_0.5": 0.2222222222222222,
+          "calibration_error": 0.315977627885549,
+          "pair_accuracy": null
+        }
+      }
+    }
+  }
+}

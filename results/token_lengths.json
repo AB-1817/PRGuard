@@ -1,0 +1,17 @@
+{
+  "max_length": 512,
+  "splits": {
+    "train": {
+      "samples": 13898,
+      "truncated": 0,
+      "truncated_share": 0.0,
+      "truncated_buggy": 0
+    },
+    "val": {
+      "samples": 1557,
+      "truncated": 0,
+      "truncated_share": 0.0,
+      "truncated_buggy": 0
+    }
+  }
+}

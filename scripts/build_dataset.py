@@ -217,6 +217,11 @@ def write_card(report: dict, path: Path) -> None:
         f"- `realistic` subsets of val and test use {config['realistic_prevalence']:.0%} bug "
         "prevalence, which is an assumption.",
         "",
+        "## Known limitation",
+        "",
+        "CommitPackFT contains only small files, so these functions are much shorter than the "
+        "BugsInPy ones (`results/length_gap.json`).",
+        "",
         "## Counts",
         "",
         f"Rows read: {report['rows_read']}. Fix-like commits: {report['fix_commits_by_message']}. "

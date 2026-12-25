@@ -1,0 +1,16 @@
+{
+  "train": {
+    "samples": 13898,
+    "median_lines": 7.0,
+    "max_lines": 53,
+    "median_tokens": 67.0,
+    "share_over_limit": 0.0
+  },
+  "bugsinpy": {
+    "samples": 1450,
+    "median_lines": 26.0,
+    "max_lines": 756,
+    "median_tokens": 266.5,
+    "share_over_limit": 0.2979
+  }
+}
