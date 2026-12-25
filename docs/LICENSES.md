@@ -10,7 +10,7 @@ Checked 2026-12-25.
 | Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF | f86cb2c1fa58 | Apache-2.0 | Official quantisations, used in Phase 1 |
 | microsoft/unixcoder-base | 5604afdc964f | Apache-2.0 | Weights are `pytorch_model.bin` (pickle); load with `weights_only=True` |
 | bigcode/commitpackft | fc56fe33c030 | MIT (dataset card); each row has its repo licence | Python: `data/python/data.jsonl`, card lists 56,025 rows. Fields seen: commit, old_file, new_file, old_contents, new_contents, subject, message, lang, license, repos. Old loading script, so read the JSONL directly |
-| soarsmu/BugsInPy | not pinned yet | **No licence file** | Evaluate locally only; do not commit or republish its contents |
+| soarsmu/BugsInPy | 11c5f1eea954 | **No licence file** | Evaluate locally only; do not commit or republish its contents |
 | bigcode/commitpack (fallback) | not verified | not verified | The metadata request failed |
 
 ## Software
@@ -25,5 +25,10 @@ Checked 2026-12-25.
 | llama-cpp-python | 0.3.36 | MIT |
 | huggingface-hub | 2.8.0 | Apache-2.0 |
 | pytest / ruff / mypy | 9.2.0 / 0.17.8 / 2.5.0 | MIT |
+| libcst | 1.10.0 | MIT |
+| datasketch | 2.1.0 | MIT |
+| scikit-learn | 1.9.1 | BSD-3-Clause |
+| pyarrow | 27.0.0 | Apache-2.0 |
+| numpy | 2.4.6 | BSD-3-Clause and others |
 
 Training libraries are recorded when `requirements-train.txt` is created.

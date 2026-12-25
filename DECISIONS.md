@@ -9,4 +9,9 @@
 | tree-sitter for function extraction | stdlib `ast` | Still extracts functions from files with syntax errors; needed for retrieval later |
 | Changed = the function's own text differs from the base version | Map diff hunks to line ranges | Deletions, moves and nested functions are handled without special cases |
 | Config defaults in code, file only when passed | Read config from the working directory | The working directory is the untrusted PR checkout |
+| Fix commits picked by subject-line keywords | Whole message; an LLM filter | Cheap and reproducible; the audit measures the error |
+| Deduplicate whole pairs, before splitting | Deduplicate within splits | No near duplicate can cross splits |
+| Realistic prevalence 5% | Another value | An assumption; no measured rate for real PRs |
+| Shortcut limit ROC-AUC 0.6 | 0.5 exactly | Judgement call for "clearly beats chance" |
+| Training code is dedented | Keep original indentation | Methods and functions look alike; inference must dedent too |
 | `ReviewedFinding` wrapper | Add fields to `Finding` | `Finding` stays exactly what the LLM produces |

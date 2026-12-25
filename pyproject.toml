@@ -13,6 +13,7 @@ dependencies = [
 
 [project.optional-dependencies]
 llm = ["llama-cpp-python==0.3.36", "huggingface-hub>=2.8"]
+data = ["libcst", "datasketch", "scikit-learn", "pyarrow", "numpy"]
 
 [project.scripts]
 prguard = "prguard.cli:main"
@@ -48,7 +49,7 @@ strict = true
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["llama_cpp.*", "huggingface_hub.*", "tree_sitter_python.*"]
+module = ["llama_cpp.*", "huggingface_hub.*", "tree_sitter_python.*", "datasketch.*", "sklearn.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

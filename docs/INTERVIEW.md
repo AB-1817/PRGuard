@@ -16,3 +16,21 @@ function costs more output tokens than a diff but avoids wrong line numbers.
 4. **Why pin model revisions and Action SHAs?** Names and tags can move; hashes cannot.
 5. **What is data leakage here?** The same code, pair or repository in both training and test, or a
    signal such as formatting that reveals the label.
+
+## Phase 2: dataset
+**Summary.** Built buggy/clean examples from fix commits and injected bugs, added untouched
+functions, removed near duplicates and split by repository. Counts are in `DATASET_CARD.md`.
+
+**Trade-offs.** Mined bugs are real but their labels are noisy. Synthetic bugs have exact labels
+but may be unlike real ones, so results are reported separately.
+
+1. **Why split by repository and not by function?** Code from one project shares style and copies;
+   a function-level split would let the model recognise the project.
+2. **Why are both halves of a pair in one split?** They are almost identical. Splitting them would
+   leak the answer.
+3. **Why edit with libcst instead of `ast.unparse`?** `unparse` reformats and drops comments, so
+   the model could detect the formatting instead of the bug.
+4. **What is the shortcut check?** A classifier given only length, tokens and comments. If it
+   predicts the label well, the data leaks through surface features.
+5. **Why a realistic-prevalence subset?** Most functions in a PR are fine. A threshold chosen on
+   balanced data would raise far too many false alarms.

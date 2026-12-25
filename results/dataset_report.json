@@ -1,0 +1,117 @@
+{
+  "config": {
+    "seed": 13,
+    "commitpack_revision": "fc56fe33c030c6daa414c2b112c932b8eed085e6",
+    "bugsinpy_revision": "11c5f1eea954a42132cfd06bf257766a7963e0fd",
+    "include_message": "\\b(fix(es|ed|ing)?|bug(s|fix)?|incorrect(ly)?|wrong|crash(es|ed)?|off.by.one)\\b",
+    "exclude_message": "\\b(typos?|docs?|documentation|docstrings?|readme|comments?|format(ting)?|flake8|pylint|lint(ing)?|pep ?8|style|version|bump|release|rename[ds]?|refactor(ing)?|clean ?up|tests?|imports?|whitespace|indent(ation)?|spelling|warnings?)\\b",
+    "max_functions_per_commit": 3,
+    "max_changed_lines": 10,
+    "max_function_lines": 150,
+    "min_function_lines": 3,
+    "max_synthetic": 8000,
+    "max_clean": 12000,
+    "noop_share": 0.3,
+    "near_duplicate_threshold": 0.9,
+    "realistic_prevalence": 0.05,
+    "shortcut_auc_limit": 0.6
+  },
+  "bugsinpy_commit": "11c5f1eea954a42132cfd06bf257766a7963e0fd",
+  "rows_read": 56025,
+  "fix_commits_by_message": 4749,
+  "rejected": {
+    "test or non-.py file": 10880,
+    "BugsInPy project or fork": 249,
+    "function count": 1988,
+    "does not parse as Python 3": 167,
+    "function size": 243,
+    "change too large": 27,
+    "only comments or layout changed": 59,
+    "ambiguous function name": 14
+  },
+  "mined_samples_before_dedup": 5110,
+  "samples_before_dedup": 19292,
+  "samples_after_dedup": 17359,
+  "repo_groups": 6635,
+  "largest_group_share": 0.0056,
+  "splits": {
+    "train": {
+      "total": 13898,
+      "by_source": {
+        "mined": 3874,
+        "clean": 4502,
+        "synthetic": 5522
+      },
+      "by_label": {
+        "1": 4698,
+        "0": 9200
+      },
+      "synthetic_bug_types": {
+        "wrong_return_value": 678,
+        "wrong_variable": 650,
+        "wrong_comparison": 320,
+        "missing_none_check": 76,
+        "swapped_arguments": 460,
+        "removed_exception_handling": 181,
+        "wrong_boolean_operator": 328,
+        "off_by_one": 64,
+        "mutable_default_argument": 4
+      },
+      "realistic_total": 0,
+      "realistic_buggy": 0
+    },
+    "val": {
+      "total": 1557,
+      "by_source": {
+        "mined": 420,
+        "clean": 513,
+        "synthetic": 624
+      },
+      "by_label": {
+        "1": 522,
+        "0": 1035
+      },
+      "synthetic_bug_types": {
+        "wrong_return_value": 63,
+        "wrong_boolean_operator": 40,
+        "swapped_arguments": 62,
+        "wrong_comparison": 41,
+        "removed_exception_handling": 16,
+        "wrong_variable": 74,
+        "off_by_one": 8,
+        "missing_none_check": 7,
+        "mutable_default_argument": 1
+      },
+      "realistic_total": 540,
+      "realistic_buggy": 27
+    },
+    "test": {
+      "total": 1904,
+      "by_source": {
+        "mined": 536,
+        "clean": 604,
+        "synthetic": 764
+      },
+      "by_label": {
+        "1": 650,
+        "0": 1254
+      },
+      "synthetic_bug_types": {
+        "wrong_return_value": 109,
+        "wrong_variable": 90,
+        "swapped_arguments": 59,
+        "wrong_comparison": 37,
+        "removed_exception_handling": 28,
+        "wrong_boolean_operator": 36,
+        "missing_none_check": 17,
+        "off_by_one": 6
+      },
+      "realistic_total": 636,
+      "realistic_buggy": 32
+    }
+  },
+  "shortcut_auc_train": {
+    "mined": 0.5397,
+    "synthetic": 0.5464
+  }
+}

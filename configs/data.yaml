@@ -1,0 +1,15 @@
+seed: 13
+commitpack_revision: fc56fe33c030c6daa414c2b112c932b8eed085e6
+bugsinpy_revision: 11c5f1eea954a42132cfd06bf257766a7963e0fd
+include_message: '\b(fix(es|ed|ing)?|bug(s|fix)?|incorrect(ly)?|wrong|crash(es|ed)?|off.by.one)\b'
+exclude_message: '\b(typos?|docs?|documentation|docstrings?|readme|comments?|format(ting)?|flake8|pylint|lint(ing)?|pep ?8|style|version|bump|release|rename[ds]?|refactor(ing)?|clean ?up|tests?|imports?|whitespace|indent(ation)?|spelling|warnings?)\b'
+max_functions_per_commit: 3
+max_changed_lines: 10
+max_function_lines: 150
+min_function_lines: 3
+max_synthetic: 8000
+max_clean: 12000
+noop_share: 0.3
+near_duplicate_threshold: 0.9
+realistic_prevalence: 0.05
+shortcut_auc_limit: 0.6
