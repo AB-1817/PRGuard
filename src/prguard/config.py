@@ -27,6 +27,7 @@ class RuntimeConfig(BaseModel):
     llm_repo: str = "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
     llm_file: str = "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
     llm_revision: str = "f86cb2c1fa58255f8052cc32aeede1b7482d4361"
+    llm_path: str | None = None  # a local GGUF file, used instead of the repository
     context_tokens: int = 4096
     max_output_tokens: int = 1024
     threads: int = 4
