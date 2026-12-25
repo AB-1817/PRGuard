@@ -20,18 +20,48 @@ flowchart TD
   A --> P[post-comments.yml: validate, then comment]
 ```
 
-Built so far: diff, placeholder detector, stock LLM, job summary. Retrieval, sandbox and comment
-posting are not built.
+All stages are built. The detector is still a placeholder and the LLM is the stock model.
+
+## Modules
+
+| Path | Does |
+|---|---|
+| `diff/` | changed functions between two commits (tree-sitter); skips generated files |
+| `detector/` | data, training loop, ONNX export, runtime detector |
+| `retrieval/` | call graph and context within a token budget, whole items only |
+| `llm/` | prompts, llama.cpp inference, training data, scoring |
+| `sandbox/` | apply the fix, build the image, run tests, name the status |
+| `github/` | comment texts, validation and posting, job summary |
+| `benchmark/` | PR-style cases and paired comparison |
+
+## The sandbox
+
+| Stage | Network | What runs |
+|---|---|---|
+| Build | yes, no secrets | `pip install` of the repository's requirements, in `docker build` |
+| Test | none | pytest on a copy of the files, as an unprivileged user |
+
+The test stage drops all capabilities, forbids new privileges, has a read-only root with one
+size-limited tmpfs, limits memory, CPU, processes, time and output, and mounts the workspace
+read-only. `tests/security/test_sandbox.py` attacks each of these.
+
+Status rules: `verified` needs a test that failed before and passes after, with nothing newly
+broken. `tests_pass` means everything passed both times. `failed` means a passing test broke or
+the fix did not apply. Anything else is `untested`, including a fix that leaves a failing test
+failing; the reason is shown with the status.
 
 ## Security design changes to the original specification
 
 1. **Fork PRs.** Reports say `workflow_run.pull_requests` is empty for forks
-   (https://github.com/github/docs/issues/22501). The posting job will find the PR through the API
-   from the run's head repository, branch and SHA, and will not trust a PR number in the artifact.
+   (https://github.com/github/docs/issues/22501). The posting job therefore takes the PR number
+   from the artifact and accepts it only if the API shows that PR is open, targets this
+   repository, and has the same head commit and head repository as the triggering run.
 2. **Forged results.** A `pull_request` run uses the workflow files from the PR, so a PR can upload
    any artifact, including a false `verified`. Schema checks cannot detect this. The posting job
-   will refuse PRs that touch `.github/`, and the remaining risk is listed as a limitation.
-3. **Config** is never read from the reviewed checkout. `action.yml` passes PRGuard's own file.
+   refuses PRs that touch `.github/`, and the remaining risk is listed as a limitation.
+3. **Config.** `action.yml` passes PRGuard's own file. A repository's `.prguard.yml` is read
+   from the base commit and may only change the threshold, comment count, ignored paths and
+   whether the sandbox runs.
 
 ## Evaluation caveats
 
