@@ -76,6 +76,10 @@ def main() -> None:
         "config": config.model_dump(),
         "metrics": evaluate(rows, scores, threshold, settings),
     }
+    chosen = args.run.parent / "chosen.json"
+    if chosen.exists():
+        seeds = json.loads(chosen.read_text(encoding="utf-8"))["seed_runs"]
+        result["final"] = args.run.name in seeds
     path = out / f"{args.run.name}_{args.split}.json"
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result["metrics"], indent=2))

@@ -38,9 +38,21 @@ The label audit was done before this filter, on pairs mined the same way.
 | libcst | 1.10.0 | MIT |
 | datasketch | 2.1.0 | MIT |
 | scikit-learn | 1.9.1 | BSD-3-Clause |
-| pyarrow | 27.0.0 | Apache-2.0 |
+| pyarrow | 26.0.1 | Apache-2.0 |
 | numpy | 2.4.6 | BSD-3-Clause and others |
 | torch | 2.16.0 (CPU) | BSD-3-Clause and others |
 | transformers | 5.27.1 | Apache-2.0 |
 
-Training libraries are recorded when `requirements-train.txt` is created.
+| peft | 0.22.0 | Apache-2.0 |
+| trl | 1.20.0 | Apache-2.0 |
+| datasets | 5.2.0 | Apache-2.0 |
+| accelerate | 1.16.0 | Apache-2.0 |
+| tokenizers | 0.23.3 | Apache-2.0 |
+| onnx / onnxruntime | 1.24.0 / 1.32.0 | Apache-2.0 / MIT |
+| mlflow | 3.19.0 | Apache-2.0 |
+| bitsandbytes (Kaggle only) | 0.51.0 | MIT; not installed here, so taken from the project's page |
+| llama.cpp (conversion, Kaggle only) | v1.2.0, 7b923e60af99 | MIT |
+
+## Actions used in workflows (pinned by commit)
+actions/checkout, actions/cache, actions/upload-artifact, actions/download-artifact,
+actions/upload-pages-artifact, actions/deploy-pages (all MIT) and astral-sh/setup-uv (MIT).

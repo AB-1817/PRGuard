@@ -25,10 +25,29 @@ def cell(values: list[float]) -> str:
     return f"{statistics.mean(values):.3f} ± {statistics.stdev(values):.3f}"
 
 
+def collect(runs: Path) -> None:
+    """Copy the validation metrics of finished training runs into results/detector/."""
+    chosen_file = runs / "chosen.json"
+    chosen = json.loads(chosen_file.read_text(encoding="utf-8")) if chosen_file.exists() else {}
+    out = RESULTS / "detector"
+    out.mkdir(parents=True, exist_ok=True)
+    for path in sorted(runs.glob("*/metrics.json")):
+        metrics = json.loads(path.read_text(encoding="utf-8"))
+        if metrics.get("smoke"):
+            continue
+        name = path.parent.name
+        content = {"run": name, "final": name in chosen.get("seed_runs", []), **metrics}
+        (out / f"{name}_val.json").write_text(
+            json.dumps(content, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=["val", "test", "bugsinpy"], default="val")
     args = parser.parse_args()
+    if args.split == "val" and (ROOT / "runs").is_dir():
+        collect(ROOT / "runs")
 
     systems: dict[str, list[dict[str, Any]]] = {}
     baselines = RESULTS / f"baselines_{args.split}.json"
