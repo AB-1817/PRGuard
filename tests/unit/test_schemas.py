@@ -63,3 +63,8 @@ def test_yaml_config_matches_defaults() -> None:
 def test_reported_bug_cannot_have_type_none() -> None:
     finding = parse_finding(REPLY.replace("off_by_one", "none"), "def f():\n    pass")
     assert finding.bug_type is BugType.OTHER
+
+
+def test_the_prompt_names_every_field_of_the_schema() -> None:
+    system = build_messages("def f(): pass")[0]["content"]
+    assert all(f'"{name}"' in system for name in Finding.model_fields)
