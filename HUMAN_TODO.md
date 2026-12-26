@@ -19,6 +19,16 @@ settings stands; only the three final runs are trained again.
    closed; the files stay with the saved version.
 5. When it is finished, open the version's Output and download `detector_runs.zip`.
 
+**Backup, only if Kaggle stays queued:** Google Colab (about 2 h 40 min, estimate; tab open and
+laptop awake all the time).
+1. In Google Drive, make a folder named exactly `prguard`. Upload `prguard_code.zip`,
+   `train.parquet` and `val.parquet` from `data/kaggle_upload/`.
+2. On colab.research.google.com: File, Upload notebook,
+   `notebooks/train_detector_final_colab.ipynb`.
+3. Runtime, Change runtime type, **T4 GPU**. Then Runtime, **Run all**, and allow Drive access.
+4. After a disconnect, choose Run all again. Finished runs are skipped.
+5. When it prints `READY`, download the three zips from `prguard/detector_runs` in Drive.
+
 Then I run the test-set evaluation, BugsInPy, error analysis and export here.
 
 ## 2. Gate 4a: write `LoRALinear` (1 to 2 hours)
