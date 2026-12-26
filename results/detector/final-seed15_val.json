@@ -1,7 +1,6 @@
 {
   "run": "final-seed15",
   "final": true,
-  "recovered_from": "printed output of the first Kaggle session",
   "split": "val",
   "seed": 15,
   "smoke": null,
@@ -12,46 +11,46 @@
     "clean"
   ],
   "truncation": "window",
-  "threshold": 0.8669994473457336,
+  "threshold": 0.8697350025177002,
   "train_samples": 29448,
   "train_truncated": 3329,
   "val_samples": 3659,
   "val_truncated": 441,
-  "best_val_pr_auc": 0.7360365813745087,
-  "seconds_this_session": 3190.8,
+  "best_val_pr_auc": 0.7360519101692861,
+  "seconds_this_session": 3118.1,
   "device": "cuda:0",
   "metrics": {
     "mined": {
       "n": 962,
       "positives": 481,
       "prevalence": 0.5,
-      "pr_auc": 0.5083791652516693,
-      "roc_auc": 0.5016791939868863,
+      "pr_auc": 0.5084406608083825,
+      "roc_auc": 0.5013074805174598,
       "f1": 0.047244094488188976,
       "recall_at_precision_0.5": 1.0,
-      "calibration_error": 0.17158343717688207,
+      "calibration_error": 0.1714398800172764,
       "pair_accuracy": 0.5093555093555093
     },
     "synthetic": {
       "n": 1556,
       "positives": 778,
       "prevalence": 0.5,
-      "pr_auc": 0.9006334393766201,
-      "roc_auc": 0.881496950191976,
-      "f1": 0.694078947368421,
+      "pr_auc": 0.9005955566099719,
+      "roc_auc": 0.8814606036174755,
+      "f1": 0.6952224052718287,
       "recall_at_precision_0.5": 1.0,
-      "calibration_error": 0.02191945065516007,
+      "calibration_error": 0.023682420405093208,
       "pair_accuracy": 0.9061696658097687
     },
     "realistic": {
       "n": 1201,
       "positives": 60,
       "prevalence": 0.04995836802664446,
-      "pr_auc": 0.4467775702155258,
-      "roc_auc": 0.8523955594507743,
+      "pr_auc": 0.4467615590338727,
+      "roc_auc": 0.852410166520596,
       "f1": 0.4444444444444444,
       "recall_at_precision_0.5": 0.36666666666666664,
-      "calibration_error": 0.19996738069699915,
+      "calibration_error": 0.20018399467335332,
       "pair_accuracy": null
     }
   }

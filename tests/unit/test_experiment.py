@@ -76,6 +76,15 @@ def test_window_truncation_counts_cuts() -> None:
     assert cut == 2
 
 
+def test_predict_keeps_the_order_of_the_examples() -> None:
+    lengths = (9, 2, 7, 3, 11, 5)
+    examples = [{"input_ids": [2 + (n + k) % 9 for k in range(n)], "label": 0} for n in lengths]
+    model = tiny_model()
+    one_by_one = [predict(model, [example], 1, 0)[0] for example in examples]
+    assert len(set(one_by_one)) == len(lengths)
+    assert predict(model, examples, 4, 0) == pytest.approx(one_by_one, abs=1e-5)
+
+
 def test_train_export_and_score(tmp_path: Path) -> None:
     pytest.importorskip("onnx")
     onnxruntime = pytest.importorskip("onnxruntime")

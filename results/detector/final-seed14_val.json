@@ -1,7 +1,6 @@
 {
   "run": "final-seed14",
   "final": true,
-  "recovered_from": "printed output of the first Kaggle session",
   "split": "val",
   "seed": 14,
   "smoke": null,
@@ -12,46 +11,46 @@
     "clean"
   ],
   "truncation": "window",
-  "threshold": 0.8768841624259949,
+  "threshold": 0.878730297088623,
   "train_samples": 29448,
   "train_truncated": 3329,
   "val_samples": 3659,
   "val_truncated": 441,
-  "best_val_pr_auc": 0.7350774325715466,
-  "seconds_this_session": 3186.2,
+  "best_val_pr_auc": 0.7349650569000619,
+  "seconds_this_session": 3176.2,
   "device": "cuda:0",
   "metrics": {
     "mined": {
       "n": 962,
       "positives": 481,
       "prevalence": 0.5,
-      "pr_auc": 0.507428379070548,
-      "roc_auc": 0.5017094497343977,
-      "f1": 0.06274509803921569,
+      "pr_auc": 0.5073598170723042,
+      "roc_auc": 0.5015624932464849,
+      "f1": 0.05917159763313609,
       "recall_at_precision_0.5": 1.0,
-      "calibration_error": 0.13289581423551775,
-      "pair_accuracy": 0.5197505197505198
+      "calibration_error": 0.13270167128150032,
+      "pair_accuracy": 0.5176715176715176
     },
     "synthetic": {
       "n": 1556,
       "positives": 778,
       "prevalence": 0.5,
-      "pr_auc": 0.8982887572297786,
-      "roc_auc": 0.8780952412421277,
-      "f1": 0.7020408163265306,
+      "pr_auc": 0.8982755221484968,
+      "roc_auc": 0.8781018497102187,
+      "f1": 0.7009803921568627,
       "recall_at_precision_0.5": 1.0,
-      "calibration_error": 0.06123705340260442,
-      "pair_accuracy": 0.8830334190231363
+      "calibration_error": 0.06122757093751055,
+      "pair_accuracy": 0.8804627249357326
     },
     "realistic": {
       "n": 1201,
       "positives": 60,
       "prevalence": 0.04995836802664446,
-      "pr_auc": 0.41573415649080914,
-      "roc_auc": 0.8536371603856266,
+      "pr_auc": 0.414317248421124,
+      "roc_auc": 0.8535787321063395,
       "f1": 0.40404040404040403,
       "recall_at_precision_0.5": 0.3333333333333333,
-      "calibration_error": 0.26863958335418137,
+      "calibration_error": 0.2688451112987403,
       "pair_accuracy": null
     }
   }

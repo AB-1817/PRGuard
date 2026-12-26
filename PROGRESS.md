@@ -1,8 +1,8 @@
 # Progress
 
 ## Current state
-Everything that does not need a GPU, a second account or the owner's decision is built. Nothing
-has been trained. Commits since the training loop are local; nothing new is pushed.
+The three final detector runs are trained (Colab) and match the first session. The LLM is not
+fine-tuned yet. Commits since the training loop are local; nothing new is pushed.
 
 ## Phases
 | Phase | Built | Still open |
@@ -10,7 +10,7 @@ has been trained. Commits since the training loop are local; nothing new is push
 | 0 Scaffold | done | CI result on GitHub not confirmed since the earlier push |
 | 1 End to end | done (Gate 1) | |
 | 2 Dataset | done (Gate 2) | |
-| 3 Detector | loop, training and experiment scripts, export, runtime, notebook | Gate 3b; results; stock LLM baselines measured |
+| 3 Detector | loop, training and experiment scripts, export, runtime, notebooks; three final runs | test and BugsInPy evaluation, error analysis, export |
 | 4 Fine-tuning | data, QLoRA script, evaluation, notebooks, `LoRALinear` exercise | Gates 4a, 4b, 4c |
 | 5 Retrieval, sandbox | done; attack tests pass | retrieval ablation (needs the fine-tuned model) |
 | 6 Action | done and tested with a fake GitHub | Gate 6 on a real repository and a fork |
@@ -19,9 +19,8 @@ has been trained. Commits since the training loop are local; nothing new is push
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
-2. Owner: re-train the three final detector runs (files of the first Kaggle session were lost) and
-   send `detector_runs.zip` and the old notebook, whose output holds the scores of all 7 runs.
-3. After Kaggle: test and BugsInPy evaluation, error analysis, export, benchmark.
+2. Test and BugsInPy evaluation, error analysis, export and installation of the detector.
+3. Owner: fine-tuning (Gate 4b). Then the benchmark.
 
 ## Open problems
 - Hidden instructions silence the stock model: 50 of 60 reports dropped, against 3 of 12 with a
@@ -37,7 +36,8 @@ has been trained. Commits since the training loop are local; nothing new is push
   Round 1 (`results/mined_analysis.json`): in 40 pairs read by an AI, 7 bugs were visible in the
   function alone, 5 more to someone who knows the library, 22 needed outside knowledge and 6 were
   not bugs. An automatic filter (`data/fix_kind.py`) separates them poorly, so the training data was
-  not changed. Next: pair accuracy per kind on validation once the scores are back.
+  not changed. On the trained runs, pair accuracy is 0.541 on self-contained fixes (95% interval 0.496
+  to 0.586) and 0.465 on fixes with outside names. Chance is not ruled out, so there is no round 2.
 - The realistic validation mix may reward recognising mined code instead of bugs: the mined-only
   detector reaches ROC-AUC 0.70 there but 0.49 on buggy/fixed pairs.
 - Label noise: 9 of 100 pairs wrong in the owner's audit; a separate AI screen suggests more.

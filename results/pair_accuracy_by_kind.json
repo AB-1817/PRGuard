@@ -1,0 +1,80 @@
+{
+  "runs": [
+    "bce-both-window",
+    "final-seed14",
+    "final-seed15"
+  ],
+  "chance": 0.5,
+  "subsets": {
+    "mined": {
+      "pairs": 481,
+      "repo_groups": 299,
+      "pair_accuracy": 0.512,
+      "per_seed": [
+        0.509,
+        0.518,
+        0.509
+      ],
+      "interval_95": [
+        0.476,
+        0.549
+      ]
+    },
+    "mined/outside_names": {
+      "pairs": 160,
+      "repo_groups": 123,
+      "pair_accuracy": 0.465,
+      "per_seed": [
+        0.487,
+        0.438,
+        0.469
+      ],
+      "interval_95": [
+        0.401,
+        0.533
+      ]
+    },
+    "mined/self_contained": {
+      "pairs": 296,
+      "repo_groups": 210,
+      "pair_accuracy": 0.541,
+      "per_seed": [
+        0.514,
+        0.561,
+        0.547
+      ],
+      "interval_95": [
+        0.496,
+        0.586
+      ]
+    },
+    "mined/text_only": {
+      "pairs": 25,
+      "repo_groups": 23,
+      "pair_accuracy": 0.48,
+      "per_seed": [
+        0.6,
+        0.52,
+        0.32
+      ],
+      "interval_95": [
+        0.36,
+        0.609
+      ]
+    },
+    "synthetic": {
+      "pairs": 778,
+      "repo_groups": 518,
+      "pair_accuracy": 0.891,
+      "per_seed": [
+        0.887,
+        0.88,
+        0.906
+      ],
+      "interval_95": [
+        0.872,
+        0.911
+      ]
+    }
+  }
+}

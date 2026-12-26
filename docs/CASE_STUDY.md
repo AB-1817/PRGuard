@@ -40,7 +40,8 @@ CPU runner do something useful, and does a small detector in front of it help?
 ## Results
 Stock-model baselines are in `results/llm_comparison_val.md`. Trained detector on
 validation data: PR-AUC 0.901 on injected bugs and 0.511, which is chance, on real ones
-(`results/detector_comparison_val.md`). Fine-tuned model: TBD.
+(`results/detector_comparison_val.md`). Bugs that look visible in the function alone are not clearly
+better: 54% of pairs ranked correctly, 95% interval 50 to 59%. Fine-tuned model: TBD.
 
 ## Next
 Train the detector, fine-tune the model, run the four-system benchmark, then write what the

@@ -4,7 +4,7 @@ import json
 import time
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 import pyarrow.parquet as pq
 import torch
@@ -62,12 +62,18 @@ def predict(
     """Bug scores in [0, 1], in the order of the examples."""
     device = next(model.parameters()).device
     model.eval()
-    scores: list[float] = []
+    # Batches of similar length need little padding, which saves most of the time on a CPU.
+    order = sorted(
+        range(len(examples)), key=lambda i: len(cast(list[int], examples[i]["input_ids"]))
+    )
+    scores = [0.0] * len(examples)
     with torch.no_grad():
-        for start in range(0, len(examples), batch_size):
-            batch = collate(list(examples[start : start + batch_size]), pad_id)
+        for start in range(0, len(order), batch_size):
+            chosen = order[start : start + batch_size]
+            batch = collate([examples[i] for i in chosen], pad_id)
             logits = model(batch["input_ids"].to(device), batch["attention_mask"].to(device))
-            scores += torch.sigmoid(logits.float()).tolist()
+            for i, score in zip(chosen, torch.sigmoid(logits.float()).tolist(), strict=True):
+                scores[i] = score
     return scores
 
 
