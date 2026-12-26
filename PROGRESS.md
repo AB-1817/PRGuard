@@ -35,4 +35,4 @@ has been trained. Commits since the training loop are local; nothing new is push
 - One model reply was unusable for an unknown reason in an early run; the known cause (raw line
   breaks in strings) is fixed.
 - Kaggle scripts and `requirements-train.txt` have not run on Kaggle.
-- Project licence not chosen. Hugging Face username not given.
+- Project licence not chosen.
