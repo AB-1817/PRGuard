@@ -43,7 +43,7 @@ first. `scripts/publish_model.py` only lists the files until you add `--yes`; it
 run it.
 
 After an upload, install the model in the Action:
-1. Copy the settings the script prints into `configs/runtime.yaml`.
+1. Copy the settings the script prints into both `configs/runtime.yaml` and `src/prguard/config.py`.
 2. Run `uv run --no-sync python scripts/eval_gate.py --record`, so CI compares against the new model.
 3. Change the status text at the top of the README, commit and push.
 
