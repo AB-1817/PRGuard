@@ -11,6 +11,8 @@ check:
 # Rebuild every results table from the saved result files. Nothing is trained or predicted.
 reproduce:
 	$(RUN) python scripts/detector_table.py --split val
+	$(RUN) python scripts/detector_table.py --split test
+	$(RUN) python scripts/detector_table.py --split bugsinpy
 	$(RUN) python scripts/llm_table.py --split val
 	$(RUN) python scripts/benchmark_report.py
 

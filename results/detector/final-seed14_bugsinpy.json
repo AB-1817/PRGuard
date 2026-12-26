@@ -1,0 +1,50 @@
+{
+  "run": "final-seed14",
+  "split": "bugsinpy",
+  "seed": 14,
+  "threshold": 0.878730297088623,
+  "samples": 1450,
+  "truncated": 432,
+  "config": {
+    "model": "microsoft/unixcoder-base",
+    "revision": "5604afdc964f6c53782a6813140ade5216b99006",
+    "max_length": 512,
+    "truncation": "window",
+    "dropout": 0.1,
+    "loss": "bce",
+    "focal_gamma": 2.0,
+    "sources": [
+      "mined",
+      "synthetic",
+      "clean"
+    ],
+    "epochs": 4,
+    "batch_size": 16,
+    "accumulation_steps": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "max_grad_norm": 1.0,
+    "patience": 2,
+    "seeds": [
+      13,
+      14,
+      15
+    ],
+    "amp": true
+  },
+  "metrics": {
+    "bugsinpy": {
+      "n": 1450,
+      "positives": 725,
+      "prevalence": 0.5,
+      "pr_auc": 0.4936955098222383,
+      "roc_auc": 0.4875272294887039,
+      "f1": 0.02929427430093209,
+      "recall_at_precision_0.5": 1.0,
+      "calibration_error": 0.1480159505097003,
+      "pair_accuracy": 0.4413793103448276
+    }
+  },
+  "final": true
+}

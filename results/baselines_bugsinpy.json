@@ -1,0 +1,38 @@
+{
+  "split": "bugsinpy",
+  "train_prior": 0.339106221135561,
+  "systems": {
+    "random_at_prior": {
+      "threshold": 0.339106221135561,
+      "metrics": {
+        "bugsinpy": {
+          "n": 1450,
+          "positives": 725,
+          "prevalence": 0.5,
+          "pr_auc": 0.4904022191400832,
+          "roc_auc": 0.4799999999999999,
+          "f1": 0.6666666666666666,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.16089377836719754,
+          "pair_accuracy": 0.48
+        }
+      }
+    },
+    "tfidf_logreg": {
+      "threshold": 0.6684268583915038,
+      "metrics": {
+        "bugsinpy": {
+          "n": 1450,
+          "positives": 725,
+          "prevalence": 0.5,
+          "pr_auc": 0.5097877042336834,
+          "roc_auc": 0.5105369797859691,
+          "f1": 0.02953020134228188,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.10052438539130545,
+          "pair_accuracy": 0.5310344827586206
+        }
+      }
+    }
+  }
+}

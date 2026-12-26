@@ -3,3 +3,8 @@
 2026-12-25T18:28:07+00:00 length statistics only
 2026-12-25T19:16:05+00:00 length statistics only
 2026-12-25T19:54:45+00:00 benchmark construction (no system evaluated)
+2026-12-26T15:33:15+00:00 baseline evaluation
+2026-12-26T15:33:55+00:00 detector evaluation of bce-both-window
+2026-12-26T16:09:32+00:00 detector evaluation of final-seed14
+2026-12-26T16:45:43+00:00 detector evaluation of final-seed15
+2026-12-26T16:46:31+00:00 detector evaluation of final-seed15

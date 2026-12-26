@@ -1,0 +1,72 @@
+{
+  "run": "final-seed14",
+  "split": "test",
+  "seed": 14,
+  "threshold": 0.878730297088623,
+  "samples": 3774,
+  "truncated": 477,
+  "config": {
+    "model": "microsoft/unixcoder-base",
+    "revision": "5604afdc964f6c53782a6813140ade5216b99006",
+    "max_length": 512,
+    "truncation": "window",
+    "dropout": 0.1,
+    "loss": "bce",
+    "focal_gamma": 2.0,
+    "sources": [
+      "mined",
+      "synthetic",
+      "clean"
+    ],
+    "epochs": 4,
+    "batch_size": 16,
+    "accumulation_steps": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "max_grad_norm": 1.0,
+    "patience": 2,
+    "seeds": [
+      13,
+      14,
+      15
+    ],
+    "amp": true
+  },
+  "metrics": {
+    "mined": {
+      "n": 1048,
+      "positives": 524,
+      "prevalence": 0.5,
+      "pr_auc": 0.5041395560630751,
+      "roc_auc": 0.49813348581085015,
+      "f1": 0.03669724770642202,
+      "recall_at_precision_0.5": 1.0,
+      "calibration_error": 0.13961210810898836,
+      "pair_accuracy": 0.46087786259541985
+    },
+    "synthetic": {
+      "n": 1520,
+      "positives": 760,
+      "prevalence": 0.5,
+      "pr_auc": 0.8979527946231068,
+      "roc_auc": 0.8807236842105263,
+      "f1": 0.697907949790795,
+      "recall_at_precision_0.5": 1.0,
+      "calibration_error": 0.05927467163828447,
+      "pair_accuracy": 0.8881578947368421
+    },
+    "realistic": {
+      "n": 1269,
+      "positives": 63,
+      "prevalence": 0.04964539007092199,
+      "pr_auc": 0.48050483080460366,
+      "roc_auc": 0.8721340388007055,
+      "f1": 0.49504950495049505,
+      "recall_at_precision_0.5": 0.42857142857142855,
+      "calibration_error": 0.26854315905735726,
+      "pair_accuracy": null
+    }
+  },
+  "final": true
+}

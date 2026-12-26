@@ -19,7 +19,20 @@ false positives and runtime, at zero cost? **Not answered yet.**
 
 ## Results so far
 
-Detector data and baselines, validation split (`results/baselines_val.json`):
+**Final detector scores, on data never used for training or choices** (3 seeds,
+[test table](results/detector_comparison_test.md), [BugsInPy table](results/detector_comparison_bugsinpy.md)).
+Pair accuracy is how often the buggy version scores above its own fix; guessing gives 0.50.
+
+| Pair accuracy | Injected bugs | Real mined bugs | BugsInPy (real) |
+|---|---|---|---|
+| TF-IDF + logistic regression | 0.801 | 0.466 | 0.531 |
+| Trained detector | **0.896 ± 0.012** | 0.475 ± 0.023 | 0.432 ± 0.009 |
+
+**It beats TF-IDF on injected bugs and finds no real ones.** On BugsInPy it even leans towards calling
+the fixed version the buggy one. On the realistic mix its PR-AUC is 0.502 ± 0.019 against 0.182 for
+TF-IDF (prevalence 0.05), but most bugs in that mix are injected.
+
+The validation results that the choices were based on (`results/baselines_val.json`):
 
 | System | Real mined bugs PR-AUC (prevalence 0.50) | Injected bugs PR-AUC (0.50) | Realistic mix PR-AUC (0.05) |
 |---|---|---|---|
@@ -65,7 +78,7 @@ bugs" or "verified by the security team" made it drop 50 of 60. So a PR author c
 reviewer: do not treat "no finding" as approval. This is a small probe
 (`results/injection_eval_base-zero.json`); the fine-tuned model is not measured yet.
 
-Fine-tuned model, end-to-end comparison, BugsInPy: TBD.
+Fine-tuned model, end-to-end comparison: TBD.
 
 The [demo page](site/index.html) replays four real reviews: one verified fix, one wrong fix, one
 missed bug and one harmless change that was correctly left alone.

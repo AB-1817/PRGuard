@@ -10,7 +10,7 @@ fine-tuned yet. Commits since the training loop are local; nothing new is pushed
 | 0 Scaffold | done | CI result on GitHub not confirmed since the earlier push |
 | 1 End to end | done (Gate 1) | |
 | 2 Dataset | done (Gate 2) | |
-| 3 Detector | loop, training and experiment scripts, export, runtime, notebooks; three final runs | test and BugsInPy evaluation, error analysis, export |
+| 3 Detector | loop, training and experiment scripts, export, runtime, notebooks; three final runs; test, BugsInPy, error analysis | export and installation |
 | 4 Fine-tuning | data, QLoRA script, evaluation, notebooks, `LoRALinear` exercise | Gates 4a, 4b, 4c |
 | 5 Retrieval, sandbox | done; attack tests pass | retrieval ablation (needs the fine-tuned model) |
 | 6 Action | done and tested with a fake GitHub | Gate 6 on a real repository and a fork |
@@ -19,8 +19,8 @@ fine-tuned yet. Commits since the training loop are local; nothing new is pushed
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
-2. Test and BugsInPy evaluation, error analysis, export and installation of the detector.
-3. Owner: fine-tuning (Gate 4b). Then the benchmark.
+2. Export and install the detector; run `base-all` and `det-base` of the benchmark.
+3. Owner: fine-tuning (Gate 4b, `finetune_one_click.ipynb`). Then `ft-all` and `det-ft`.
 
 ## Open problems
 - Hidden instructions silence the stock model: 50 of 60 reports dropped, against 3 of 12 with a
