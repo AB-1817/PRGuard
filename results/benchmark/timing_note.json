@@ -1,0 +1,4 @@
+{
+  "undisturbed_first_cases": 60,
+  "reason": "An unrelated job used about 7 processor cores from 01:37 on 2026-12-27, while base-all was near case 74 of 120. Only the first 60 cases, finished by about 01:15, are treated as undisturbed. Speed only: findings, calls and tokens do not depend on it."
+}

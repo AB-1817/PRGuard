@@ -121,9 +121,11 @@ comments, because their results cannot be trusted.
 5. **Why find old comments by a marker?** To update them instead of posting duplicates, and only
    ones written by the bot.
 
-## Phase 7: end-to-end evaluation (prepared, not run)
+## Phase 7: end-to-end evaluation (two of four systems run)
 **Summary.** 120 frozen PR-style cases from repositories training never saw, four systems,
-paired bootstrap by repository.
+paired bootstrap by repository. The stock model alone caught 7 of 80 bugs with 78 wrong comments. The
+detector in front cut that to 1 bug, no wrong comments, and 6 seconds per pull request instead of 91.
+The two systems with the fine-tuned model are not run yet.
 
 **Trade-offs.** Cases are built from single functions, so they have no tests and little context.
 BugsInPy bugs have not been reproduced yet.
@@ -133,7 +135,8 @@ BugsInPy bugs have not been reproduced yet.
 3. **Why paired differences?** Both systems see the same cases, which removes the variation
    between cases from the comparison.
 4. **What counts as caught?** The right function and a line within 2 of the bug.
-5. **What if the detector does not help?** Report that. It is one of the possible answers.
+5. **Did the detector help?** It made the tool fast and quiet, but it caught fewer bugs: 1 of 80 instead
+   of 7. No wrong comments sounds good, but a tool that never comments also has none.
 
 ## General questions
 1. **Why not just use GitHub Copilot?** It is a better reviewer. This project asks what is

@@ -47,8 +47,16 @@ validation data: PR-AUC 0.901 on injected bugs and 0.511, which is chance, on re
 better: 54% of pairs ranked correctly, 95% interval 50 to 59%. The final test
 says the same: the buggy version scores above its fix in 90% of injected pairs, 47% of real mined pairs
 and 43% of BugsInPy pairs (`results/detector_comparison_test.md`, `..._bugsinpy.md`).
+
+End to end on 120 frozen cases (`results/benchmark_table.md`), the stock model alone caught 7 of 80 bugs
+and made 78 wrong comments. With the detector in front it caught 1 and made none, in 6 seconds per pull
+request instead of 91. Both parts lose bugs. The detector passed on nothing from the 40 real-bug cases. It
+did pass on a function in 24 of the 40 injected-bug cases, and there the model reported a bug once.
+So the detector makes the tool quiet and fast, not better at finding bugs.
+
 Fine-tuned model: TBD.
 
 ## Next
-Fine-tune the model, run it on the benchmark, then write what the numbers say, including where
-PRGuard loses.
+Fine-tune the model and run it on the same cases. It could help on the 24 injected-bug cases that already
+reach it. It cannot help on real bugs behind this detector, which passes none of them on; that needs a
+detector that sees more than one function.

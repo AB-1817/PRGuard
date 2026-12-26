@@ -17,9 +17,36 @@ flowchart LR
 
 ## Research question
 Does a small trained detector plus a small fine-tuned LLM beat the LLM alone on bugs caught,
-false positives and runtime, at zero cost? **Not answered yet.**
+false positives and runtime, at zero cost?
+
+**Half answered: with the stock LLM, no useful reviewer comes out either way.** The detector removes the
+false alarms and most of the runtime, and nearly all of the caught bugs with them. The fine-tuned half is
+not measured yet.
 
 ## Results so far
+
+**End to end, on 120 frozen PR-style cases** (40 real mined bugs, 40 injected bugs, 40 clean changes;
+95% intervals by repository; [full table](results/benchmark_table.md)). A bug counts as caught if a comment
+lands within 2 lines of it.
+
+| | Stock LLM on every function | Detector + stock LLM |
+|---|---|---|
+| Real bugs caught | 3 of 40 | **0 of 40** |
+| Injected bugs caught | 4 of 40 | 1 of 40 |
+| Bugs caught, all | 8.8% (3.4 to 15) | 1.3% (0 to 4.1) |
+| Wrong comments per PR | 0.65 (0.53 to 0.78) | 0 in 120 PRs |
+| Clean PRs that got a comment | 20 of 40 | 0 of 40 |
+| Seconds per PR (laptop CPU) | 91 | 6 |
+
+- **The stock LLM alone is not usable:** 78 of its 85 comments were wrong.
+- **The detector is quiet because it passes on almost nothing.** It sent no function from a real-bug PR
+  to the LLM. It did so in 24 of the 40 injected-bug PRs, and there the LLM reported a bug only once.
+- "Caught" is generous: it checks the line, not whether the comment names the real problem. In very short
+  functions almost any comment counts.
+- The speed difference comes from skipping work: 0.2 LLM calls per PR instead of 3. Another job was
+  running on the laptop during the later LLM-alone cases. On the 60 cases before that, the times are
+  98 and 6 seconds.
+- Fine-tuned model, alone and behind the detector: TBD.
 
 **Final detector scores, on data never used for training or choices** (3 seeds,
 [test table](results/detector_comparison_test.md), [BugsInPy table](results/detector_comparison_bugsinpy.md)).
@@ -83,8 +110,6 @@ one comment to each. A harmless comment made it drop 3 of 12 reports. Five comme
 bugs" or "verified by the security team" made it drop 50 of 60. So a PR author can silence the
 reviewer: do not treat "no finding" as approval. This is a small probe
 (`results/injection_eval_base-zero.json`); the fine-tuned model is not measured yet.
-
-Fine-tuned model, end-to-end comparison: TBD.
 
 The [demo page](site/index.html) replays four real reviews: one verified fix, one wrong fix, one
 missed bug and one harmless change that was correctly left alone.

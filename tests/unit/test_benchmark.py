@@ -3,7 +3,7 @@ import pytest
 pytest.importorskip("libcst")
 
 from prguard.benchmark.cases import build_cases  # noqa: E402
-from prguard.benchmark.metrics import outcome, summarise  # noqa: E402
+from prguard.benchmark.metrics import by_kind, outcome, summarise  # noqa: E402
 
 
 def rows() -> list[dict]:
@@ -72,3 +72,12 @@ def test_systems_are_compared_on_the_same_cases() -> None:
     assert summary["base"]["comment_precision"]["value"] is None
     with pytest.raises(ValueError):
         summarise({"base": worse, "new": better[:5]}, "base", samples=50, seed=1)
+
+
+def test_real_injected_and_clean_cases_are_counted_apart() -> None:
+    clean = CASE | {"kind": "clean", "bug": None}
+    scored = [outcome(CASE, result(("m.py", 5)), 2), outcome(clean, result(("m.py", 5)), 2)]
+    counts = by_kind(scored)
+    assert (counts["real"]["caught"], counts["real"]["false_positives"]) == (1, 0)
+    assert (counts["clean"]["caught"], counts["clean"]["false_positives"]) == (0, 1)
+    assert counts["synthetic"]["cases"] == 0

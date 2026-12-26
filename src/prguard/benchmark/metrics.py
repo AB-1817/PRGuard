@@ -116,3 +116,18 @@ def summarise(
         entry["cases"] = len(outcomes)
         result[name] = entry
     return result
+
+
+def by_kind(outcomes: list[Outcome]) -> dict[str, dict[str, int]]:
+    """Plain counts for real, injected and clean cases, which must never be merged silently."""
+    result: dict[str, dict[str, int]] = {}
+    for kind in ("real", "synthetic", "clean"):
+        cases = [o for o in outcomes if o["kind"] == kind]
+        result[kind] = {
+            "cases": len(cases),
+            "caught": sum(o["caught"] for o in cases),
+            "false_positives": sum(o["false_positives"] for o in cases),
+            "cases_with_comment": sum(o["comments"] > 0 for o in cases),
+            "cases_reaching_llm": sum(o["llm_calls"] > 0 for o in cases),
+        }
+    return result
