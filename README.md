@@ -38,6 +38,11 @@ Leaving out real bugs whose fix needs names from elsewhere in the project does n
 296 remaining pairs the detector ranks the buggy version above its fix 54% of the time (95% interval
 50 to 59%), against 89% for injected bugs (`results/pair_accuracy_by_kind.json`).
 
+At its validation threshold the detector flags about 2% of correct functions and 54% of injected bugs.
+It is best at wrong return values (96%) and wrong variables (68%). It almost never notices something
+that is *missing*: 0 of 38 missing `None` checks and 4% of removed exception handlers
+(`results/detector_errors.json`).
+
 TF-IDF learns something from injected bugs and nothing measurable from real ones. Judged only on
 bug or no bug, the stock model is at chance on all three. Its row covers only 47 mined, 89 synthetic and 68
 realistic-mix rows (4 of them buggy), so it is rough.

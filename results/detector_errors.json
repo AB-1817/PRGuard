@@ -1,0 +1,77 @@
+{
+  "run": "bce-both-window",
+  "split": "val",
+  "threshold": 0.8849828243255615,
+  "flagged": {
+    "clean/clean": {
+      "n": 1141,
+      "share": 0.011
+    },
+    "mined/buggy": {
+      "n": 481,
+      "share": 0.023
+    },
+    "mined/clean": {
+      "n": 481,
+      "share": 0.019
+    },
+    "synthetic/buggy": {
+      "n": 778,
+      "share": 0.535
+    },
+    "synthetic/buggy/missing_none_check": {
+      "n": 38,
+      "share": 0.0
+    },
+    "synthetic/buggy/mutable_default_argument": {
+      "n": 1,
+      "share": 0.0
+    },
+    "synthetic/buggy/off_by_one": {
+      "n": 51,
+      "share": 0.294
+    },
+    "synthetic/buggy/removed_exception_handling": {
+      "n": 77,
+      "share": 0.039
+    },
+    "synthetic/buggy/swapped_arguments": {
+      "n": 121,
+      "share": 0.603
+    },
+    "synthetic/buggy/wrong_boolean_operator": {
+      "n": 116,
+      "share": 0.483
+    },
+    "synthetic/buggy/wrong_comparison": {
+      "n": 110,
+      "share": 0.445
+    },
+    "synthetic/buggy/wrong_return_value": {
+      "n": 141,
+      "share": 0.965
+    },
+    "synthetic/buggy/wrong_variable": {
+      "n": 123,
+      "share": 0.683
+    },
+    "synthetic/clean": {
+      "n": 778,
+      "share": 0.019
+    }
+  },
+  "causes_read_by": "AI reader, one pass, not a human audit",
+  "causes_of_worst_30": {
+    "false_positive": {
+      "code_looks_wrong_or_unfinished": 4,
+      "uses_names_of_an_enclosing_function": 7,
+      "no_visible_reason": 19
+    },
+    "false_negative": {
+      "something_is_missing": 11,
+      "needs_project_knowledge": 13,
+      "visible_mistake": 4,
+      "not_a_bug": 2
+    }
+  }
+}

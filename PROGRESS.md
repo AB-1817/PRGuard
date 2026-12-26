@@ -38,6 +38,9 @@ fine-tuned yet. Commits since the training loop are local; nothing new is pushed
   not bugs. An automatic filter (`data/fix_kind.py`) separates them poorly, so the training data was
   not changed. On the trained runs, pair accuracy is 0.541 on self-contained fixes (95% interval 0.496
   to 0.586) and 0.465 on fixes with outside names. Chance is not ruled out, so there is no round 2.
+- Worst detector mistakes (`results/detector_errors.json`, read by an AI): 7 of 30 false alarms are
+  inner functions using names of the enclosing one, which the detector never sees. Of 30 missed bugs,
+  11 are something missing, 13 need project knowledge, 4 are visible, 2 are not bugs.
 - The realistic validation mix may reward recognising mined code instead of bugs: the mined-only
   detector reaches ROC-AUC 0.70 there but 0.49 on buggy/fixed pairs.
 - Label noise: 9 of 100 pairs wrong in the owner's audit; a separate AI screen suggests more.
