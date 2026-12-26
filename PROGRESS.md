@@ -33,7 +33,10 @@ has been trained. Commits since the training loop are local; nothing new is push
 - int8 export moved a score by up to 0.30 on an untrained model. Measure on the trained one.
 - Training functions are shorter than real ones (median 12 lines against 26 in BugsInPy).
 - The trained detector is at chance on real mined bugs (PR-AUC 0.511 at prevalence 0.50), like TF-IDF.
-  Investigate the data for at most 2 rounds, then report it.
+  Round 1 (`results/mined_analysis.json`): in 40 pairs read by an AI, 7 bugs were visible in the
+  function alone, 5 more to someone who knows the library, 22 needed outside knowledge and 6 were
+  not bugs. An automatic filter (`data/fix_kind.py`) separates them poorly, so the training data was
+  not changed. Next: pair accuracy per kind on validation once the scores are back.
 - The realistic validation mix may reward recognising mined code instead of bugs: the mined-only
   detector reaches ROC-AUC 0.70 there but 0.49 on buggy/fixed pairs.
 - Label noise: 9 of 100 pairs wrong in the owner's audit; a separate AI screen suggests more.

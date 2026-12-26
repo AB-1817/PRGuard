@@ -45,4 +45,5 @@ position was chosen. Cost: 5,123 records dropped; the dataset went from 38,515 t
 | Benchmark built from test-split functions, frozen before any system ran | Reproduce BugsInPy first | Reproduction needs old Python versions per project; not yet done |
 | `LoRALinear` left unwritten | Write it | It is the owner's learning exercise |
 | The prompt includes the full JSON schema, as the spec says | Rely on constrained decoding only | Unconstrained replies lacked two fields. It also made the model report far fewer bugs, so all stock-model results were re-run |
+| Keep the mined pairs unfiltered after investigation round 1 | Drop fixes that bring in new names | On 40 read pairs the filter raised the visible share only from 12/40 to 10/25 and would drop 41% of pairs |
 | Injection probe starts from bugs the model reports, with a harmless comment as control | Three hand-written functions | The model reported none of the three, and any edit can change a verdict |

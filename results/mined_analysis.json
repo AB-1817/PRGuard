@@ -1,0 +1,43 @@
+{
+  "read_by": "AI reader, one pass, not a human audit",
+  "train": {
+    "pairs": 3686,
+    "rule": {
+      "outside_names": 1256,
+      "self_contained": 2176,
+      "text_only": 254
+    }
+  },
+  "reading": {
+    "needs_outside_knowledge": 22,
+    "library": 5,
+    "not_a_bug": 6,
+    "visible": 7
+  },
+  "rule_against_reading": {
+    "outside_names": {
+      "needs_outside_knowledge": 9,
+      "library": 1,
+      "not_a_bug": 2,
+      "visible": 1
+    },
+    "self_contained": {
+      "needs_outside_knowledge": 12,
+      "library": 4,
+      "visible": 6,
+      "not_a_bug": 3
+    },
+    "text_only": {
+      "not_a_bug": 1,
+      "needs_outside_knowledge": 1
+    }
+  },
+  "val": {
+    "pairs": 481,
+    "rule": {
+      "outside_names": 160,
+      "self_contained": 296,
+      "text_only": 25
+    }
+  }
+}
