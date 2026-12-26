@@ -9,27 +9,8 @@ Gates 0, 1, 2 and 3a are done. Do the steps below roughly in this order. Duratio
 - **Push.** Nothing has been pushed since the training loop. CI, the workflows and the demo site
   only work after `git push`. The Kaggle steps do not need it.
 
-## 1. Gate 3b: train the three final detector runs (your time 10 min; run about 2 hours, estimate)
-The first session finished all 7 runs, but its files were lost when it closed. The choice of
-settings stands; only the three final runs are trained again.
-1. In the old notebook: File, Download Notebook. It holds the printed scores of all 7 runs.
-2. Create, New Notebook, File, Import Notebook: `notebooks/train_detector_final_kaggle.ipynb`.
-3. Add Input: `prguard-data`. Accelerator **GPU T4 x2**, Internet **on**.
-4. Do not run the cells. **Save Version**, choose **Save & Run All**, Save. The browser can be
-   closed; the files stay with the saved version.
-5. When it is finished, open the version's Output and download `detector_runs.zip`.
-
-**Backup, only if Kaggle stays queued:** Google Colab (about 2 h 40 min, estimate; tab open and
-laptop awake all the time).
-1. In Google Drive, make a folder named exactly `prguard`. Upload `prguard_code.zip`,
-   `train.parquet` and `val.parquet` from `data/kaggle_upload/`.
-2. On colab.research.google.com: File, Upload notebook,
-   `notebooks/train_detector_final_colab.ipynb`.
-3. Runtime, Change runtime type, **T4 GPU**. Then Runtime, **Run all**, and allow Drive access.
-4. After a disconnect, choose Run all again. Finished runs are skipped.
-5. When it prints `READY`, download the three zips from `prguard/detector_runs` in Drive.
-
-Then I run the test-set evaluation, BugsInPy, error analysis and export here.
+## 1. Gate 3b: done
+The three final detector runs are trained and evaluated.
 
 ## 2. Gate 4a: write `LoRALinear` (1 to 2 hours)
 `docs/learn/LORA.md` has the task and hints. Done when
@@ -63,9 +44,16 @@ Needs the push first.
    open a pull request. Expect the same as in 2.
 5. Send back the two PR links, or the job logs if something fails.
 
-## 6. After the models are trained
-I run the four-system benchmark here (several hours, laptop awake), then finish the README
-tables.
+## 6. After fine-tuning: one command (3 to 4 hours, estimate; laptop awake)
+With the two files from step 3 in your Downloads folder, in the VS Code terminal:
+```
+$d = "$HOME\Downloads"
+uv run --no-sync python scripts/after_finetuning.py --model "$d\model-q4_k_m.gguf" --results "$d\llm_results.zip"
+```
+It can be started again if it stops. It writes `results/llm_comparison_val.md`,
+`results/benchmark_table.md`, `results/injection_eval_ft-q4.json` and the rating sheet of step 4.
+Copy the new numbers into the README where it says TBD. After rating:
+`uv run --no-sync python scripts/make_rating_sheet.py --score`.
 
 ## 7. Gate 8: release
 Review the README, `docs/CASE_STUDY.md` and the site. Enable Pages (Settings, Pages, Source:
