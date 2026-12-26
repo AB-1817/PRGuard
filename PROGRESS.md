@@ -19,13 +19,16 @@ has been trained. Commits since the training loop are local; nothing new is push
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
-2. When the re-run with the new prompt finishes: update the README numbers.
+2. Owner: send `detector_runs.zip`.
 3. After Kaggle: test and BugsInPy evaluation, error analysis, export, benchmark.
 
 ## Open problems
-- The stock model is fooled by a comment (10 of 10, `results/injection_eval.json`). Training data
-  now has steering comments in 10% of buggy examples; the effect is not measured yet.
-- The stock model often guesses "missing None check"; see the demo reviews.
+- Hidden instructions: the first probe had no control and used random delimiters, so it was rebuilt.
+  Training data has steering comments in 10% of buggy examples; the effect is not measured yet.
+- The random delimiter alone can change a verdict, so a real review is not repeatable.
+- The stock model's verdicts depend heavily on prompt wording. Zero-shot, it calls most
+  bugs "off by one", the first type in the schema (`reported_types` in `results/llm/`).
+- Without constrained decoding every reply is wrapped in a code fence, which the parser rejects.
 - int8 export moved a score by up to 0.30 on an untrained model. Measure on the trained one.
 - Training functions are shorter than real ones (median 12 lines against 26 in BugsInPy).
 - TF-IDF is at chance on real mined bugs.

@@ -12,6 +12,7 @@ COLUMNS = {
     "Usable reply": "valid_json_rate",
     "Strict JSON": "strict_json_rate",
     "JSON without fence": "unfenced_json_rate",
+    "Schema without fence": "unfenced_schema_rate",
     "Precision": "precision",
     "Recall": "recall",
     "F1": "f1",
@@ -44,7 +45,7 @@ def main() -> None:
             if not m:
                 continue
             name = run["name"] + ("" if run["constrained"] else " (unconstrained)")
-            cells = ["-" if m[k] is None else f"{m[k]:.3f}" for k in COLUMNS.values()]
+            cells = ["-" if m.get(k) is None else f"{m[k]:.3f}" for k in COLUMNS.values()]
             lines.append(f"| {name} | {source} | {m['n']} | " + " | ".join(cells) + " |")
     path = ROOT / "results" / f"llm_comparison_{args.split}.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

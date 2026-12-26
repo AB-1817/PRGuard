@@ -3,6 +3,7 @@
 import ast
 import json
 import textwrap
+from collections import Counter
 from collections.abc import Sequence
 from typing import Any
 
@@ -82,6 +83,12 @@ def score(rows: Sequence[Row], replies: Sequence[str]) -> dict[str, Any]:
         "valid_json_rate": _share([f is not None for f in findings]),  # usable replies
         "strict_json_rate": _share([_strict_json(reply) for reply in replies]),
         "unfenced_json_rate": _share([_strict_json(_unfenced(reply)) for reply in replies]),
+        "unfenced_schema_rate": _share(
+            [
+                read_reply(_unfenced(reply), row["code"]) is not None
+                for row, reply in zip(rows, replies, strict=True)
+            ]
+        ),
         "precision": precision,
         "recall": recall,
         "f1": 2 * true_positives / (sum(reported) + positives) if reported and positives else None,
@@ -90,6 +97,9 @@ def score(rows: Sequence[Row], replies: Sequence[str]) -> dict[str, Any]:
         "line_within_2_over_buggy": _share(near),
         "fix_parses_rate": _share(parses),
         "fix_matches_reference_rate": _share(matches),
+        "reported_types": dict(
+            Counter(f.bug_type.value for f in findings if f is not None and f.has_bug)
+        ),
     }
 
 

@@ -57,5 +57,17 @@ def test_a_raw_line_break_inside_a_string_is_accepted_but_counted() -> None:
 
 def test_fenced_json_is_counted_apart_and_not_treated_as_usable() -> None:
     result = score(ROWS[:1], [f"```json\n{reply(False)}\n```"])
-    assert result["unfenced_json_rate"] == 1.0
+    assert result["unfenced_json_rate"] == 1.0 and result["unfenced_schema_rate"] == 1.0
     assert result["strict_json_rate"] == 0.0 and result["valid_json_rate"] == 0.0
+
+
+def test_json_that_breaks_the_schema_is_not_counted_as_following_it() -> None:
+    wrong = reply(False).replace('"low"', '"none"')
+    assert wrong != reply(False)
+    result = score(ROWS[:1], [f"```json\n{wrong}\n```"])
+    assert result["unfenced_json_rate"] == 1.0 and result["unfenced_schema_rate"] == 0.0
+
+
+def test_reported_bug_types_are_counted_only_for_reported_bugs() -> None:
+    result = score(ROWS, [reply(True, 2, FIXED), reply(False)])
+    assert sum(result["reported_types"].values()) == 1

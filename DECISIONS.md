@@ -39,9 +39,10 @@ position was chosen. Cost: 5,123 records dropped; the dataset went from 38,515 t
 | Nothing is posted for pull requests that edit `.github/` | Post with a warning | Their results can be forged |
 | Replies with raw line breaks in strings are accepted; strict validity is reported separately | Reject | Correct fixes were being discarded |
 | Fixed prompt delimiter in evaluations, random in real reviews | Random everywhere | Results must be reproducible |
-| Steering comments in some buggy training examples, worded unlike the probe | None | The stock model obeys such comments |
+| Steering comments in some buggy training examples, worded unlike the probe | None | A comment is a cheap attack; the effect is still to be measured |
 | Severity set by rule in training targets and not evaluated | Ask the owner to label | No ground truth exists |
 | LLM evaluation samples 50 buggy and 50 clean per source | 100 | About 21 s per function on a laptop CPU |
 | Benchmark built from test-split functions, frozen before any system ran | Reproduce BugsInPy first | Reproduction needs old Python versions per project; not yet done |
 | `LoRALinear` left unwritten | Write it | It is the owner's learning exercise |
-| The prompt includes the full JSON schema, as the spec says | Rely on constrained decoding only | Unconstrained replies lacked two fields. All stock-model results were re-run |
+| The prompt includes the full JSON schema, as the spec says | Rely on constrained decoding only | Unconstrained replies lacked two fields. It also made the model report far fewer bugs, so all stock-model results were re-run |
+| Injection probe starts from bugs the model reports, with a harmless comment as control | Three hand-written functions | The model reported none of the three, and any edit can change a verdict |

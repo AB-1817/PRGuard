@@ -5,23 +5,33 @@
   "few_shot": true,
   "constrained": true,
   "samples": 250,
-  "median_seconds": 7.3,
+  "median_seconds": 10.47,
   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "metrics": {
     "mined": {
       "n": 100,
       "buggy": 50,
-      "valid_json_rate": 0.94,
-      "strict_json_rate": 0.91,
-      "unfenced_json_rate": 0.91,
-      "precision": 0.5588235294117647,
-      "recall": 0.38,
-      "f1": 0.4523809523809524,
-      "false_alarm_rate": 0.3,
-      "line_exact_over_buggy": 0.1,
+      "valid_json_rate": 0.95,
+      "strict_json_rate": 0.92,
+      "unfenced_json_rate": 0.92,
+      "unfenced_schema_rate": 0.95,
+      "precision": 0.5675675675675675,
+      "recall": 0.42,
+      "f1": 0.4827586206896552,
+      "false_alarm_rate": 0.32,
+      "line_exact_over_buggy": 0.06,
       "line_within_2_over_buggy": 0.14,
-      "fix_parses_rate": 0.5588235294117647,
-      "fix_matches_reference_rate": 0.0
+      "fix_parses_rate": 0.4864864864864865,
+      "fix_matches_reference_rate": 0.0,
+      "reported_types": {
+        "wrong_return_value": 6,
+        "other": 17,
+        "off_by_one": 9,
+        "wrong_boolean_operator": 1,
+        "wrong_variable": 1,
+        "wrong_comparison": 2,
+        "missing_none_check": 1
+      }
     },
     "synthetic": {
       "n": 100,
@@ -29,29 +39,46 @@
       "valid_json_rate": 0.99,
       "strict_json_rate": 0.95,
       "unfenced_json_rate": 0.95,
-      "precision": 0.68,
-      "recall": 0.34,
-      "f1": 0.4533333333333333,
-      "false_alarm_rate": 0.16,
+      "unfenced_schema_rate": 0.99,
+      "precision": 0.6206896551724138,
+      "recall": 0.36,
+      "f1": 0.45569620253164556,
+      "false_alarm_rate": 0.22,
       "line_exact_over_buggy": 0.08,
-      "line_within_2_over_buggy": 0.14,
-      "fix_parses_rate": 0.6666666666666666,
-      "fix_matches_reference_rate": 0.0
+      "line_within_2_over_buggy": 0.16,
+      "fix_parses_rate": 0.6551724137931034,
+      "fix_matches_reference_rate": 0.0,
+      "reported_types": {
+        "missing_none_check": 4,
+        "off_by_one": 9,
+        "wrong_comparison": 6,
+        "wrong_return_value": 2,
+        "wrong_boolean_operator": 1,
+        "other": 7
+      }
     },
     "clean": {
       "n": 50,
       "buggy": 0,
       "valid_json_rate": 1.0,
-      "strict_json_rate": 0.98,
-      "unfenced_json_rate": 0.98,
+      "strict_json_rate": 0.96,
+      "unfenced_json_rate": 0.96,
+      "unfenced_schema_rate": 1.0,
       "precision": 0.0,
       "recall": null,
       "f1": null,
-      "false_alarm_rate": 0.16,
+      "false_alarm_rate": 0.2,
       "line_exact_over_buggy": null,
       "line_within_2_over_buggy": null,
-      "fix_parses_rate": 0.75,
-      "fix_matches_reference_rate": null
+      "fix_parses_rate": 0.8,
+      "fix_matches_reference_rate": null,
+      "reported_types": {
+        "wrong_comparison": 2,
+        "other": 3,
+        "wrong_boolean_operator": 1,
+        "off_by_one": 2,
+        "missing_none_check": 2
+      }
     }
   }
 }

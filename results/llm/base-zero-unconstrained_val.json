@@ -5,7 +5,7 @@
   "few_shot": false,
   "constrained": false,
   "samples": 250,
-  "median_seconds": 6.48,
+  "median_seconds": 10.07,
   "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
   "metrics": {
     "mined": {
@@ -13,7 +13,8 @@
       "buggy": 50,
       "valid_json_rate": 0.0,
       "strict_json_rate": 0.0,
-      "unfenced_json_rate": 0.91,
+      "unfenced_json_rate": 0.93,
+      "unfenced_schema_rate": 0.41,
       "precision": null,
       "recall": 0.0,
       "f1": 0.0,
@@ -21,14 +22,16 @@
       "line_exact_over_buggy": 0.0,
       "line_within_2_over_buggy": 0.0,
       "fix_parses_rate": null,
-      "fix_matches_reference_rate": null
+      "fix_matches_reference_rate": null,
+      "reported_types": {}
     },
     "synthetic": {
       "n": 100,
       "buggy": 50,
       "valid_json_rate": 0.0,
       "strict_json_rate": 0.0,
-      "unfenced_json_rate": 0.92,
+      "unfenced_json_rate": 0.95,
+      "unfenced_schema_rate": 0.48,
       "precision": null,
       "recall": 0.0,
       "f1": 0.0,
@@ -36,14 +39,16 @@
       "line_exact_over_buggy": 0.0,
       "line_within_2_over_buggy": 0.0,
       "fix_parses_rate": null,
-      "fix_matches_reference_rate": null
+      "fix_matches_reference_rate": null,
+      "reported_types": {}
     },
     "clean": {
       "n": 50,
       "buggy": 0,
       "valid_json_rate": 0.0,
       "strict_json_rate": 0.0,
-      "unfenced_json_rate": 0.9,
+      "unfenced_json_rate": 0.96,
+      "unfenced_schema_rate": 0.58,
       "precision": null,
       "recall": null,
       "f1": null,
@@ -51,7 +56,8 @@
       "line_exact_over_buggy": null,
       "line_within_2_over_buggy": null,
       "fix_parses_rate": null,
-      "fix_matches_reference_rate": null
+      "fix_matches_reference_rate": null,
+      "reported_types": {}
     }
   }
 }

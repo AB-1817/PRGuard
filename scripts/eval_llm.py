@@ -5,6 +5,8 @@ Usage:
   python scripts/eval_llm.py --name base-few --split val --few-shot
   python scripts/eval_llm.py --name ft-q4 --split val --model runs/llm/model-q4_k_m.gguf
 Add --unconstrained to measure how often the model writes valid JSON on its own.
+Add --rescore to recompute the metrics of a finished run from its cached replies, without the
+model.
 Replies are cached in runs/llm-eval/, so an interrupted run continues. The test split is logged.
 """
 
@@ -69,6 +71,7 @@ def main() -> None:
     parser.add_argument("--model", help="a local GGUF file; default: the stock model")
     parser.add_argument("--few-shot", action="store_true")
     parser.add_argument("--unconstrained", action="store_true")
+    parser.add_argument("--rescore", action="store_true")
     parser.add_argument("--per-group", type=int, default=PER_GROUP)
     parser.add_argument("--data", type=Path, default=ROOT / "data" / "processed")
     args = parser.parse_args()
@@ -81,10 +84,8 @@ def main() -> None:
         pq.read_table(args.data / f"{args.split}.parquet").to_pylist(), args.per_group, SEED
     )
 
-    config = RuntimeConfig(llm_path=args.model, max_output_tokens=768)
-    llm = LlamaCppLLM(config, constrained=not args.unconstrained)
-    examples = shots(args.data) if args.few_shot else []
-
+    out = ROOT / "results" / "llm"
+    path = out / f"{args.name}_{args.split}.json"
     cache = ROOT / "runs" / "llm-eval" / f"{args.name}_{args.split}.jsonl"
     cache.parent.mkdir(parents=True, exist_ok=True)
     done: dict[str, dict[str, Any]] = {}
@@ -92,6 +93,15 @@ def main() -> None:
         for line in cache.read_text(encoding="utf-8").splitlines():
             entry = json.loads(line)
             done[entry["id"]] = entry
+    if args.rescore:
+        result = json.loads(path.read_text(encoding="utf-8"))
+        result["metrics"] = by_source(rows, [done[row["id"]]["reply"] for row in rows])
+        path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
+        return
+
+    config = RuntimeConfig(llm_path=args.model, max_output_tokens=768)
+    llm = LlamaCppLLM(config, constrained=not args.unconstrained)
+    examples = shots(args.data) if args.few_shot else []
     with cache.open("a", encoding="utf-8", newline="\n") as handle:
         for number, row in enumerate(rows, 1):
             if row["id"] in done:
@@ -126,9 +136,7 @@ def main() -> None:
         "cpu": platform.processor() or platform.machine(),
         "metrics": by_source(rows, [e["reply"] for e in used]),
     }
-    out = ROOT / "results" / "llm"
     out.mkdir(parents=True, exist_ok=True)
-    path = out / f"{args.name}_{args.split}.json"
     path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result, indent=2))
 

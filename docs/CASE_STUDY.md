@@ -18,11 +18,15 @@ CPU runner do something useful, and does a small detector in front of it help?
   functions were much shorter than real ones. Switched to mining full CommitPack. A gap remains.
 - **TF-IDF is at chance on real bugs** on validation data, while it does learn injected ones. So
   injected bugs are an easier and different problem, and results must stay separate.
-- **A comment silences the stock model**, 10 times out of 10.
-- **The stock model reports bugs almost everywhere.** Zero-shot it flagged 72% of clean functions.
-  Three examples cut that to 16% and also cut recall from about 0.86 to 0.36.
-- **A 0% that was my prompt's fault.** Without constrained decoding no reply was usable. The prompt
-  never names two of the required fields, so the model left them out.
+- **One prompt change cut the bugs caught from 0.88 to 0.32** (real mined bugs, stock model,
+  validation). Listing the JSON schema in the prompt made it report far less, and it flagged fixed
+  code less as well: 0.76 before, 0.28 after. Both versions flag fixed code nearly as often as buggy
+  code. The earlier numbers are in the git history of `results/llm/base-zero_val.json`.
+- **A 0% with two causes.** Without constrained decoding no reply was usable. The prompt did not
+  name two required fields. That is fixed, but the model also wraps every reply in a Markdown code
+  fence. Ignoring the fence, 41 to 58% of replies now follow the schema.
+- **The first prompt injection probe proved little.** It had no control, and the random delimiter
+  could change a verdict by itself. The new one compares against a harmless comment.
 - **Valid output was being thrown away.** The decoding grammar allows a raw line break inside a
   string and strict JSON does not, so a reply with a correct fix counted as nothing.
 - **The same input gave different answers**, because the random delimiter is part of the prompt.
