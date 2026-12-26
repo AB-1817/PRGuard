@@ -29,15 +29,6 @@ Then I run the test-set evaluation, BugsInPy, error analysis and export here.
 `docs/learn/LORA.md` has the task and hints. Done when
 `uv run --no-sync pytest tests/exercises -q` passes. It is not needed for step 3.
 
-## Decide before Gate 4b: put the JSON schema in the prompt?
-The spec says the prompt contains the schema. Mine only describes some fields, so "without
-constrained decoding" scores 0% for the stock model, which is unfair to it. Constrained results,
-which are what ships, are not affected the same way (their fields are forced).
-- **Yes (recommended):** I add the schema, rebuild the training data and Kaggle upload, and re-run
-  the stock-model evaluations, the injection probe and the demo reviews. Several hours of this
-  laptop running.
-- **No:** keep the prompt and report the unconstrained number with this explanation.
-
 ## 3. Gate 4b: fine-tune the model (your time 20 min; GPU run 4 to 8 hours, estimate)
 1. Same dataset as step 1. Import `notebooks/train_llm_kaggle.ipynb`, GPU T4, Internet on.
 2. Run up to the smoke test first. Then Save Version, Save & Run All.

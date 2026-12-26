@@ -44,3 +44,4 @@ position was chosen. Cost: 5,123 records dropped; the dataset went from 38,515 t
 | LLM evaluation samples 50 buggy and 50 clean per source | 100 | About 21 s per function on a laptop CPU |
 | Benchmark built from test-split functions, frozen before any system ran | Reproduce BugsInPy first | Reproduction needs old Python versions per project; not yet done |
 | `LoRALinear` left unwritten | Write it | It is the owner's learning exercise |
+| The prompt includes the full JSON schema, as the spec says | Rely on constrained decoding only | Unconstrained replies lacked two fields. All stock-model results were re-run |

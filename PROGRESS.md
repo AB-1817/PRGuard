@@ -19,13 +19,10 @@ has been trained. Commits since the training loop are local; nothing new is push
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
-2. Owner: decide whether the prompt should include the schema (below), before Gate 4b.
+2. When the re-run with the new prompt finishes: update the README numbers.
 3. After Kaggle: test and BugsInPy evaluation, error analysis, export, benchmark.
 
 ## Open problems
-- The prompt does not list the JSON fields, although the spec asks for the schema in the prompt.
-  Without constrained decoding the stock model never writes `severity` or `explanation`, so its
-  0% usable replies there says little about the model (90 to 92% are JSON once unfenced).
 - The stock model is fooled by a comment (10 of 10, `results/injection_eval.json`). Training data
   now has steering comments in 10% of buggy examples; the effect is not measured yet.
 - The stock model often guesses "missing None check"; see the demo reviews.
