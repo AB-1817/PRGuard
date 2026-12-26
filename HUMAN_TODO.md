@@ -4,7 +4,7 @@ Gates 0, 1, 2 and 3a are done. Do the steps below roughly in this order. Duratio
 "estimate" have not been measured.
 
 ## 0. Decide and tell me (5 minutes)
-- **Licence** for this repository (Apache-2.0 is suggested).
+- Licence: Apache-2.0 (chosen, added).
 - Hugging Face username: `AB1817` (given).
 - **Push.** Nothing has been pushed since the training loop. CI, the workflows and the demo site
   only work after `git push`. The Kaggle steps do not need it.

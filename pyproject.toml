@@ -2,6 +2,8 @@
 name = "prguard"
 version = "0.1.0"
 description = "GitHub Action that reviews Python pull requests with a bug detector and a small code LLM"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11,<3.13"  # Kaggle may be newer than 3.11
 dependencies = [
   "pydantic>=2.14,<3",

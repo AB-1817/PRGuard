@@ -49,4 +49,3 @@ fine-tuned yet. Commits since the training loop are local; nothing new is pushed
 - One model reply was unusable for an unknown reason in an early run; the known cause (raw line
   breaks in strings) is fixed.
 - The detector scripts ran on Kaggle (Python 3.13, T4). The fine-tuning scripts have not.
-- Project licence not chosen.

@@ -2,6 +2,8 @@
 
 Checked 2026-12-25.
 
+PRGuard's own code is under Apache-2.0 (`LICENSE`, `NOTICE`), chosen by the owner on 2026-12-26.
+
 ## Models and datasets
 
 | Item | Revision | Licence | Notes |

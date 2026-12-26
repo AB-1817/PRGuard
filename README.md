@@ -111,3 +111,7 @@ uv run prguard review --repo /path/to/repo --base main --head my-branch --sandbo
 ## More
 [Architecture](docs/ARCHITECTURE.md) · [Case study](docs/CASE_STUDY.md) ·
 [Dataset card](docs/DATASET_CARD.md) · [Licences](docs/LICENSES.md) · [Progress](PROGRESS.md)
+
+## Licence
+Copyright 2026 Akash Bhuyan. Licensed under the [Apache License 2.0](LICENSE). The models and datasets
+keep [their own licences](docs/LICENSES.md).
