@@ -16,7 +16,7 @@ alone 7 of 80 bugs caught and 78 wrong comments; detector + stock model 1 and 0.
 | 5 Retrieval, sandbox | done; attack tests pass | retrieval ablation (needs the fine-tuned model) |
 | 6 Action | done and tested with a fake GitHub | Gate 6 on a real repository and a fork |
 | 7 Evaluation | 120 frozen cases, runner, report, CI gate | `ft-all` and `det-ft`; BugsInPy reproductions; hand audit of a sample of "caught" |
-| 8 Release | site, README, case study, interview notes with over 30 questions | results, resume bullets, Gate 8 |
+| 8 Release | site, README, case study, interview notes with over 30 questions, resume bullets | fine-tuned results, Gate 8 |
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
