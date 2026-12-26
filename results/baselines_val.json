@@ -77,6 +77,46 @@
           "pair_accuracy": null
         }
       }
+    },
+    "stock_llm_zeroshot": {
+      "threshold": 0.5,
+      "evaluated_on": 200,
+      "note": "yes/no answers, so ranking metrics are coarse; not the same rows if limited",
+      "metrics": {
+        "mined": {
+          "n": 47,
+          "positives": 25,
+          "prevalence": 0.5319148936170213,
+          "pr_auc": 0.4979159847244954,
+          "roc_auc": 0.4254545454545455,
+          "f1": 0.59375,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.553191489361702,
+          "pair_accuracy": 0.25
+        },
+        "synthetic": {
+          "n": 89,
+          "positives": 47,
+          "prevalence": 0.5280898876404494,
+          "pr_auc": 0.5143684376292552,
+          "roc_auc": 0.47137791286727454,
+          "f1": 0.5818181818181818,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.5168539325842696,
+          "pair_accuracy": 0.625
+        },
+        "realistic": {
+          "n": 68,
+          "positives": 4,
+          "prevalence": 0.058823529411764705,
+          "pr_auc": 0.06584224598930481,
+          "roc_auc": 0.5546875,
+          "f1": 0.125,
+          "recall_at_precision_0.5": 0.0,
+          "calibration_error": 0.6176470588235294,
+          "pair_accuracy": null
+        }
+      }
     }
   }
 }

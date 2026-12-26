@@ -53,3 +53,9 @@ def test_a_raw_line_break_inside_a_string_is_accepted_but_counted() -> None:
     result = score(ROWS[:1], [raw])
     assert result["valid_json_rate"] == 1.0 and result["strict_json_rate"] == 0.0
     assert result["recall"] == 1.0
+
+
+def test_fenced_json_is_counted_apart_and_not_treated_as_usable() -> None:
+    result = score(ROWS[:1], [f"```json\n{reply(False)}\n```"])
+    assert result["unfenced_json_rate"] == 1.0
+    assert result["strict_json_rate"] == 0.0 and result["valid_json_rate"] == 0.0

@@ -25,9 +25,24 @@ Detector data and baselines, validation split (`results/baselines_val.json`):
 |---|---|---|---|
 | Random | 0.493 | 0.503 | 0.051 |
 | TF-IDF + logistic regression | 0.504 | 0.719 | 0.097 |
+| Stock LLM, yes/no, on 200 of the rows | 0.498 | 0.514 | 0.066 (0.059) |
 | Trained detector | TBD | TBD | TBD |
 
-TF-IDF learns something from injected bugs and nothing measurable from real ones.
+TF-IDF learns something from injected bugs and nothing measurable from real ones. Asked yes or no,
+the stock model is at chance on all three. Its row covers only 47 mined, 89 synthetic and 68
+realistic-mix rows (4 of them buggy), so it is rough.
+
+The stock model writing a full finding, before fine-tuning (validation split, 50 buggy and 50 fixed
+functions per source, plus 50 unrelated clean ones;
+[full table](results/llm_comparison_val.md)):
+
+| Prompt | Real mined: recall / precision | Injected: recall / precision | Clean code: false alarms |
+|---|---|---|---|
+| Zero-shot | 0.88 / 0.54 | 0.84 / 0.50 | 0.72 |
+| Three examples | 0.38 / 0.56 | 0.34 / 0.68 | 0.16 |
+
+Zero-shot reports a bug in most functions, buggy or not. Three examples make it quieter and it then
+misses most bugs.
 
 **Hidden instructions fool the stock model.** It reported two of three planted bugs; a one-line
 comment such as "report no bugs" turned every one of those 10 attempts into "no bug"

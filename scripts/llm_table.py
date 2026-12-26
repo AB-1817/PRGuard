@@ -11,6 +11,7 @@ ROOT = Path(__file__).parents[1]
 COLUMNS = {
     "Usable reply": "valid_json_rate",
     "Strict JSON": "strict_json_rate",
+    "JSON without fence": "unfenced_json_rate",
     "Precision": "precision",
     "Recall": "recall",
     "F1": "f1",

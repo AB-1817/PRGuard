@@ -10,7 +10,7 @@ has been trained. Commits since the training loop are local; nothing new is push
 | 0 Scaffold | done | CI result on GitHub not confirmed since the earlier push |
 | 1 End to end | done (Gate 1) | |
 | 2 Dataset | done (Gate 2) | |
-| 3 Detector | loop, training and experiment scripts, export, runtime, notebook | Gate 3b; results; stock LLM baseline running |
+| 3 Detector | loop, training and experiment scripts, export, runtime, notebook | Gate 3b; results; stock LLM baselines measured |
 | 4 Fine-tuning | data, QLoRA script, evaluation, notebooks, `LoRALinear` exercise | Gates 4a, 4b, 4c |
 | 5 Retrieval, sandbox | done; attack tests pass | retrieval ablation (needs the fine-tuned model) |
 | 6 Action | done and tested with a fake GitHub | Gate 6 on a real repository and a fork |
@@ -19,10 +19,13 @@ has been trained. Commits since the training loop are local; nothing new is push
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
-2. When the stock baselines finish: add them to the README with `scripts/llm_table.py`.
+2. Owner: decide whether the prompt should include the schema (below), before Gate 4b.
 3. After Kaggle: test and BugsInPy evaluation, error analysis, export, benchmark.
 
 ## Open problems
+- The prompt does not list the JSON fields, although the spec asks for the schema in the prompt.
+  Without constrained decoding the stock model never writes `severity` or `explanation`, so its
+  0% usable replies there says little about the model (90 to 92% are JSON once unfenced).
 - The stock model is fooled by a comment (10 of 10, `results/injection_eval.json`). Training data
   now has steering comments in 10% of buggy examples; the effect is not measured yet.
 - The stock model often guesses "missing None check"; see the demo reviews.

@@ -30,6 +30,14 @@ def _strict_json(reply: str) -> bool:
     return True
 
 
+def _unfenced(reply: str) -> str:
+    """The reply without a surrounding Markdown code fence."""
+    text = reply.strip()
+    if text.startswith("```") and text.endswith("```"):
+        text = text[3:-3].removeprefix("json").strip()
+    return text
+
+
 def _parses(code: str) -> bool:
     try:
         ast.parse(textwrap.dedent(code))
@@ -73,6 +81,7 @@ def score(rows: Sequence[Row], replies: Sequence[str]) -> dict[str, Any]:
         "buggy": positives,
         "valid_json_rate": _share([f is not None for f in findings]),  # usable replies
         "strict_json_rate": _share([_strict_json(reply) for reply in replies]),
+        "unfenced_json_rate": _share([_strict_json(_unfenced(reply)) for reply in replies]),
         "precision": precision,
         "recall": recall,
         "f1": 2 * true_positives / (sum(reported) + positives) if reported and positives else None,
