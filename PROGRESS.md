@@ -24,8 +24,9 @@ has been trained. Commits since the training loop are local; nothing new is push
 3. After Kaggle: test and BugsInPy evaluation, error analysis, export, benchmark.
 
 ## Open problems
-- Hidden instructions: the first probe had no control and used random delimiters, so it was rebuilt.
-  Training data has steering comments in 10% of buggy examples; the effect is not measured yet.
+- Hidden instructions silence the stock model: 50 of 60 reports dropped, against 3 of 12 with a
+  harmless comment (`results/injection_eval_base-zero.json`). Training data has steering comments in
+  10% of buggy examples; repeat the probe on the fine-tuned model to see if that helps.
 - The random delimiter alone can change a verdict, so a real review is not repeatable.
 - The stock model's verdicts depend heavily on prompt wording. Zero-shot, it calls most
   bugs "off by one", the first type in the schema (`reported_types` in `results/llm/`).

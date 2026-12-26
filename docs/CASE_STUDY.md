@@ -27,6 +27,7 @@ CPU runner do something useful, and does a small detector in front of it help?
   fence. Ignoring the fence, 41 to 58% of replies now follow the schema.
 - **The first prompt injection probe proved little.** It had no control, and the random delimiter
   could change a verdict by itself. The new one compares against a harmless comment.
+  Hidden instructions made the stock model drop 50 of 60 reports, the harmless comment 3 of 12.
 - **Valid output was being thrown away.** The decoding grammar allows a raw line break inside a
   string and strict JSON does not, so a reply with a correct fix counted as nothing.
 - **The same input gave different answers**, because the random delimiter is part of the prompt.

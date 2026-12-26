@@ -113,8 +113,9 @@ comments, because their results cannot be trusted.
    against the triggering run, and that files are part of the diff.
 3. **How is model text made safe?** It only appears in code blocks and code spans, where mentions,
    links and HTML do nothing.
-4. **Does prompt injection matter if output is safe?** Yes. It can suppress a finding. How
-   often is measured against a harmless comment, because any edit can change a verdict.
+4. **Does prompt injection matter if output is safe?** Yes. It can suppress a finding. In a
+   small probe, hidden instructions made the stock model drop 50 of 60 reports. A harmless comment
+   made it drop 3 of 12, which is the control, because any edit can change a verdict.
 5. **Why find old comments by a marker?** To update them instead of posting duplicates, and only
    ones written by the bot.
 
