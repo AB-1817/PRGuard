@@ -32,6 +32,10 @@ Pair accuracy is how often the buggy version scores above its own fix; guessing 
 the fixed version the buggy one. On the realistic mix its PR-AUC is 0.502 ± 0.019 against 0.182 for
 TF-IDF (prevalence 0.05), but most bugs in that mix are injected.
 
+The full ONNX file (478 MB) is used, at a median of 0.18 s per function on a laptop CPU. The int8 version
+(120 MB) ruined the detector: PR-AUC on injected bugs fell from 0.943 to 0.693
+(`results/detector_export.json`, 1,000 validation rows).
+
 The validation results that the choices were based on (`results/baselines_val.json`):
 
 | System | Real mined bugs PR-AUC (prevalence 0.50) | Injected bugs PR-AUC (0.50) | Realistic mix PR-AUC (0.05) |

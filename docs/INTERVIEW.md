@@ -53,10 +53,12 @@ fine-tuning. Building the whole path first showed this before any training time 
 
 ## Phase 3: detector
 **Summary.** UniXcoder with one output, trained by a loop written in plain PyTorch. Baselines,
-metrics, export to ONNX and int8, and Kaggle launchers are ready. Training has not been run.
+trained with three seeds on a free GPU. It ranks injected bugs well (pair accuracy 0.90) and is at
+chance on real ones (0.47 on mined bugs, 0.43 on BugsInPy).
 
 **Trade-offs.** Function code only, no diff: safer against leakage, but the model cannot see what
-changed. int8 is four times smaller and faster, but can move scores, so it must be measured.
+changed. int8 is four times smaller, but it ruined this model (injected PR-AUC 0.94 to 0.69), so the
+full ONNX file is shipped. Without measuring, a detector that flags nothing would have gone out.
 
 1. **Why PR-AUC and not accuracy?** Bugs are rare. A model that says "clean" every time is 95%
    accurate at 5% prevalence and useless.

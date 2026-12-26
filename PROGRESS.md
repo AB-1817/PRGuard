@@ -30,7 +30,9 @@ fine-tuned yet. Commits since the training loop are local; nothing new is pushed
 - The stock model's verdicts depend heavily on prompt wording. Zero-shot, it calls most
   bugs "off by one", the first type in the schema (`reported_types` in `results/llm/`).
 - Without constrained decoding every reply is wrapped in a code fence, which the parser rejects.
-- int8 export moved a score by up to 0.30 on an untrained model. Measure on the trained one.
+- int8 breaks the detector: injected PR-AUC 0.943 to 0.693 on 1,000 validation rows, nothing above the
+  threshold (`results/detector_export.json`). Per-channel, reduced-range and MatMul-only variants were
+  tried by hand and also flagged nothing, so the full ONNX file (478 MB) is shipped.
 - Training functions are shorter than real ones (median 12 lines against 26 in BugsInPy).
 - The trained detector is at chance on real mined bugs (PR-AUC 0.511 at prevalence 0.50), like TF-IDF.
   Round 1 (`results/mined_analysis.json`): in 40 pairs read by an AI, 7 bugs were visible in the

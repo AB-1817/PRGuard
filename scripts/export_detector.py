@@ -1,7 +1,8 @@
 """Export the trained detector and measure what the export changes.
 
 Writes runs/<name>/export/ and results/detector_export.json: PR-AUC, file size and CPU latency
-for PyTorch, ONNX and int8 ONNX. Latency is for the machine this runs on.
+for PyTorch, ONNX and int8 ONNX. Latency is for the machine this runs on. The int8 file is
+shipped only if it ranks validation data nearly as well as the full one.
 
 Usage: uv run --extra train --extra export python scripts/export_detector.py --run runs/focal-both
 """
@@ -25,6 +26,13 @@ from prguard.detector.export import export_onnx, quantize, write_metadata
 from prguard.detector.model import unixcoder_affixes
 
 LATENCY_SAMPLES = 100
+MAX_LOSS = 0.02  # PR-AUC that int8 may cost on any validation subset
+
+
+def file_to_ship(variants: dict) -> str:
+    full, small = variants["onnx"]["metrics"], variants["onnx_int8"]["metrics"]
+    worst = max(full[subset]["pr_auc"] - small[subset]["pr_auc"] for subset in full)
+    return "model.int8.onnx" if worst <= MAX_LOSS else "model.onnx"
 
 
 def latency(score_one: Callable[[list[int]], float], examples: list[dict]) -> dict[str, float]:
@@ -125,6 +133,7 @@ def main() -> None:
             "metrics": evaluate(rows, variant_scores, threshold, settings),
         }
 
+    report["shipped"] = file_to_ship(report["variants"])
     write_metadata(
         out,
         version=f"unixcoder:{args.run.name}",
@@ -133,7 +142,7 @@ def main() -> None:
         truncation=config.truncation,
         prefix=prefix,
         suffix=suffix,
-        model_file="model.int8.onnx",
+        model_file=report["shipped"],
     )
     path = ROOT / "results" / "detector_export.json"
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")

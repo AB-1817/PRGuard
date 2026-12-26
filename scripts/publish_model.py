@@ -10,6 +10,7 @@ that pin the uploaded version in configs/runtime.yaml.
 """
 
 import argparse
+import json
 import shutil
 import tempfile
 from pathlib import Path
@@ -17,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 USER = "AB1817"
 FILES = {
-    "detector": ("detector.json", "tokenizer.json", "model.int8.onnx"),
+    "detector": ("detector.json", "tokenizer.json"),
     "reviewer": ("model-q4_k_m.gguf",),
 }
 HEADINGS = {"detector": "## PRGuard bug detector", "reviewer": "## PRGuard review model"}
@@ -43,7 +44,11 @@ def main() -> None:
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args()
     readme = card(args.kind, (ROOT / "docs" / "MODEL_CARDS.md").read_text(encoding="utf-8"))
-    files = [args.folder / name for name in FILES[args.kind]]
+    names = list(FILES[args.kind])
+    if args.kind == "detector":
+        info = json.loads((args.folder / "detector.json").read_text(encoding="utf-8"))
+        names.append(info["model_file"])
+    files = [args.folder / name for name in names]
     missing = [str(path) for path in files if not path.is_file()]
     if missing:
         raise SystemExit(f"missing: {missing}")

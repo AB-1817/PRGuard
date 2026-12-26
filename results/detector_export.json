@@ -1,0 +1,138 @@
+{
+  "run": "bce-both-window",
+  "val_samples": 1000,
+  "threshold": 0.8849828243255615,
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "threads": 4,
+  "variants": {
+    "pytorch": {
+      "size_mb": 480.5,
+      "latency": {
+        "median_ms": 206.8,
+        "p95_ms": 941.5
+      },
+      "metrics": {
+        "mined": {
+          "n": 322,
+          "positives": 213,
+          "prevalence": 0.6614906832298136,
+          "pr_auc": 0.6693671009639789,
+          "roc_auc": 0.5211698324503595,
+          "f1": 0.0365296803652968,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.2637419164157617,
+          "pair_accuracy": 0.7021276595744681
+        },
+        "synthetic": {
+          "n": 444,
+          "positives": 287,
+          "prevalence": 0.6463963963963963,
+          "pr_auc": 0.9430374370988969,
+          "roc_auc": 0.889078763399099,
+          "f1": 0.7056179775280899,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.04703328453599561,
+          "pair_accuracy": 0.9047619047619048
+        },
+        "realistic": {
+          "n": 254,
+          "positives": 20,
+          "prevalence": 0.07874015748031496,
+          "pr_auc": 0.6174918237766401,
+          "roc_auc": 0.8784188034188034,
+          "f1": 0.6060606060606061,
+          "recall_at_precision_0.5": 0.55,
+          "calibration_error": 0.2194345067242058,
+          "pair_accuracy": null
+        }
+      }
+    },
+    "onnx": {
+      "size_mb": 478.4,
+      "latency": {
+        "median_ms": 175.3,
+        "p95_ms": 1021.3
+      },
+      "max_score_change": 0.0,
+      "metrics": {
+        "mined": {
+          "n": 322,
+          "positives": 213,
+          "prevalence": 0.6614906832298136,
+          "pr_auc": 0.6693671009639789,
+          "roc_auc": 0.5211698324503595,
+          "f1": 0.0365296803652968,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.26374192497698784,
+          "pair_accuracy": 0.7021276595744681
+        },
+        "synthetic": {
+          "n": 444,
+          "positives": 287,
+          "prevalence": 0.6463963963963963,
+          "pr_auc": 0.9430374370988969,
+          "roc_auc": 0.889078763399099,
+          "f1": 0.7056179775280899,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.04703328185736576,
+          "pair_accuracy": 0.9047619047619048
+        },
+        "realistic": {
+          "n": 254,
+          "positives": 20,
+          "prevalence": 0.07874015748031496,
+          "pr_auc": 0.6174918237766401,
+          "roc_auc": 0.8784188034188034,
+          "f1": 0.6060606060606061,
+          "recall_at_precision_0.5": 0.55,
+          "calibration_error": 0.21943456638624897,
+          "pair_accuracy": null
+        }
+      }
+    },
+    "onnx_int8": {
+      "size_mb": 120.3,
+      "latency": {
+        "median_ms": 115.3,
+        "p95_ms": 743.0
+      },
+      "max_score_change": 0.8179,
+      "metrics": {
+        "mined": {
+          "n": 322,
+          "positives": 213,
+          "prevalence": 0.6614906832298136,
+          "pr_auc": 0.6760715331748322,
+          "roc_auc": 0.5220743420769264,
+          "f1": 0.0,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.2842029317380479,
+          "pair_accuracy": 0.5319148936170213
+        },
+        "synthetic": {
+          "n": 444,
+          "positives": 287,
+          "prevalence": 0.6463963963963963,
+          "pr_auc": 0.6927676371140479,
+          "roc_auc": 0.5667902083934396,
+          "f1": 0.0,
+          "recall_at_precision_0.5": 1.0,
+          "calibration_error": 0.28727751505468874,
+          "pair_accuracy": 0.7301587301587301
+        },
+        "realistic": {
+          "n": 254,
+          "positives": 20,
+          "prevalence": 0.07874015748031496,
+          "pr_auc": 0.15711279781923104,
+          "roc_auc": 0.6794871794871794,
+          "f1": 0.0,
+          "recall_at_precision_0.5": 0.05,
+          "calibration_error": 0.25210828953019276,
+          "pair_accuracy": null
+        }
+      }
+    }
+  },
+  "shipped": "model.onnx"
+}

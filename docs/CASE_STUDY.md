@@ -34,6 +34,9 @@ CPU runner do something useful, and does a small detector in front of it help?
   Evaluations now use a fixed delimiter per sample.
 - **A missing dependency would have broken every real run** while all tests passed, because the
   development machine has every library. A test now hides the training-only ones.
+- **Shrinking the detector broke it.** int8 quantization cut the file from 478 to 120 MB, but moved
+  scores by up to 0.82 and no function passed the threshold any more. Three gentler variants failed
+  the same way. The full file is shipped (`results/detector_export.json`).
 - **A flood of output could hang the sandbox**: the Docker daemon blocked while the client had
   stopped reading. The client is now stopped before the container is killed.
 
@@ -47,5 +50,5 @@ and 43% of BugsInPy pairs (`results/detector_comparison_test.md`, `..._bugsinpy.
 Fine-tuned model: TBD.
 
 ## Next
-Train the detector, fine-tune the model, run the four-system benchmark, then write what the
-numbers say, including where PRGuard loses.
+Fine-tune the model, run it on the benchmark, then write what the numbers say, including where
+PRGuard loses.
