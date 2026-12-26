@@ -1,0 +1,57 @@
+{
+  "run": "bce-synthetic",
+  "final": false,
+  "recovered_from": "printed output of the first Kaggle session",
+  "split": "val",
+  "seed": 13,
+  "smoke": null,
+  "loss": "bce",
+  "sources": [
+    "synthetic",
+    "clean"
+  ],
+  "truncation": "head",
+  "threshold": 0.9583441019058228,
+  "train_samples": 22076,
+  "train_truncated": 1607,
+  "val_samples": 3659,
+  "val_truncated": 441,
+  "best_val_pr_auc": 0.7277706605964989,
+  "seconds_this_session": 2329.4,
+  "device": "cuda:0",
+  "metrics": {
+    "mined": {
+      "n": 962,
+      "positives": 481,
+      "prevalence": 0.5,
+      "pr_auc": 0.508425443931336,
+      "roc_auc": 0.4988394759704531,
+      "f1": 0.02040816326530612,
+      "recall_at_precision_0.5": 1.0,
+      "calibration_error": 0.29233071440366437,
+      "pair_accuracy": 0.5072765072765073
+    },
+    "synthetic": {
+      "n": 1556,
+      "positives": 778,
+      "prevalence": 0.5,
+      "pr_auc": 0.9001929573513379,
+      "roc_auc": 0.8835587922363717,
+      "f1": 0.6705981465880371,
+      "recall_at_precision_0.5": 1.0,
+      "calibration_error": 0.08574712304354103,
+      "pair_accuracy": 0.8881748071979434
+    },
+    "realistic": {
+      "n": 1201,
+      "positives": 60,
+      "prevalence": 0.04995836802664446,
+      "pr_auc": 0.41413430818410507,
+      "roc_auc": 0.8269500438212094,
+      "f1": 0.4819277108433735,
+      "recall_at_precision_0.5": 0.3333333333333333,
+      "calibration_error": 0.11520442766072475,
+      "pair_accuracy": null
+    }
+  }
+}

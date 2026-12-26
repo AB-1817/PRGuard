@@ -32,11 +32,14 @@ has been trained. Commits since the training loop are local; nothing new is push
 - Without constrained decoding every reply is wrapped in a code fence, which the parser rejects.
 - int8 export moved a score by up to 0.30 on an untrained model. Measure on the trained one.
 - Training functions are shorter than real ones (median 12 lines against 26 in BugsInPy).
-- TF-IDF is at chance on real mined bugs.
+- The trained detector is at chance on real mined bugs (PR-AUC 0.511 at prevalence 0.50), like TF-IDF.
+  Investigate the data for at most 2 rounds, then report it.
+- The realistic validation mix may reward recognising mined code instead of bugs: the mined-only
+  detector reaches ROC-AUC 0.70 there but 0.49 on buggy/fixed pairs.
 - Label noise: 9 of 100 pairs wrong in the owner's audit; a separate AI screen suggests more.
 - Fine-tuning data has no retrieved context, but the reviewer adds it.
 - Benchmark cases have no tests, so they cannot show verification statuses.
 - One model reply was unusable for an unknown reason in an early run; the known cause (raw line
   breaks in strings) is fixed.
-- Kaggle scripts and `requirements-train.txt` have not run on Kaggle.
+- The detector scripts ran on Kaggle (Python 3.13, T4). The fine-tuning scripts have not.
 - Project licence not chosen.

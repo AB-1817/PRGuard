@@ -3,8 +3,8 @@
 A GitHub Action that reviews Python pull requests with a small bug detector and a small code LLM,
 on a free CPU runner, and tests each suggested fix in a locked-down container.
 
-**Status: not ready for use.** The pipeline works end to end, but the detector has not been
-trained yet (a placeholder rule stands in) and the LLM is not fine-tuned. With the stock model,
+**Status: not ready for use.** The pipeline works end to end, but the trained
+detector is not installed yet (a placeholder rule stands in) and the LLM is not fine-tuned. With the stock model,
 most of what it reports is wrong.
 
 ```mermaid
@@ -26,7 +26,13 @@ Detector data and baselines, validation split (`results/baselines_val.json`):
 | Random | 0.493 | 0.503 | 0.051 |
 | TF-IDF + logistic regression | 0.504 | 0.719 | 0.097 |
 | Stock LLM, bug or no bug, on 200 of the rows | 0.488 | 0.506 | 0.059 (0.059) |
-| Trained detector | TBD | TBD | TBD |
+| Trained detector (3 seeds) | 0.511 ± 0.005 | 0.901 ± 0.002 | 0.423 ± 0.021 |
+
+**The trained detector finds injected bugs but not real ones.** On real mined bugs it is at chance,
+like every baseline ([full table](results/detector_comparison_val.md)). The realistic mix flatters
+it: 35 of its 60 bugs are injected, and a detector trained only on mined bugs also ranks that mix
+above chance (ROC-AUC 0.70) while failing to tell a buggy function from its fix. So part of that
+score may come from recognising the kind of code rather than the bug.
 
 TF-IDF learns something from injected bugs and nothing measurable from real ones. Judged only on
 bug or no bug, the stock model is at chance on all three. Its row covers only 47 mined, 89 synthetic and 68
