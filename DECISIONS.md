@@ -48,5 +48,6 @@ position was chosen. Cost: 5,123 records dropped; the dataset went from 38,515 t
 | The prompt includes the full JSON schema, as the spec says | Rely on constrained decoding only | Unconstrained replies lacked two fields. It also made the model report far fewer bugs, so all stock-model results were re-run |
 | Keep the mined pairs unfiltered after investigation round 1 | Drop fixes that bring in new names | On 40 read pairs the filter raised the visible share only from 12/40 to 10/25 and would drop 41% of pairs |
 | No round 2 on the mined data | Mine more commits | Rule set before the scores were back: continue only if pair accuracy on self-contained fixes beats chance. It is 0.541, 95% interval 0.496 to 0.586 |
+| Fine-tune once: one epoch, rank 16, no ablation, no Q8_0 | The full plan with two epochs and three ablation runs | Little time left; both are on the specification's list of things to cut |
 | Ship `bce-both-window`; settings and thresholds frozen before the test split is scored | Pick the best seed on test | Nothing may be tuned on test data |
 | Injection probe starts from bugs the model reports, with a harmless comment as control | Three hand-written functions | The model reported none of the three, and any edit can change a verdict |

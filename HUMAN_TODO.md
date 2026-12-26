@@ -35,14 +35,17 @@ Then I run the test-set evaluation, BugsInPy, error analysis and export here.
 `docs/learn/LORA.md` has the task and hints. Done when
 `uv run --no-sync pytest tests/exercises -q` passes. It is not needed for step 3.
 
-## 3. Gate 4b: fine-tune the model (your time 20 min; GPU run 4 to 8 hours, estimate)
-1. Same dataset as step 1. Import `notebooks/train_llm_kaggle.ipynb`, GPU T4, Internet on.
-2. Run up to the smoke test first. Then Save Version, Save & Run All.
-3. If it runs out of time, run the ablation and the full run as two separate versions.
-4. Import `notebooks/eval_llm_kaggle.ipynb`. **No accelerator** (saves GPU quota). Add two
-   inputs: the dataset and the output of the training notebook. Save & Run All.
-5. Send back: `llm_results.zip`, `ablation/*/summary.json`, `llm/final/summary.json`.
-   Keep the two `.gguf` files.
+## 3. Gate 4b: fine-tune the model (your time 10 min; run 4 to 8 hours with scoring, estimate)
+1. On Kaggle: Create, New Notebook, File, Import Notebook: `notebooks/finetune_one_click.ipynb`.
+2. Add Input: `prguard-data`. Accelerator **GPU T4 x2**, Internet **on**.
+3. Do not run the cells. **Save Version**, **Save & Run All**, Save.
+4. Within about 30 minutes of starting, the log should say `SMOKE TEST PASSED`. If not, send the log.
+5. When it says `READY`, download `model-q4_k_m.gguf` and `llm_results.zip` from the Output.
+
+Backup on Colab: put all five files of `data/kaggle_upload/` in the Drive folder `prguard`, upload
+the same notebook, T4 GPU, Run all. Results go to `prguard/finetuned` in Drive.
+
+`train_llm_kaggle.ipynb` and `eval_llm_kaggle.ipynb` are the longer version, with the ablation and Q8_0.
 
 ## 4. Gate 4c: rate explanations and approve publishing (about 30 min)
 I prepare `data/processed/rating_sheet.csv` (50 blinded items). Rate each from 1 to 5.
