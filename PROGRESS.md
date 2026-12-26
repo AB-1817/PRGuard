@@ -19,7 +19,8 @@ has been trained. Commits since the training loop are local; nothing new is push
 
 ## Next
 1. Owner: `HUMAN_TODO.md`.
-2. Owner: send `detector_runs.zip`.
+2. Owner: re-train the three final detector runs (files of the first Kaggle session were lost) and
+   send `detector_runs.zip` and the old notebook, whose output holds the scores of all 7 runs.
 3. After Kaggle: test and BugsInPy evaluation, error analysis, export, benchmark.
 
 ## Open problems

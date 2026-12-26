@@ -9,19 +9,15 @@ Gates 0, 1, 2 and 3a are done. Do the steps below roughly in this order. Duratio
 - **Push.** Nothing has been pushed since the training loop. CI, the workflows and the demo site
   only work after `git push`. The Kaggle steps do not need it.
 
-## 1. Gate 3b: train the detector on Kaggle (your time 15 min; run 2 to 5 hours, estimate)
-1. On the laptop: `uv run --no-sync python scripts/package_kaggle.py`
-2. kaggle.com, Datasets, New Dataset: upload every file in `data/kaggle_upload/`. Set it to
-   **Private**. Upload nothing else: no test data, no BugsInPy, no audit sheets.
-3. Code, New Notebook, File, Import Notebook: `notebooks/train_detector_kaggle.ipynb`.
-4. Add Input: your dataset. Settings: Accelerator **GPU T4 x2**, Internet **on** (needs a phone
-   verified account).
-5. Run the cells up to the smoke test. It must end with a block of JSON and no error.
-6. Then **Save Version, Save & Run All**. If the session ends early, run it again: finished
-   experiments are skipped only if their output is still there, so attach the earlier output or
-   tell me and we adjust.
-7. Send back: `detector_runs.zip` from the output (about 1.5 GB with three seeds).
-8. Also paste the smoke test output, so I can correct `requirements-train.txt` if needed.
+## 1. Gate 3b: train the three final detector runs (your time 10 min; run about 2 hours, estimate)
+The first session finished all 7 runs, but its files were lost when it closed. The choice of
+settings stands; only the three final runs are trained again.
+1. In the old notebook: File, Download Notebook. It holds the printed scores of all 7 runs.
+2. Create, New Notebook, File, Import Notebook: `notebooks/train_detector_final_kaggle.ipynb`.
+3. Add Input: `prguard-data`. Accelerator **GPU T4 x2**, Internet **on**.
+4. Do not run the cells. **Save Version**, choose **Save & Run All**, Save. The browser can be
+   closed; the files stay with the saved version.
+5. When it is finished, open the version's Output and download `detector_runs.zip`.
 
 Then I run the test-set evaluation, BugsInPy, error analysis and export here.
 
