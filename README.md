@@ -13,6 +13,8 @@ flowchart LR
   L --> X[tests in Docker] --> A[[artifact]] --> C[validated PR comments]
 ```
 
+![Four recorded reviews: one wrong fix, one verified fix, one missed bug, one harmless change](site/demo.gif)
+
 ## Research question
 Does a small trained detector plus a small fine-tuned LLM beat the LLM alone on bugs caught,
 false positives and runtime, at zero cost? **Not answered yet.**

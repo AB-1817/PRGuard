@@ -1,6 +1,6 @@
 # Packages for the Kaggle notebooks. Kaggle's own torch, numpy, pyarrow and scikit-learn are used.
-# NOT YET TESTED ON KAGGLE: the versions are the ones the scripts were tried with locally
-# (CPU, tiny models). Confirm or correct them with the smoke runs.
+# The detector was trained with these on Kaggle (Python 3.13, T4). The fine-tuning packages (peft,
+# trl, bitsandbytes) have only been tried locally with a tiny model so far.
 transformers==5.27.1
 peft==0.22.0
 trl==1.20.0
