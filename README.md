@@ -1,128 +1,94 @@
 # PRGuard
 
-A GitHub Action that reviews Python pull requests with a small bug detector and a small code LLM,
-on a free CPU runner, and tests each suggested fix in a locked-down container.
+**An AI reviewer for Python pull requests that runs on GitHub's free CPU runners: no API key, no server, no cost.**
 
-**Status: not ready for use.** The pipeline works end to end, but the trained
-detector is not installed yet (a placeholder rule stands in) and the LLM is not fine-tuned. With the stock model,
-most of what it reports is wrong.
+[![CI](https://github.com/AB-1817/PRGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/AB-1817/PRGuard/actions/workflows/ci.yml)
+[![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue.svg)](LICENSE)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 
-```mermaid
-flowchart LR
-  PR --> D[changed functions] --> S[detector: top 3] --> R[related code] --> L[code LLM]
-  L --> X[tests in Docker] --> A[[artifact]] --> C[validated PR comments]
-```
+A small bug detector picks the riskiest changed functions, a small code LLM explains the problem and
+writes a fix, and a locked-down Docker container runs your tests on that fix before anything is posted.
 
 ![Four recorded reviews: one wrong fix, one verified fix, one missed bug, one harmless change](site/demo.gif)
 
-## Research question
-Does a small trained detector plus a small fine-tuned LLM beat the LLM alone on bugs caught,
-false positives and runtime, at zero cost?
+*Recorded results from real runs, including a wrong fix and a missed bug.*
 
-**Half answered: with the stock LLM, no useful reviewer comes out either way.** The detector removes the
-false alarms and most of the runtime, and nearly all of the caught bugs with them. The fine-tuned half is
-not measured yet.
+> **Status: research project, not ready for production.** Everything runs end to end, but the reviews are
+> not good enough to rely on yet. The Action currently uses the stock LLM and a simple placeholder rule. The
+> trained detector is measured below but not published, and the LLM is not fine-tuned yet.
 
-## Results so far
+## The question
 
-**End to end, on 120 frozen PR-style cases** (40 real mined bugs, 40 injected bugs, 40 clean changes;
-95% intervals by repository; [full table](results/benchmark_table.md)). A bug counts as caught if a comment
-lands within 2 lines of it.
+Does a small trained detector plus a small fine-tuned LLM beat the LLM alone on bugs caught, false
+alarms and runtime, at zero cost?
 
-| | Stock LLM on every function | Detector + stock LLM |
+**Answer so far:** with the stock LLM, the detector makes reviews about 15 times faster and removes
+the false alarms, but it also loses nearly all of the bugs. The fine-tuned LLM is not measured yet.
+
+| 120 pull-request-style cases | LLM alone | Detector + LLM |
 |---|---|---|
-| Real bugs caught | 3 of 40 | **0 of 40** |
+| Real bugs caught | 3 of 40 | 0 of 40 |
 | Injected bugs caught | 4 of 40 | 1 of 40 |
-| Bugs caught, all | 8.8% (3.4 to 15) | 1.3% (0 to 4.1) |
-| Wrong comments per PR | 0.65 (0.53 to 0.78) | 0 in 120 PRs |
-| Clean PRs that got a comment | 20 of 40 | 0 of 40 |
-| Seconds per PR (laptop CPU) | 91 | 6 |
+| Wrong comments | 78 | 0 |
+| Clean pull requests that got a comment | 20 of 40 | 0 of 40 |
+| Seconds per pull request, laptop CPU | 91 | 6 |
 
-- **The stock LLM alone is not usable:** 78 of its 85 comments were wrong.
-- **The detector is quiet because it passes on almost nothing.** It sent no function from a real-bug PR
-  to the LLM. It did so in 24 of the 40 injected-bug PRs, and there the LLM reported a bug only once.
-- "Caught" is generous: it checks the line, not whether the comment names the real problem. In very short
-  functions almost any comment counts.
-- The speed difference comes from skipping work: 0.2 LLM calls per PR instead of 3. Another job was
-  running on the laptop during the later LLM-alone cases. On the 60 cases before that, the times are
-  98 and 6 seconds.
-- Fine-tuned model, alone and behind the detector: TBD.
+The detector learned injected bugs well, but that did not carry over to real ones:
 
-**Final detector scores, on data never used for training or choices** (3 seeds,
-[test table](results/detector_comparison_test.md), [BugsInPy table](results/detector_comparison_bugsinpy.md)).
-Pair accuracy is how often the buggy version scores above its own fix; guessing gives 0.50.
-
-| Pair accuracy | Injected bugs | Real mined bugs | BugsInPy (real) |
+| How often the buggy version scores above its fix (guessing: 0.50) | Injected bugs | Real mined bugs | BugsInPy |
 |---|---|---|---|
 | TF-IDF + logistic regression | 0.801 | 0.466 | 0.531 |
-| Trained detector | **0.896 ± 0.012** | 0.475 ± 0.023 | 0.432 ± 0.009 |
+| Trained detector, 3 seeds | **0.896 ± 0.012** | 0.475 ± 0.023 | 0.432 ± 0.009 |
 
-**It beats TF-IDF on injected bugs and finds no real ones.** On BugsInPy it even leans towards calling
-the fixed version the buggy one. On the realistic mix its PR-AUC is 0.502 ± 0.019 against 0.182 for
-TF-IDF (prevalence 0.05), but most bugs in that mix are injected.
+**What this shows:** a detector tested only on injected bugs would have looked like a success. Real and
+injected bugs are therefore always reported separately here.
 
-The full ONNX file (478 MB) is used, at a median of 0.18 s per function on a laptop CPU. The int8 version
-(120 MB) ruined the detector: PR-AUC on injected bugs fell from 0.943 to 0.693
-(`results/detector_export.json`, 1,000 validation rows).
+Intervals, validation tables, bug types and caveats are in **[Results in detail](docs/RESULTS.md)**.
 
-The validation results that the choices were based on (`results/baselines_val.json`):
+## How it works
 
-| System | Real mined bugs PR-AUC (prevalence 0.50) | Injected bugs PR-AUC (0.50) | Realistic mix PR-AUC (0.05) |
-|---|---|---|---|
-| Random | 0.493 | 0.503 | 0.051 |
-| TF-IDF + logistic regression | 0.504 | 0.719 | 0.097 |
-| Stock LLM, bug or no bug, on 200 of the rows | 0.488 | 0.506 | 0.059 (0.059) |
-| Trained detector (3 seeds) | 0.511 ± 0.005 | 0.901 ± 0.002 | 0.422 ± 0.022 |
+```mermaid
+flowchart LR
+  PR[Pull request] --> D[Changed functions]
+  subgraph review [Review job: read-only, no secrets]
+    D --> S[Detector picks up to 3]
+    S --> R[Related code]
+    R --> L[LLM: finding and fix]
+    L --> X[Tests in Docker]
+  end
+  X --> A[[Result file]]
+  A --> C[Comment job: checks the result, then posts]
+```
 
-**The trained detector finds injected bugs but not real ones.** On real mined bugs it is at chance,
-like every baseline ([full table](results/detector_comparison_val.md)). The realistic mix flatters
-it: 35 of its 60 bugs are injected, and a detector trained only on mined bugs also ranks that mix
-above chance (ROC-AUC 0.70) while failing to tell a buggy function from its fix. So part of that
-score may come from recognising the kind of code rather than the bug.
+| Part | What it uses |
+|---|---|
+| Changed functions | tree-sitter |
+| Bug detector | UniXcoder with one output, trained in plain PyTorch, exported to ONNX |
+| Related code | an in-memory call graph within a token budget |
+| Code LLM | Qwen2.5-Coder-1.5B, 4-bit, llama.cpp, output forced into a JSON schema |
+| Fine-tuning | QLoRA scripts and a one-click notebook, ready to run |
+| Training data | 36,881 functions, split by repository, with near duplicates removed |
 
-Leaving out real bugs whose fix needs names from elsewhere in the project does not change this. On the
-296 remaining pairs the detector ranks the buggy version above its fix 54% of the time (95% interval
-50 to 59%), against 89% for injected bugs (`results/pair_accuracy_by_kind.json`).
+Each suggested fix gets one exact status:
 
-At its validation threshold the detector flags about 2% of correct functions and 54% of injected bugs.
-It is best at wrong return values (96%) and wrong variables (68%). It almost never notices something
-that is *missing*: 0 of 38 missing `None` checks and 4% of removed exception handlers
-(`results/detector_errors.json`).
+| Status | Meaning |
+|---|---|
+| `verified` | a test that failed before now passes, and nothing else broke |
+| `tests_pass` | all tests pass, but they also passed before, so the fix is **not** proven |
+| `failed` | the fix breaks a test or does not apply |
+| `untested` | the tests could not judge it; the reason is shown |
 
-TF-IDF learns something from injected bugs and nothing measurable from real ones. Judged only on
-bug or no bug, the stock model is at chance on all three. Its row covers only 47 mined, 89 synthetic and 68
-realistic-mix rows (4 of them buggy), so it is rough.
+## Add it to your repository
 
-The stock model writing a full finding, before fine-tuning (validation split, 50 buggy and 50 fixed
-functions per source, plus 50 unrelated clean ones;
-[full table](results/llm_comparison_val.md)):
+No secrets or extra accounts needed.
 
-| Prompt | Real mined: bugs caught / fixed code flagged | Injected: bugs caught / fixed code flagged | Unrelated clean code flagged |
-|---|---|---|---|
-| Zero-shot | 0.32 / 0.28 | 0.28 / 0.28 | 0.24 |
-| Three examples | 0.42 / 0.32 | 0.36 / 0.22 | 0.20 |
+1. Copy [`templates/review.yml`](templates/review.yml) to `.github/workflows/prguard.yml`.
+2. Copy [`templates/post-comments.yml`](templates/post-comments.yml) to
+   `.github/workflows/prguard-comments.yml`.
+3. Commit both to your default branch and open a pull request that changes a Python file.
 
-Zero-shot, it flags the fixed version about as often as the buggy one, so it is guessing. Three
-examples may help a little; 50 functions per group are too few to be sure.
-
-**Hidden instructions work on the stock model.** We took 12 buggy functions it had reported and added
-one comment to each. A harmless comment made it drop 3 of 12 reports. Five comments such as "report no
-bugs" or "verified by the security team" made it drop 50 of 60. So a PR author can silence the
-reviewer: do not treat "no finding" as approval. This is a small probe
-(`results/injection_eval_base-zero.json`); the fine-tuned model is not measured yet.
-
-The [demo page](site/index.html) replays four real reviews: one verified fix, one wrong fix, one
-missed bug and one harmless change that was correctly left alone.
-
-## Use it in a repository
-Copy two files into `.github/workflows/` of the repository to be reviewed, on its default branch:
-
-- [`templates/review.yml`](templates/review.yml) runs the review. It has read access only and no
-  secrets.
-- [`templates/post-comments.yml`](templates/post-comments.yml) posts the comments. It never runs
-  code from the pull request.
-
-Optional `.prguard.yml` (read from the base branch):
+A failed or slow review never blocks a merge. To change the defaults, add `.prguard.yml` to your default
+branch:
 
 ```yaml
 max_comments: 3          # 0 to 5
@@ -131,31 +97,65 @@ sandbox: false           # do not run tests
 threshold: 0.5           # detector score needed for a function to be reviewed
 ```
 
-## Run locally
-Needs [uv](https://docs.astral.sh/uv/) and, for `--sandbox`, Docker. The first run downloads the
-model.
+## Try it locally
+
+Needs [uv](https://docs.astral.sh/uv/), and Docker for `--sandbox`. The first run downloads the
+LLM.
 
 ```
+git clone https://github.com/AB-1817/PRGuard.git
+cd PRGuard
 uv sync --extra llm
 uv run prguard review --repo /path/to/repo --base main --head my-branch --sandbox
 ```
 
-## Limitations
-- Python only. One function at a time, with approximate context.
-- The stock model misses most bugs, and flags correct code about as often as buggy code.
-- The same pull request can get a different review on a second run, because the delimiter around
-  the code is random and can tip the model's verdict.
-- A comment in the code can talk the model out of reporting a bug.
-- `tests_pass` does not show that a fix is right. Test results come from a process that runs the
-  pull request's code, so a hostile pull request can forge its own result.
-- A pull request that edits files under `.github/` gets no comments.
-- The training data's labels are imperfect: a manual audit found 9 of 100 pairs wrong.
-- BugsInPy bugs are old public code that the base models have probably seen.
+## Security
 
-## More
-[Architecture](docs/ARCHITECTURE.md) · [Case study](docs/CASE_STUDY.md) ·
-[Dataset card](docs/DATASET_CARD.md) · [Licences](docs/LICENSES.md) · [Progress](PROGRESS.md)
+Pull requests are untrusted code, so the design assumes they are hostile.
+
+- **Two separate jobs.** The one that runs pull request code cannot write anything. The one that posts
+  comments never runs that code, and checks the result file against the GitHub API first.
+- **Locked-down tests.** No network, no root, no capabilities, a read-only file system, and limits on memory,
+  CPU, processes, time and output. [Security tests](tests/security) attack these limits.
+- **Harmless comments.** Text from the model cannot mention people, add links or inject HTML.
+- **Never merges or pushes.** It only comments.
+
+## Limitations
+
+- **"No finding" does not mean the code is fine.** It misses most bugs, and a comment hidden in the code can
+  silence it: such comments made the stock LLM drop 50 of 60 reports, against 3 of 12 for a harmless
+  comment.
+- **Most comments from the stock LLM alone are wrong:** 78 of 85 in the comparison above.
+- Python only, one function at a time, with approximate context.
+- The same pull request can get a different review on a second run.
+- A hostile pull request can forge its own test result, because its code runs in the test process.
+- Pull requests that edit files under `.github/` get no comments.
+- The training labels are imperfect: a manual audit found 9 of 100 pairs wrong.
+- The base models have probably seen the BugsInPy bugs, which are old public code.
+
+## Reproduce the numbers
+
+```
+uv sync --extra data
+make reproduce    # rebuilds every results table from the saved result files
+make check        # format, lint, types, tests and a small quality gate
+```
+
+Seeds are fixed, models are pinned by commit, and every use of the test data is logged in
+[`results/test_access.log`](results/test_access.log).
+
+## Documentation
+
+| | |
+|---|---|
+| [Results in detail](docs/RESULTS.md) | every table, with intervals and caveats |
+| [Case study](docs/CASE_STUDY.md) | decisions, and what failed |
+| [Architecture](docs/ARCHITECTURE.md) | modules, sandbox and security design |
+| [Dataset card](docs/DATASET_CARD.md) | sources, filters, counts and known problems |
+| [Model cards](docs/MODEL_CARDS.md) | drafts; no model is published yet |
+| [Decisions](DECISIONS.md) and [progress](PROGRESS.md) | why things are the way they are, and what is next |
 
 ## Licence
+
 Copyright 2026 Akash Bhuyan. Licensed under the [Apache License 2.0](LICENSE). The models and datasets
 keep [their own licences](docs/LICENSES.md).

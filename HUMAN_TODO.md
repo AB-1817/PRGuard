@@ -32,7 +32,8 @@ uv run --no-sync python scripts/after_finetuning.py --model "$d\model-q4_k_m.ggu
 ```
 It can be started again if it stops. It writes `results/llm_comparison_val.md`,
 `results/benchmark_table.md`, `results/injection_eval_ft-q4.json` and the rating sheet of step 4.
-Copy the new numbers into the README where it says TBD. After rating:
+Then add the new numbers to `docs/RESULTS.md` (where it says TBD) and to the comparison table and
+"Answer so far" in the README. After rating:
 `uv run --no-sync python scripts/make_rating_sheet.py --score`.
 
 ## 4. Gate 4c: rate explanations and approve publishing (about 30 min)
