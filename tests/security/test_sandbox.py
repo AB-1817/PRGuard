@@ -23,6 +23,13 @@ def _docker_ready() -> bool:
 
 pytestmark = pytest.mark.skipif(not _docker_ready(), reason="needs Docker with Linux containers")
 
+
+@pytest.fixture(scope="module", autouse=True)
+def base_image() -> None:
+    """Fetch the image first. Otherwise the first run prints download messages into its output."""
+    subprocess.run(["docker", "pull", "--quiet", docker.BASE_IMAGE], check=True, timeout=300)
+
+
 LIMITS = docker.Limits(seconds=30, memory="256m", processes=64, workspace="32m")
 
 
