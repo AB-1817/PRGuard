@@ -49,18 +49,7 @@ Intervals, validation tables, bug types and caveats are in **[Results in detail]
 
 ## How it works
 
-```mermaid
-flowchart LR
-  PR[Pull request] --> D[Changed functions]
-  subgraph review [Review job: read-only, no secrets]
-    D --> S[Detector picks up to 3]
-    S --> R[Related code]
-    R --> L[LLM: finding and fix]
-    L --> X[Tests in Docker]
-  end
-  X --> A[[Result file]]
-  A --> C[Comment job: checks the result, then posts]
-```
+![PRGuard Architecture](site/architecture.svg)
 
 | Part | What it uses |
 |---|---|

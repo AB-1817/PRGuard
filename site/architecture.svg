@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 820" width="920" height="820" font-family="'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif">
+  <defs>
+    <!-- Soft Excalidraw-style diagonal hatch patterns -->
+    <pattern id="hatch-green" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#dcebd9" stroke-width="4" />
+    </pattern>
+    <pattern id="hatch-blue" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#dce8f5" stroke-width="4" />
+    </pattern>
+    <pattern id="hatch-purple" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#e6dff2" stroke-width="4" />
+    </pattern>
+    <pattern id="hatch-cream" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#f0ead6" stroke-width="3.5" />
+    </pattern>
+
+    <!-- Arrowhead marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+
+    <!-- Subtle soft card shadow -->
+    <filter id="card-shadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="0" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- White canvas so it looks crisp in both GitHub light & dark modes -->
+  <rect x="0" y="0" width="920" height="820" rx="14" fill="#ffffff" />
+
+  <!-- Title -->
+  <text x="42" y="48" font-size="24" font-weight="700" fill="#1e1e1e" letter-spacing="-0.3">PRGuard &#x2192; Architecture</text>
+
+  <!-- ==================== TOP ROW: PR & GITHUB ACTIONS ==================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="115" y="76" width="260" height="68" rx="12" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.8" />
+    <text x="245" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1e1e">Pull Request</text>
+    <text x="245" y="128" text-anchor="middle" font-size="12" fill="#555555">Python diff &#x00b7; treated as untrusted code</text>
+  </g>
+
+  <line x1="375" y1="110" x2="540" y2="110" stroke="#2b2b2b" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="458" y="101" text-anchor="middle" font-size="12" font-style="italic" fill="#444444">triggers on PR</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="545" y="76" width="260" height="68" rx="12" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.8" />
+    <text x="675" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1e1e">GitHub Actions</text>
+    <text x="675" y="128" text-anchor="middle" font-size="12" fill="#555555">free CPU runner &#x00b7; no API key, no server</text>
+  </g>
+
+  <!-- Arrow from PR/Actions down into Review job -->
+  <path d="M 675 144 L 675 170 L 460 170 L 460 192" fill="none" stroke="#2b2b2b" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="580" y="164" text-anchor="middle" font-size="11.5" font-style="italic" fill="#444444">isolated job, zero write perms</text>
+
+  <!-- ==================== ZONE 1: REVIEW JOB (GREEN) ==================== -->
+  <rect x="42" y="196" width="836" height="248" rx="16" fill="#f3faf1" stroke="#4a6b46" stroke-width="1.8" stroke-dasharray="7 5" />
+  <rect x="42" y="196" width="836" height="248" rx="16" fill="url(#hatch-green)" opacity="0.65" />
+  <text x="460" y="226" text-anchor="middle" font-size="17" font-weight="700" fill="#1f3b1c">Review job &#x2014; read-only, no secrets</text>
+
+  <!-- Cream banner inside Review job -->
+  <rect x="70" y="242" width="780" height="34" rx="8" fill="#fcfaf0" stroke="#7d7254" stroke-width="1.4" />
+  <rect x="70" y="242" width="780" height="34" rx="8" fill="url(#hatch-cream)" opacity="0.7" />
+  <text x="460" y="264" text-anchor="middle" font-size="12.5" font-style="italic" fill="#3a3527">Reads .prguard.yml from the base branch only &#x00b7; skips .github/ changes &#x00b7; never blocks merges</text>
+
+  <!-- Step 1: Changed functions -->
+  <g filter="url(#card-shadow)">
+    <rect x="70" y="294" width="236" height="62" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="188" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">1. Changed functions</text>
+    <text x="188" y="340" text-anchor="middle" font-size="11.5" fill="#555555">tree-sitter &#x00b7; dedented AST diffs</text>
+  </g>
+  <line x1="306" y1="325" x2="338" y2="325" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Step 2: Bug detector -->
+  <g filter="url(#card-shadow)">
+    <rect x="342" y="294" width="236" height="62" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="460" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">2. Bug detector</text>
+    <text x="460" y="340" text-anchor="middle" font-size="11.5" fill="#555555">UniXcoder &#x2192; ONNX &#x00b7; picks top 3</text>
+  </g>
+  <line x1="578" y1="325" x2="610" y2="325" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Step 3: Related code -->
+  <g filter="url(#card-shadow)">
+    <rect x="614" y="294" width="236" height="62" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="732" y="320" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">3. Related code</text>
+    <text x="732" y="340" text-anchor="middle" font-size="11.5" fill="#555555">call graph &#x00b7; 1,200 token budget</text>
+  </g>
+
+  <!-- Connector row 1 -> row 2 inside Review job -->
+  <path d="M 732 356 L 732 365 L 280 365 L 280 370" fill="none" stroke="#2b2b2b" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+
+  <!-- Step 4: Code LLM -->
+  <g filter="url(#card-shadow)">
+    <rect x="108" y="372" width="332" height="58" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="274" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">4. Code LLM (finding + fix)</text>
+    <text x="274" y="415" text-anchor="middle" font-size="11.5" fill="#555555">Qwen2.5-Coder-1.5B &#x00b7; 4-bit GGUF &#x00b7; JSON schema</text>
+  </g>
+  <line x1="440" y1="401" x2="476" y2="401" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Step 5: Sandbox verifier -->
+  <g filter="url(#card-shadow)">
+    <rect x="480" y="372" width="332" height="58" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="646" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">5. Tests in Docker sandbox</text>
+    <text x="646" y="415" text-anchor="middle" font-size="11.5" fill="#555555">no network &#x00b7; no root &#x00b7; read-only FS &#x00b7; 120 s limit</text>
+  </g>
+
+  <!-- Connector: Result file artifact -->
+  <line x1="460" y1="444" x2="460" y2="486" stroke="#2b2b2b" stroke-width="1.6" marker-end="url(#arrow)" />
+  <rect x="372" y="454" width="176" height="24" rx="6" fill="#fffdf5" stroke="#2b2b2b" stroke-width="1.3" />
+  <text x="460" y="470" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2b2b2b">result.json artifact</text>
+
+  <!-- ==================== ZONE 2: COMMENT JOB (BLUE) ==================== -->
+  <rect x="42" y="490" width="836" height="122" rx="16" fill="#f1f6fc" stroke="#3c5a7a" stroke-width="1.8" stroke-dasharray="7 5" />
+  <rect x="42" y="490" width="836" height="122" rx="16" fill="url(#hatch-blue)" opacity="0.65" />
+  <text x="460" y="518" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3650">Comment job &#x2014; never runs pull request code</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="70" y="534" width="236" height="60" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="188" y="560" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">Verify artifact</text>
+    <text x="188" y="579" text-anchor="middle" font-size="11.5" fill="#555555">checks PR &amp; files via GitHub API</text>
+  </g>
+  <line x1="306" y1="564" x2="338" y2="564" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="342" y="534" width="236" height="60" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="460" y="560" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">Sanitize output</text>
+    <text x="460" y="579" text-anchor="middle" font-size="11.5" fill="#555555">no @mentions, links, or HTML</text>
+  </g>
+  <line x1="578" y1="564" x2="610" y2="564" stroke="#2b2b2b" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="614" y="534" width="236" height="60" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="732" y="560" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1e1e">Post PR comment</text>
+    <text x="732" y="579" text-anchor="middle" font-size="11.5" fill="#555555">verified &#x00b7; tests_pass &#x00b7; failed &#x00b7; untested</text>
+  </g>
+
+  <!-- ==================== ZONE 3: OFFLINE TRAINING (PURPLE) ==================== -->
+  <rect x="42" y="636" width="836" height="118" rx="16" fill="#f6f2fb" stroke="#5c4973" stroke-width="1.8" stroke-dasharray="7 5" />
+  <rect x="42" y="636" width="836" height="118" rx="16" fill="url(#hatch-purple)" opacity="0.65" />
+  <text x="460" y="663" text-anchor="middle" font-size="15.5" font-weight="700" fill="#322345">Offline training &amp; evaluation (Kaggle / Colab T4)</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="68" y="678" width="182" height="58" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="159" y="702" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1e1e">Dataset</text>
+    <text x="159" y="721" text-anchor="middle" font-size="11" fill="#555555">36,881 funcs &#x00b7; repo-split</text>
+  </g>
+  <line x1="250" y1="707" x2="270" y2="707" stroke="#2b2b2b" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="274" y="678" width="182" height="58" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="365" y="702" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1e1e">Detector</text>
+    <text x="365" y="721" text-anchor="middle" font-size="11" fill="#555555">3 seeds &#x00b7; ONNX (478 MB)</text>
+  </g>
+  <line x1="456" y1="707" x2="476" y2="707" stroke="#2b2b2b" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="480" y="678" width="182" height="58" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="571" y="702" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1e1e">QLoRA LLM</text>
+    <text x="571" y="721" text-anchor="middle" font-size="11" fill="#555555">rank 16 &#x00b7; 1 epoch &#x00b7; 5.26 h</text>
+  </g>
+  <line x1="662" y1="707" x2="682" y2="707" stroke="#2b2b2b" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <g filter="url(#card-shadow)">
+    <rect x="686" y="678" width="166" height="58" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.6" />
+    <text x="769" y="702" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1e1e">Evaluation</text>
+    <text x="769" y="721" text-anchor="middle" font-size="11" fill="#555555">120 cases &#x00b7; injection probe</text>
+  </g>
+
+  <!-- Subtle dashed feed arrow from Offline training up to Review job -->
+  <path d="M 852 707 L 892 707 L 892 325 L 882 325" fill="none" stroke="#666666" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+  <text x="905" y="516" text-anchor="middle" font-size="11" font-style="italic" fill="#555555" transform="rotate(-90 905 516)">exports models &amp; metrics</text>
+
+  <!-- ==================== FOOTER NOTE ==================== -->
+  <rect x="190" y="772" width="540" height="32" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.4" />
+  <text x="460" y="792" text-anchor="middle" font-size="12" fill="#333333">no finding &#x2260; safe code &#x00b7; never merges or pushes, only comments</text>
+</svg>
