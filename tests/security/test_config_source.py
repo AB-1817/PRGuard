@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from prguard import cli
+from prguard.detector.heuristic import HeuristicDetector
 from prguard.llm.inference import Completion
 
 CLEAN = (
@@ -30,6 +31,7 @@ def test_settings_are_read_from_the_base_commit_only(
     make_repo: Callable, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, where: str, reviewed: int
 ) -> None:
     monkeypatch.setattr(cli, "LlamaCppLLM", FakeLLM)
+    monkeypatch.setattr(cli, "make_detector", lambda *args: HeuristicDetector())
     repo = make_repo()
     settings = {".prguard.yml": "ignored_paths: ['*.py']\n"}
     start = {"m.py": "def f(x):\n    return x\n"}

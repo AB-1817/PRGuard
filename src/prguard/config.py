@@ -17,16 +17,17 @@ class RuntimeConfig(BaseModel):
     max_functions: int = 3
     max_scored_functions: int = 200
     ignored_paths: list[str] = []  # glob patterns such as "docs/*"
-    detector_repo: str | None = None  # Hugging Face repo of the trained detector
-    detector_revision: str | None = None
+    # Hugging Face repo of the trained detector
+    detector_repo: str | None = "AB1817/prguard-detector"
+    detector_revision: str | None = "d154ea931718b1ef9ab1b32ccea72a2af09f5e13"
     retrieval: bool = True
     context_budget_tokens: int = 1200
     max_comments: int = 5
     sandbox: bool = False
     test_timeout_seconds: int = 120
-    llm_repo: str = "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
-    llm_file: str = "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
-    llm_revision: str = "f86cb2c1fa58255f8052cc32aeede1b7482d4361"
+    llm_repo: str = "AB1817/prguard-reviewer"
+    llm_file: str = "model-q4_k_m.gguf"
+    llm_revision: str = "e50c5390435b4ca5513ff0d8d29b09d1e6aff1b5"
     llm_path: str | None = None  # a local GGUF file, used instead of the repository
     context_tokens: int = 4096
     max_output_tokens: int = 1024

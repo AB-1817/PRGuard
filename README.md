@@ -13,9 +13,9 @@ writes a fix, and a locked-down Docker container runs your tests on that fix bef
 
 *Recorded results from real runs, including a wrong fix and a missed bug.*
 
-> **Status: research project, not ready for production.** Everything runs end to end, and all four
-> systems are measured below. The Action currently uses the stock LLM and a simple placeholder rule;
-> the trained detector and fine-tuned LLM are not published yet.
+> **Status: research project, not ready for production.** Everything runs end to end, all four systems
+> are measured below, and the trained detector (`AB1817/prguard-detector`) and fine-tuned LLM
+> (`AB1817/prguard-reviewer`) are published and pinned in the Action.
 
 ## The question
 
@@ -145,7 +145,7 @@ Seeds are fixed, models are pinned by commit, and every use of the test data is 
 | [Case study](docs/CASE_STUDY.md) | decisions, and what failed |
 | [Architecture](docs/ARCHITECTURE.md) | modules, sandbox and security design |
 | [Dataset card](docs/DATASET_CARD.md) | sources, filters, counts and known problems |
-| [Model cards](docs/MODEL_CARDS.md) | drafts; no model is published yet |
+| [Model cards](docs/MODEL_CARDS.md) | published models on Hugging Face, with metrics and caveats |
 | [Decisions](DECISIONS.md) and [progress](PROGRESS.md) | why things are the way they are, and what is next |
 
 ## Licence

@@ -1,4 +1,4 @@
-# Model cards (drafts; nothing is published)
+# Model cards
 
 ## PRGuard bug detector
 - **Base:** microsoft/unixcoder-base (Apache-2.0), one linear output.
