@@ -69,6 +69,18 @@ Each suggested fix gets one exact status:
 | `failed` | the fix breaks a test or does not apply |
 | `untested` | the tests could not judge it; the reason is shown |
 
+## Live runs
+
+Tested on [`AB-1817/prguard-playground`](https://github.com/AB-1817/prguard-playground) using the published
+detector and fine-tuned reviewer on GitHub's free CPU runners (no API key, no secrets):
+
+- **Same-repo PR — [`prguard-playground#2`](https://github.com/AB-1817/prguard-playground/pull/2):**
+  caught `wrong_return_value` in `add()` (`return None` → `return a + b`), `status: verified`
+  (`1 failing test(s) now pass`), detector score `1.00`, posted inline by `github-actions` Bot.
+- **Fork PR — [`prguard-playground#3`](https://github.com/AB-1817/prguard-playground/pull/3):**
+  from an external fork (`akashb1804-arch:fork-test`), both workflows ran safely and posted a summary
+  comment in 33 s — **missed** the subtle `>` vs `<` boundary bug in `apply_discount()` (`Reviewed 0 of 3 changed functions`; detector filtered it out), matching the limitation reported above.
+
 ## Add it to your repository
 
 No secrets or extra accounts needed.

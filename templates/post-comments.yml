@@ -17,4 +17,4 @@ jobs:
     timeout-minutes: 5
     continue-on-error: true
     steps:
-      - uses: AB-1817/PRGuard/post@main
+      - uses: AB-1817/PRGuard/post@v1.0.1
