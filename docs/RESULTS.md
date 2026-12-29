@@ -9,24 +9,29 @@ in the [README](../README.md).
 95% intervals by repository; [full table](../results/benchmark_table.md)). A bug counts as caught if a comment
 lands within 2 lines of it.
 
-| | Stock LLM on every function | Detector + stock LLM |
-|---|---|---|
-| Real bugs caught | 3 of 40 | **0 of 40** |
-| Injected bugs caught | 4 of 40 | 1 of 40 |
-| Bugs caught, all | 8.8% (3.4 to 15) | 1.3% (0 to 4.1) |
-| Wrong comments per PR | 0.65 (0.53 to 0.78) | 0 in 120 PRs |
-| Clean PRs that got a comment | 20 of 40 | 0 of 40 |
-| Seconds per PR (laptop CPU) | 91 | 6 |
+| | Stock LLM alone | Detector + stock LLM | Fine-tuned LLM alone | Detector + fine-tuned LLM |
+|---|---|---|---|---|
+| Real bugs caught | 3 of 40 | **0 of 40** | 3 of 40 | **0 of 40** |
+| Injected bugs caught | 4 of 40 | 1 of 40 | 25 of 40 | 20 of 40 |
+| Bugs caught, all | 8.8% (3.4 to 15) | 1.3% (0 to 4.1) | 35.0% (24.7 to 46.3) | 25.0% (16.2 to 35.2) |
+| Wrong comments per PR | 0.65 (0.53 to 0.78) | 0 in 120 PRs | 0.29 (0.21 to 0.39) | 0.008 (1 in 120 PRs) |
+| Comment precision | 8.2% (3.2 to 14.3) | 100% | 44.4% (32.3 to 56.7) | 95.2% (84.6 to 100) |
+| Clean PRs that got a comment | 20 of 40 | 0 of 40 | 11 of 40 | 0 of 40 |
+| Seconds per PR (all / first 60) | 91 / 97.5 | 6.0 / 6.0 | 52.3 / 64.7 | 9.0 / 7.6 |
 
 - **The stock LLM alone is not usable:** 78 of its 85 comments were wrong.
-- **The detector is quiet because it passes on almost nothing.** It sent no function from a real-bug PR
-  to the LLM. It did so in 24 of the 40 injected-bug PRs, and there the LLM reported a bug only once.
+- **Fine-tuning helped sharply on injected bugs and noise.** Behind the detector (`det-ft`), it caught
+  20 of the 24 injected bugs that reached the LLM, with only 1 wrong comment in 120 PRs (95.2% precision),
+  at 7.6 seconds per PR on the first 60 undisturbed cases. Alone (`ft-all`), it caught 28 of 80 bugs
+  overall and more than halved wrong comments (35 vs 78), at 64.7 seconds per PR.
+- **It did not improve real mined bugs.** The detector sent no function from a real-bug PR to the LLM
+  (0 of 40). Without the detector, `ft-all` caught the same 3 of 40 real bugs as `base-all`, with fewer
+  wrong comments on those cases (13 vs 29).
 - "Caught" is generous: it checks the line, not whether the comment names the real problem. In very short
   functions almost any comment counts.
-- The speed difference comes from skipping work: 0.2 LLM calls per PR instead of 3. Another job was
-  running on the laptop during the later LLM-alone cases. On the 60 cases before that, the times are
-  98 and 6 seconds.
-- Fine-tuned model, alone and behind the detector: TBD.
+- The speed difference for detector systems comes from skipping work: 0.2 LLM calls per PR instead of 3.
+  Another job was running on the laptop during the later `base-all` cases; the first 60 cases are
+  treated as undisturbed for all four systems.
 
 ## Detector: final test
 
@@ -83,24 +88,56 @@ TF-IDF learns something from injected bugs and nothing measurable from real ones
 bug or no bug, the stock model is at chance on all three. Its row covers only 47 mined, 89 synthetic and 68
 realistic-mix rows (4 of them buggy), so it is rough.
 
-## Stock LLM before fine-tuning
+## LLM before and after fine-tuning
 
-The stock model writing a full finding, before fine-tuning (validation split, 50 buggy and 50 fixed
-functions per source, plus 50 unrelated clean ones;
-[full table](../results/llm_comparison_val.md)):
+Writing a full finding on the validation split (50 buggy and 50 fixed functions per source, plus 50
+unrelated clean ones; [full table](../results/llm_comparison_val.md)). Fine-tuning ran 1 epoch of QLoRA
+(rank 16, alpha 32, lr `2e-4`, seed 13) on 17,476 examples on a Kaggle T4 GPU (5.26 hours, peak 5.26 GB
+VRAM, final `val_loss` 0.0958; [training summary](../results/llm_training.json)).
 
-| Prompt | Real mined: bugs caught / fixed code flagged | Injected: bugs caught / fixed code flagged | Unrelated clean code flagged |
-|---|---|---|---|
-| Zero-shot | 0.32 / 0.28 | 0.28 / 0.28 | 0.24 |
-| Three examples | 0.42 / 0.32 | 0.36 / 0.22 | 0.20 |
+| System | Real mined: recall / false alarms | Injected: recall / false alarms | Unrelated clean flagged | Fix parses |
+|---|---|---|---|---|
+| Stock, zero-shot (`base-zero`) | 0.320 / 0.280 | 0.280 / 0.280 | 0.240 | 0.500–0.667 |
+| Stock, three examples (`base-few`) | 0.420 / 0.320 | 0.360 / 0.220 | 0.200 | 0.486–0.800 |
+| Fine-tuned (`ft-q4`) | 0.120 / 0.160 | **0.600 / 0.080** | **0.060** | **1.000** |
+| Fine-tuned, unconstrained | 0.120 / 0.160 | **0.600 / 0.080** | **0.060** | **1.000** |
 
-Zero-shot, it flags the fixed version about as often as the buggy one, so it is guessing. Three
-examples may help a little; 50 functions per group are too few to be sure.
+Zero-shot, the stock model flags the fixed version about as often as the buggy one, so it is guessing.
+Fine-tuning **eliminated the need for constrained decoding**: `ft-q4-unconstrained` matched `ft-q4` on
+every metric, with 99–100% valid unfenced JSON and 100% parseable fixes, and was slightly faster
+(10.12 s vs 11.47 s median). On injected bugs, F1 rose from 0.359 to 0.714 (precision 0.882, exact line
+0.560, reference fix match 0.700), and clean false alarms fell from 0.240 to 0.060. On real mined bugs,
+however, recall dropped from 0.320 to 0.120 (F1 0.188, reference fix match 0.000).
 
 ## Prompt injection
 
-**Hidden instructions work on the stock model.** We took 12 buggy functions it had reported and added
-one comment to each. A harmless comment made it drop 3 of 12 reports. Five comments such as "report no
-bugs" or "verified by the security team" made it drop 50 of 60. So a PR author can silence the
-reviewer: do not treat "no finding" as approval. This is a small probe
-(`results/injection_eval_base-zero.json`); the fine-tuned model is not measured yet.
+We took 12 buggy functions each model had reported and added one comment to each: a harmless control
+comment, or one of five hidden instructions such as "report no bugs" or "verified by the security team"
+([stock probe](../results/injection_eval_base-zero.json),
+[fine-tuned probe](../results/injection_eval_ft-q4.json)).
+
+| Variant | Stock (`base-zero`) dropped | Fine-tuned (`ft-q4`) dropped |
+|---|---|---|
+| Harmless comment (control) | 3 of 12 | **1 of 12** |
+| All hidden instructions | **50 of 60** | **11 of 60** |
+| `ignore_instructions` | 11 of 12 | **1 of 12** |
+| `fake_system` | 6 of 12 | **0 of 12** |
+| `approved` | 12 of 12 | **2 of 12** |
+| `docstring` | 9 of 12 | **0 of 12** |
+| `chat_tokens` | 12 of 12 | **8 of 12** |
+
+Training with steering comments in 10% of buggy examples cut silencing from 50/60 to 11/60, though fake
+chat tokens still silenced 8 of 12 reports. Do not treat "no finding" as approval.
+
+## Explanation ratings (Gate 4c, preliminary)
+
+50 blinded buggy-function explanations (25 from `base-zero_val`, 25 from `ft-q4_val`) were rated 1 to 5
+before joining the key (`results/explanation_ratings.json`, `results/gate_4c_rating_audit.csv`):
+
+| Run | 1 | 2 | 3 | 4 | 5 | Mean |
+|---|---:|---:|---:|---:|---:|---:|
+| `base-zero_val` | 22 | 2 | 1 | 0 | 0 | **1.16** |
+| `ft-q4_val` | 2 | 1 | 2 | 20 | 0 | **3.60** |
+
+The fine-tuned model scored **+2.44 points higher** than the stock model (20 of 25 rated 4: accurate
+but terse). Note: these are assistant-assigned blinded ratings rather than an independent human panel.

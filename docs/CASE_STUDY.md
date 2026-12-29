@@ -54,9 +54,18 @@ request instead of 91. Both parts lose bugs. The detector passed on nothing from
 did pass on a function in 24 of the 40 injected-bug cases, and there the model reported a bug once.
 So the detector makes the tool quiet and fast, not better at finding bugs.
 
-Fine-tuned model: TBD.
+Fine-tuning the 1.5B model with QLoRA (1 epoch, rank 16, 17,476 examples on a Kaggle T4, 5.26 h,
+`val_loss` 0.0958) changed the picture on injected bugs and formatting without changing real bugs
+(`results/llm_comparison_val.md`, `results/benchmark_table.md`). Without constrained decoding, the
+fine-tuned model matched the constrained one on every metric (99–100% valid unfenced JSON, 100%
+parseable fixes). On the 120 benchmark cases, `det-ft` caught 20 of 24 injected bugs that reached the
+LLM with only 1 wrong comment (95.2% precision) at 7.6 seconds per PR (first 60 undisturbed). Alone,
+`ft-all` caught 25 of 40 injected bugs and 3 of 40 real bugs, with 35 wrong comments (44.4% precision)
+at 64.7 seconds per PR. Steering comments in 10% of buggy training examples cut prompt-injection
+silencing from 50 of 60 to 11 of 60 (vs. 1 of 12 harmless control), though fake chat tokens still
+silenced 8 of 12 (`results/injection_eval_ft-q4.json`).
 
 ## Next
-Fine-tune the model and run it on the same cases. It could help on the 24 injected-bug cases that already
-reach it. It cannot help on real bugs behind this detector, which passes none of them on; that needs a
-detector that sees more than one function.
+The main remaining research gap is real bugs: neither the detector nor the fine-tuned LLM transfers
+from injected bugs to real mined fixes. Better results on real PRs need a detector and training set
+built around bugs visible across multiple functions and project context, not single-function mutations.

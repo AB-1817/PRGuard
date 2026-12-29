@@ -1,0 +1,57 @@
+{
+  "name": "ft-q4",
+  "split": "val",
+  "model": "local:model-q4_k_m.gguf",
+  "few_shot": false,
+  "constrained": true,
+  "samples": 250,
+  "median_seconds": 11.47,
+  "cpu": "x86_64",
+  "metrics": {
+    "mined": {
+      "n": 100,
+      "buggy": 50,
+      "valid_json_rate": 0.99,
+      "strict_json_rate": 0.99,
+      "unfenced_json_rate": 0.99,
+      "precision": 0.42857142857142855,
+      "recall": 0.12,
+      "f1": 0.1875,
+      "false_alarm_rate": 0.16,
+      "line_exact_over_buggy": 0.04,
+      "line_within_2_over_buggy": 0.04,
+      "fix_parses_rate": 1.0,
+      "fix_matches_reference_rate": 0.0
+    },
+    "synthetic": {
+      "n": 100,
+      "buggy": 50,
+      "valid_json_rate": 0.99,
+      "strict_json_rate": 0.98,
+      "unfenced_json_rate": 0.98,
+      "precision": 0.8823529411764706,
+      "recall": 0.6,
+      "f1": 0.7142857142857143,
+      "false_alarm_rate": 0.08,
+      "line_exact_over_buggy": 0.56,
+      "line_within_2_over_buggy": 0.56,
+      "fix_parses_rate": 1.0,
+      "fix_matches_reference_rate": 0.7
+    },
+    "clean": {
+      "n": 50,
+      "buggy": 0,
+      "valid_json_rate": 1.0,
+      "strict_json_rate": 1.0,
+      "unfenced_json_rate": 1.0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "false_alarm_rate": 0.06,
+      "line_exact_over_buggy": null,
+      "line_within_2_over_buggy": null,
+      "fix_parses_rate": 1.0,
+      "fix_matches_reference_rate": null
+    }
+  }
+}

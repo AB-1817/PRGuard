@@ -1,0 +1,51 @@
+﻿item,rating_1_to_5,assessment
+1,4,Correctly identifies the reversed isinstance arguments; concise but accurate.
+2,4,Correctly identifies the incorrect return value; does not spell out the replacement.
+3,1,Incorrect: the patch appends the recursive __str__ result and fixes indentation; the explanation claims a different tabs offset.
+4,1,Incorrect: the patch fixes group initialization; the explanation misdiagnoses labels[1:] as the cause.
+5,4,Correctly points to the variable mix-up in time.sleep(thread).
+6,1,Incorrect/incomplete: the patch wraps y in a one-element list; the explanation claims duplicate appends and is cut off.
+7,1,Incorrect: the stated condition is unchanged; the patch changes project lookup/creation logic.
+8,1,Incorrect: no comparison is changed; the patch changes trace_data assignment.
+9,1,Incorrect: the patch normalizes and validates personnummer; the explanation describes unrelated membership logic.
+10,4,Correctly identifies the wrong return value.
+11,1,"Incorrect: the patch changes dropout argument order, not the pooling stride described."
+12,1,Incorrect: the patch adds a name-is-None redirect; the claimed name/category boolean change is absent.
+13,4,Correctly identifies the wrong return value.
+14,4,Correctly identifies the boundary comparison change from >= 1 to > 1.
+15,4,Correctly identifies the comparison reversal from != to ==.
+16,2,"Partly relevant: recognizes an off-by-one issue in filter_byte, but cites an unchanged expression instead of above = y - 1."
+17,1,Incorrect: the condition remains the same; the patch delegates the check to a helper.
+18,1,Incorrect: the patch initializes the index to tail - 1; no condition operator is changed.
+19,1,Incorrect: the patch normalizes job_id and looks up the job in self.jobs; it does not use self.queue.
+20,1,Incorrect: the patch only changes French text encoding/spacing; no None comparison changes.
+21,1,Incorrect: the patch changes return None to return tmpListings; no find_all syntax issue is fixed.
+22,1,Incorrect: the patch adds a ValueError fallback when splitting record.name; sequence slicing is not changed.
+23,2,Partly relevant but misleading: the patch negates the lang condition; it does not join two conditions with and/or.
+24,4,Correctly identifies the missing return value/property.
+25,3,"Partially accurate: it discusses the >= boundary and empty remainder, but the explanation is truncated before stating the fix clearly."
+26,4,"Correctly identifies the OR-to-AND change, though it gives little rationale."
+27,4,Correctly identifies the wrong return value.
+28,1,Incorrect: the patch fixes the placement of encode() inside hashlib.md5(); it is not about a repeated status comparison.
+29,4,Correctly identifies that the two function arguments are reversed.
+30,1,Incorrect: the patch changes the valid flag expression; the errors key is unchanged.
+31,4,Correctly identifies the comparison reversal on request.method.
+32,4,Correctly identifies the swapped testdir/importdir arguments.
+33,3,"Partially relevant: it identifies topological-sort behavior, but does not explain the specific None-to-empty-list change for cycles."
+34,1,Incorrect: the patch breaks on NaN samples; it does not compare values to a timestamp.
+35,3,"Broad but relevant: identifies the proxy/HTTPS area, but does not explain the off-by-one adjustment to the @ position."
+36,4,Correctly identifies the swapped app and sess arguments.
+37,1,Incorrect: the patch adds a delayed-score guard; no *= operator is present in the change.
+38,1,Incorrect: the patch changes person=user to person=person; is_active is unchanged.
+39,1,Incorrect: the patch handles p == 0 and rescales num_pts; no linspace endpoint change occurs.
+40,4,Correctly identifies the loop-boundary comparison change from >= 0 to > 0.
+41,4,Correctly identifies the wrong variable passed to open().
+42,2,"Partly relevant to the loop boundary, but misidentifies the changed expression; the patch changes the initial index from tail to tail - 1."
+43,1,Incorrect: the patch opens the output in binary mode; it does not change the output filename source.
+44,1,Incorrect: the patch fixes the sleep argument; no strftime format string changes.
+45,4,Correctly identifies the wrong return value.
+46,4,Correctly identifies the wrong variable used for the person argument.
+47,1,Incorrect: the boolean condition is unchanged; the patch replaces its body with a helper call.
+48,4,Correctly identifies the missing bucket return.
+49,1,Incorrect: the patch changes the function return to Response(result); there is no indexing change.
+50,4,"Correctly identifies the swapped arguments to tf.one_hot, though it does not name them."

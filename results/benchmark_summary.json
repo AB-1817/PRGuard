@@ -174,5 +174,211 @@
       }
     },
     "undisturbed_seconds_per_pr": 6.0409999999999995
+  },
+  "det-ft": {
+    "bugs_caught": {
+      "value": 0.25,
+      "ci95": [
+        0.16213109661385522,
+        0.352112676056338
+      ],
+      "difference": 0.1625,
+      "difference_ci95": [
+        0.047045143638850886,
+        0.2875042808219178
+      ]
+    },
+    "false_positives_per_pr": {
+      "value": 0.008333333333333333,
+      "ci95": [
+        0.0,
+        0.024793388429752067
+      ],
+      "difference": -0.6416666666666667,
+      "difference_ci95": [
+        -0.7723765115802419,
+        -0.5128205128205128
+      ]
+    },
+    "comment_precision": {
+      "value": 0.9523809523809523,
+      "ci95": [
+        0.8461538461538461,
+        1.0
+      ],
+      "difference": 0.8700280112044817,
+      "difference_ci95": [
+        0.7499577294685991,
+        0.9620253164556962
+      ]
+    },
+    "seconds_per_pr": {
+      "value": 9.004999999999994,
+      "ci95": [
+        6.582344050420167,
+        12.199999999999998
+      ],
+      "difference": -82.00100000000003,
+      "difference_ci95": [
+        -95.62140690815788,
+        -69.5476577868853
+      ]
+    },
+    "llm_calls_per_pr": {
+      "value": 0.2,
+      "ci95": [
+        0.13333333333333336,
+        0.27050916921367046
+      ],
+      "difference": -2.7583333333333333,
+      "difference_ci95": [
+        -3.0,
+        -2.5086135057471264
+      ]
+    },
+    "tokens_per_pr": {
+      "value": 139.00833333333333,
+      "ci95": [
+        82.60888719512195,
+        208.26127136752137
+      ],
+      "difference": -1959.275,
+      "difference_ci95": [
+        -2175.4070704143724,
+        -1745.762551660008
+      ]
+    },
+    "peak_memory_mb": 2210.0,
+    "verification": {
+      "untested": 21
+    },
+    "cases": 120,
+    "by_kind": {
+      "real": {
+        "cases": 40,
+        "caught": 0,
+        "false_positives": 0,
+        "cases_with_comment": 0,
+        "cases_reaching_llm": 0
+      },
+      "synthetic": {
+        "cases": 40,
+        "caught": 20,
+        "false_positives": 1,
+        "cases_with_comment": 21,
+        "cases_reaching_llm": 24
+      },
+      "clean": {
+        "cases": 40,
+        "caught": 0,
+        "false_positives": 0,
+        "cases_with_comment": 0,
+        "cases_reaching_llm": 0
+      }
+    },
+    "undisturbed_seconds_per_pr": 7.618166666666667
+  },
+  "ft-all": {
+    "bugs_caught": {
+      "value": 0.35,
+      "ci95": [
+        0.24705519244734933,
+        0.4625
+      ],
+      "difference": 0.26249999999999996,
+      "difference_ci95": [
+        0.13953488372093026,
+        0.3974358974358974
+      ]
+    },
+    "false_positives_per_pr": {
+      "value": 0.2916666666666667,
+      "ci95": [
+        0.20689655172413796,
+        0.3898305084745763
+      ],
+      "difference": -0.35833333333333334,
+      "difference_ci95": [
+        -0.4916666666666666,
+        -0.23576040172166426
+      ]
+    },
+    "comment_precision": {
+      "value": 0.4444444444444444,
+      "ci95": [
+        0.32307692307692315,
+        0.5671742638160548
+      ],
+      "difference": 0.36209150326797385,
+      "difference_ci95": [
+        0.22894626115021732,
+        0.5012121975806452
+      ]
+    },
+    "seconds_per_pr": {
+      "value": 52.30508333333334,
+      "ci95": [
+        37.05976694915255,
+        78.92017641666666
+      ],
+      "difference": -38.700916666666686,
+      "difference_ci95": [
+        -59.04060452586217,
+        -10.322931497175114
+      ]
+    },
+    "llm_calls_per_pr": {
+      "value": 2.9583333333333335,
+      "ci95": [
+        2.711864406779661,
+        3.1896756978653533
+      ],
+      "difference": 0.0,
+      "difference_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tokens_per_pr": {
+      "value": 1959.9,
+      "ci95": [
+        1777.9236976696927,
+        2148.934158464567
+      ],
+      "difference": -138.3833333333332,
+      "difference_ci95": [
+        -202.7025830004133,
+        -82.0050000000002
+      ]
+    },
+    "peak_memory_mb": 1905.3,
+    "verification": {
+      "untested": 63
+    },
+    "cases": 120,
+    "by_kind": {
+      "real": {
+        "cases": 40,
+        "caught": 3,
+        "false_positives": 13,
+        "cases_with_comment": 13,
+        "cases_reaching_llm": 40
+      },
+      "synthetic": {
+        "cases": 40,
+        "caught": 25,
+        "false_positives": 10,
+        "cases_with_comment": 31,
+        "cases_reaching_llm": 40
+      },
+      "clean": {
+        "cases": 40,
+        "caught": 0,
+        "false_positives": 12,
+        "cases_with_comment": 11,
+        "cases_reaching_llm": 40
+      }
+    },
+    "undisturbed_seconds_per_pr": 64.70616666666666
   }
 }

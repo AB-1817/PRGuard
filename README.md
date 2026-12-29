@@ -13,25 +13,27 @@ writes a fix, and a locked-down Docker container runs your tests on that fix bef
 
 *Recorded results from real runs, including a wrong fix and a missed bug.*
 
-> **Status: research project, not ready for production.** Everything runs end to end, but the reviews are
-> not good enough to rely on yet. The Action currently uses the stock LLM and a simple placeholder rule. The
-> trained detector is measured below but not published, and the LLM is not fine-tuned yet.
+> **Status: research project, not ready for production.** Everything runs end to end, and all four
+> systems are measured below. The Action currently uses the stock LLM and a simple placeholder rule;
+> the trained detector and fine-tuned LLM are not published yet.
 
 ## The question
 
 Does a small trained detector plus a small fine-tuned LLM beat the LLM alone on bugs caught, false
 alarms and runtime, at zero cost?
 
-**Answer so far:** with the stock LLM, the detector makes reviews about 15 times faster and removes
-the false alarms, but it also loses nearly all of the bugs. The fine-tuned LLM is not measured yet.
+**Answer so far:** on **injected** bugs, yes — detector + fine-tuned LLM catches 20 of 40 with only
+1 wrong comment in 120 pull requests, about 12× faster than the stock LLM alone. On **real mined**
+bugs, no: the detector forwards none of them, and even without the detector the fine-tuned LLM
+catches the same 3 of 40 as the stock model (with fewer wrong comments).
 
-| 120 pull-request-style cases | LLM alone | Detector + LLM |
-|---|---|---|
-| Real bugs caught | 3 of 40 | 0 of 40 |
-| Injected bugs caught | 4 of 40 | 1 of 40 |
-| Wrong comments | 78 | 0 |
-| Clean pull requests that got a comment | 20 of 40 | 0 of 40 |
-| Seconds per pull request, laptop CPU | 91 | 6 |
+| 120 pull-request-style cases | Stock LLM alone | Detector + stock LLM | Fine-tuned LLM alone | Detector + fine-tuned LLM |
+|---|---|---|---|---|
+| Real bugs caught | 3 of 40 | 0 of 40 | 3 of 40 | 0 of 40 |
+| Injected bugs caught | 4 of 40 | 1 of 40 | 25 of 40 | **20 of 40** |
+| Wrong comments | 78 | 0 | 35 | **1** |
+| Clean pull requests that got a comment | 20 of 40 | 0 of 40 | 11 of 40 | **0 of 40** |
+| Seconds per pull request (first 60 undisturbed) | 97.5 | 6.0 | 64.7 | **7.6** |
 
 The detector learned injected bugs well, but that did not carry over to real ones:
 
@@ -66,7 +68,7 @@ flowchart LR
 | Bug detector | UniXcoder with one output, trained in plain PyTorch, exported to ONNX |
 | Related code | an in-memory call graph within a token budget |
 | Code LLM | Qwen2.5-Coder-1.5B, 4-bit, llama.cpp, output forced into a JSON schema |
-| Fine-tuning | QLoRA scripts and a one-click notebook, ready to run |
+| Fine-tuning | QLoRA (1 epoch, rank 16, 17,476 examples, `val_loss` 0.0958) |
 | Training data | 36,881 functions, split by repository, with near duplicates removed |
 
 Each suggested fix gets one exact status:
@@ -122,10 +124,12 @@ Pull requests are untrusted code, so the design assumes they are hostile.
 
 ## Limitations
 
-- **"No finding" does not mean the code is fine.** It misses most bugs, and a comment hidden in the code can
-  silence it: such comments made the stock LLM drop 50 of 60 reports, against 3 of 12 for a harmless
-  comment.
-- **Most comments from the stock LLM alone are wrong:** 78 of 85 in the comparison above.
+- **"No finding" does not mean the code is fine.** It misses most real bugs, and a comment hidden in the code
+  can silence it: such comments made the stock LLM drop 50 of 60 reports (vs. 3 of 12 harmless control).
+  Fine-tuning with steering comments cut that to 11 of 60 (vs. 1 of 12 harmless), though fake chat tokens
+  still silenced 8 of 12 reports.
+- **Most comments from the stock LLM alone are wrong:** 78 of 85 in the comparison above (35 of 63 for
+  the fine-tuned LLM alone, and 1 of 21 behind the detector).
 - Python only, one function at a time, with approximate context.
 - The same pull request can get a different review on a second run.
 - A hostile pull request can forge its own test result, because its code runs in the test process.
